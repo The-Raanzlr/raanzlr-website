@@ -1,10 +1,12 @@
 // create-post-draft — the only way the insight-post automation writes to `posts`.
 //
-// Takes one complete bilingual post and stores it as a DRAFT. `published` is
-// always forced to false: publishing stays a human decision in /admin, and the
-// rebuild trigger (public.request_site_rebuild) only fires once a person
-// publishes. A slug that already belongs to a published post is refused, so the
-// automation can revise its own drafts but can never alter a live article.
+// Takes one complete bilingual post and stores it as a DRAFT. With
+// `"publish": true` in the body (owner's direction, 2026-11-15: the daily
+// automation publishes directly) the draft is then flipped to published in a
+// second write, exactly like the Publish toggle in /admin, so the rebuild
+// trigger (public.request_site_rebuild) fires on the false → true change and
+// the article is live about a minute later. A slug that already belongs to a
+// published post is refused, so the automation can never alter a live article.
 //
 // Every image (cover + section images) is copied into the public `blog-images`
 // bucket under posts/<slug>/, so articles never hotlink a generator's CDN.
@@ -92,6 +94,7 @@ function validate(p: any): string[] {
   if (p.answer_block_en != null && !isQA(p.answer_block_en)) problems.push("answer_block_en: {q, a}");
   if (p.answer_block_ar != null && !isQA(p.answer_block_ar)) problems.push("answer_block_ar: {q, a}");
   if (p.published_at != null && Number.isNaN(Date.parse(p.published_at))) problems.push("published_at: ISO 8601 timestamp");
+  if (p.publish != null && typeof p.publish !== "boolean") problems.push("publish: true or false");
   return problems;
 }
 
@@ -218,15 +221,42 @@ Deno.serve(async (req) => {
   const { data: saved, error: writeError } = await write;
   if (writeError) return json({ error: `save failed: ${writeError.message}` }, 500);
 
+  const preview = {
+    en: `${SITE_URL}/en/insights/${post.slug}?preview=1`,
+    ar: `${SITE_URL}/ar/insights/${post.slug}?preview=1`,
+  };
+
+  // Publish as a separate false → true update so the site-rebuild trigger sees
+  // the same change a person makes with the Publish toggle in /admin.
+  if (post.publish === true) {
+    const { error: publishError } = await db
+      .from("posts")
+      .update({ published: true, published_at: post.published_at ?? new Date().toISOString() })
+      .eq("id", saved.id)
+      .eq("published", false);
+    if (publishError) {
+      return json(
+        { error: `saved as draft #${saved.id} but publishing failed: ${publishError.message}`, id: saved.id, slug: post.slug, preview },
+        500,
+      );
+    }
+    return json({
+      ok: true,
+      action: "published",
+      id: saved.id,
+      slug: post.slug,
+      images_stored: stored,
+      live: { en: `${SITE_URL}/en/insights/${post.slug}`, ar: `${SITE_URL}/ar/insights/${post.slug}` },
+      preview,
+    });
+  }
+
   return json({
     ok: true,
     action: existing ? "updated" : "created",
     id: saved.id,
     slug: post.slug,
     images_stored: stored,
-    preview: {
-      en: `${SITE_URL}/en/insights/${post.slug}?preview=1`,
-      ar: `${SITE_URL}/ar/insights/${post.slug}?preview=1`,
-    },
+    preview,
   });
 });

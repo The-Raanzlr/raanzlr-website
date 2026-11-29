@@ -11,11 +11,14 @@ description: >-
 
 # Raanzlr insight post: draft pipeline
 
-**Output:** one row in Supabase `posts` with `published = false`, created through
-the `create-post-draft` edge function. A person reviews it in `/admin → Blog`,
-previews it (EN / AR buttons on the row), sets the publish date and time, and
-publishes. Publishing fires the site rebuild automatically, so the post is
-prerendered and in the sitemap about a minute later. You never publish.
+**Output:** one **published** row in Supabase `posts`, created through the
+`create-post-draft` edge function with `submit-draft.mjs --publish` (owner's
+direction, 2026-11-15: publish directly, no manual review). Publishing fires the
+site rebuild automatically, so the post is prerendered and in the sitemap about
+a minute later. Because nobody reviews it first, the checker must pass with zero
+errors and you must re-read the whole post against the rules below before
+publishing. If you cannot get it clean, submit without `--publish` (a draft)
+and say why in the report.
 
 Everything below comes from `docs/HANDOFF.md` (the contractor's final hand-over)
 plus the owner's direction. When they conflict, the handoff's honesty rules win.
@@ -30,9 +33,10 @@ plus the owner's direction. When they conflict, the handoff's honesty rules win.
    vendor-reported or independently measured.
 3. **No invented entity facts** (founder, team, office, phone). Registered
    address Casper, Wyoming is the only confirmed one.
-4. **Never publish, never edit a published post, never commit drafts to git**
-   (the repo is public). Drafts live in `~/.raanzlr/drafts/<slug>/`.
-5. **Paid Higgsfield generation is approved** as the fallback when the unlimited models are refused (see Visuals); keep it to about two images and at most one short clip per post.
+4. **Publish only new posts through `submit-draft.mjs --publish`; never edit a
+   published post, never commit drafts to git** (the repo is public). Working
+   files live in `~/.raanzlr/drafts/<slug>/`.
+5. **Paid Higgsfield generation is approved** (see Visuals); keep it to about two images and at most one short clip per post.
 
 ## 1. Pick the topic
 
@@ -80,12 +84,12 @@ Live link targets (use only these; the checker verifies against the live sitemap
 
 ## 3. Structure
 
-7–10 sections, 1,200–1,800 English words (the References section doesn't count).
+7 to 10 sections, 1,200 to 1,800 English words (the References section doesn't count).
 Articles with 4+ sections get an automatic linked table of contents.
 
 1. **Answer-first opener**: the heading states the takeaway; the body answers the
    reader's question in the first two sentences.
-2. **Substance sections** (3–6): what changed, how the options compare, costs
+2. **Substance sections** (3 to 6): what changed, how the options compare, costs
    and limits, how to choose. Use `### ` sub-headings and `- ` lists where they
    help scanning.
 3. **Comparison table** in one of them, whenever you compare options (models,
@@ -94,15 +98,15 @@ Articles with 4+ sections get an automatic linked table of contents.
 4. **Chart** wherever a sourced number series tells the story faster than prose
    (benchmarks, prices, adoption). Multi-series bar/line for side-by-side models.
 5. **"What this means for business automation"** (exact heading; Arabic heading
-   exactly `ماذا يعني هذا لأتمتة الأعمال؟`): 80–140 words, capability-based, says
+   exactly `ماذا يعني هذا لأتمتة الأعمال؟`): 80 to 140 words, capability-based, says
    what Raanzlr can build for this situation, links 2+ services and 1+ market.
    This is the "we can offer this" section; it must not claim past results.
 6. **References**: one `- [Publisher: Title (Month YYYY)](url)` line per source,
    3 minimum.
 
-Add `answer_block_*` (one Q/A, 40–80 words) and `faq_*` (3 Q/As, 40–80 words
-each) only when there is a real question people search for. Both locales or
-neither.
+Always add `faq_en` + `faq_ar` (3 to 5 Q/As, 40 to 80 words each, real questions
+buyers search for; the page renders them at the end and emits FAQPage schema)
+and an `answer_block_*` (one Q/A, 40 to 80 words). Both locales, always.
 
 ### Body markup the article page renders
 
@@ -116,15 +120,23 @@ Field reference and a complete example: `references/post-template.json`.
 ## 4. Write English, then Arabic
 
 - **English voice:** plain, specific, editorial. Short paragraphs. No hype words
-  (revolutionary, cutting-edge, game-changer), no "in today's fast-paced world",
-  at most a few em dashes. Concrete examples over adjectives.
+  (revolutionary, cutting-edge, game-changer), no "in today's fast-paced world".
+  Concrete examples over adjectives.
+- **No em or en dashes, in English or Arabic** (owner's direction, 2026-11-29:
+  readers take them as a sign of AI writing). Not one, in any field: titles,
+  excerpts, headings, bodies, captions, FAQ, answer block, SEO fields, table
+  cells, chart titles and labels, reference lines. Write an aside with commas or
+  parentheses, put a colon before an explanation or list, split two clauses with
+  a full stop, and spell ranges out ("2 to 4 weeks", "$5,000 to $15,000",
+  "2024 to 2026"; Arabic "من ٢ إلى ٤ أسابيع"). Never swap in a hyphen instead.
+  The checker fails the post on any em or en dash.
 - **Arabic:** load the `arabic-content-writter` skill and write the Arabic as a
   native editor would, not as a translation. Hard rules it enforces: no em or en
   dashes anywhere, no rule-of-three triads, no fake `من X إلى Y` ranges, no
   `وليس` / `ليس فقط` negative parallelism, no theatrical closing lines, no
   promotional superlatives. Product and model names stay in Latin script.
-- **SEO:** `seo_title_*` ≤ 60 chars (the site appends " — Raanzlr"),
-  `seo_description_*` 140–160 chars, `seo_keywords_*` a short comma list.
+- **SEO:** `seo_title_*` ≤ 60 chars (the site appends " | Raanzlr"),
+  `seo_description_*` 140 to 160 chars, `seo_keywords_*` a short comma list.
 - **Slug:** keyword-first, lowercase, hyphens, no date suffix, ideally ≤ 60 chars.
 - **Tag:** reuse an existing tag family (AI Agents, Automation, Custom Software,
   AI Models, or an industry name) so the Insights hub stays tidy.
@@ -132,39 +144,65 @@ Field reference and a complete example: `references/post-template.json`.
 
 ## 5. Visuals (owner's direction, 2026-09-28: every post gets Higgsfield media)
 
-Every post ships with **a Higgsfield cover, at least one Higgsfield section
-image, and optionally one short clip**. Charts and tables still carry the data.
+Every post ships with **a Higgsfield cover and at least one Higgsfield section
+image**, and optionally one short clip. Charts and tables still carry the data.
 
-**Order of models** (owner-approved; paid fallback is allowed):
+**How to generate (changed 2026-11-29).** Use the helper below. It calls the
+`higgsfield` command line tool, which is installed and signed in on the owner's
+machine. Do **not** look for Higgsfield generation tools in the Claude
+connector: the connector can only read the balance and past results. Twelve
+posts (15 to 29 November 2026) went out with the fallback schematic because the
+runs waited for a connector tool that no longer exists.
 
-1. Try the owner's "365 Unlimited" models first, all with `use_unlim: true` so a
-   refusal costs nothing: `flux_2`, `gpt_image`, `seedream_v4_5`,
-   `kling_omni_image`, `nano_banana`, `seedream_v5_lite`.
-2. If they are refused ("Unlimited generations aren't supported for …", which is
-   what the connected account returned on 2026-09-28), generate with the paid
-   model **`gpt_image_2`, `use_unlim: false`**, 16:9. Defaults are 1K and low
-   quality, which already looked clean for these illustrations.
-3. **Clip (optional, one per post at most):** image-to-video from the cover with
-   `generate_video_batch`, model `kling3_0_turbo`, `use_unlim: false`,
-   `duration: 5`, `resolution: "720p"`, `aspect_ratio: "16:9"`,
-   `medias: [{ value: <cover job_id>, role: "start_image" }]`, a calm motion
-   prompt (slow push-in, light pulses along the lines, "seamless loop, no text,
-   no new objects"). It plays muted and looped as an animated figure.
-4. Poll with `jobs_wait`, then download each result and look at it before using
-   it. Regenerate once if an image has garbled text, logos, people, or looks off
-   brand; drop it rather than ship a bad visual.
+```bash
+node tools/insights/hf-image.mjs --check
+node tools/insights/hf-image.mjs --out ~/.raanzlr/drafts/<slug>/cover.jpg --prompt "<what the cover shows>"
+node tools/insights/hf-image.mjs --out ~/.raanzlr/drafts/<slug>/section-4.webp --prompt "<what the section picture shows>"
+```
 
-**Prompt style:** editorial technology illustration of the article's idea
-(not decoration), deep navy #060B14 ground, single cyan #27D8FF accent, clean
-minimal composition, "no text, no letters, no numbers, no logos, no people".
-Never depict a real company's product UI or logo, and never put figures in an
-image; numbers belong in charts with sources.
+1. `--check` prints the credits left. Exit code 2 from any call means Higgsfield
+   cannot be used right now (tool missing, signed out, out of credits): go to
+   the fallback cover below and say so in the report.
+2. Each call makes one 16:9 picture with `gpt_image_2_6` (about 2 credits,
+   about a minute), then crops and saves it at 1600x900. Use `.jpg` for the
+   cover (link previews on every platform read it) and `.webp` for section
+   pictures. Start the cover and the section picture as two background commands
+   so they run at the same time.
+3. Write only the **subject**: the objects in the picture and how they relate,
+   in two to four plain sentences. The helper adds the house style itself (deep
+   navy ground, cyan light, no text, no people), so do not repeat it. A good
+   subject: "A long queue of small blank speech bubbles enters from the left.
+   Most pass through a central glowing node and leave with a check mark. A few
+   are lifted onto a brighter line that leads to a support headset."
+4. The picture must illustrate the article's idea (not decoration), and the
+   section picture must show something different from the cover. Never depict a
+   real company's product, interface or logo, never a flag, and never put
+   figures in a picture; numbers belong in charts with sources.
+5. Open every saved picture with the Read tool before using it. Run the command
+   once more if a picture has garbled text, a logo, people, or looks off brand;
+   if the second try is also wrong, leave that picture out.
+6. **Clip (optional, one per post at most, 7.5 credits):** the cover brought to
+   life, placed on a section that has no picture, chart or table (usually the
+   first). Describe what moves in the cover, nothing new:
+   `higgsfield generate create kling3_0_turbo --prompt "Slow gentle push in. <what moves: packets travel along the lines, the gear turns slowly>. Seamless loop, calm slow motion, the composition stays the same, no text, no letters, no new objects, no people, no camera shake, no cuts." --start-image ~/.raanzlr/drafts/<slug>/cover.jpg --duration 5 --resolution 720p --aspect_ratio 16:9 --wait --wait-timeout 15m --json`
+   Download `result_url` (about 3 MB), then shrink it to about 400 KB:
+   `ffmpeg -v error -y -i clip-src.mp4 -an -c:v libx264 -crf 24 -preset slow -pix_fmt yuv420p -movflags +faststart ~/.raanzlr/drafts/<slug>/clip.mp4`
+   Pull three frames and look at them (first, middle, last); if the subject
+   drifts out of frame near the end, cut the clip there with `-frames:v <n>`.
+   If the command reports a lost connection, check
+   `higgsfield generate list --json` before retrying: the job usually finished
+   and was already charged. If the clip cannot be made, publish without it.
 
-**Using the media in the post:** reference Higgsfield `result_url`s directly
-(`image`, section `image`, section `video`) and set `aiGenerated: true` on those
-sections. The endpoint copies everything into Storage (`blog-images`,
-`blog-videos`). Do not pass large local files: payloads over 3 MB are refused.
-Give each visual an `imageCaption` (EN + AR) that says what it shows.
+**Using the media in the post:** in `post.json` set `"image": "cover.jpg"` and,
+on the section the picture belongs to, `"image": "section-4.webp"` (paths are
+relative to `post.json`; `submit-draft.mjs` sends them along and the endpoint
+stores them in `blog-images`). A clip goes on its section as
+`"video": "clip.mp4"` together with `"image": "cover.jpg"`, which the page uses
+as the still frame before the clip plays (the endpoint stores the clip in
+`blog-videos`). Set `aiGenerated: true` on every section that carries
+generated media and give it an `imageCaption` (EN + AR) that says what the
+picture or clip shows. Never reference a raw 2K PNG or an uncompressed clip: a
+payload over 3 MB is refused.
 
 **Web images:** you may find and use a real image related to the subject only
 when its licence allows reuse (Wikimedia Commons CC0 / CC BY / public domain,
@@ -174,22 +212,29 @@ the licence, set `imageCredit: { label: "<Author or org> / <licence>", url:
 not screenshot or re-host benchmark sites or vendor charts; rebuild the data as
 a chart or table and link the source.
 
-**Fallback cover:** if Higgsfield is unavailable entirely, render the brand
-schematic with `node tools/insights/cover.mjs cover-spec.json cover.png` (free).
+**Fallback cover:** only when `hf-image.mjs` exits with code 2 (Higgsfield
+cannot be used) or fails twice in a row, do not stop: render the brand
+schematic with `node tools/insights/cover.mjs cover-spec.json cover.png` (free)
+as the cover, carry the data with charts and tables, and put
+"NO HIGGSFIELD PICTURES" with the reason on the first line of the report so the
+owner can fix it. A missing connector tool is never a reason for the fallback.
 
-**Cost awareness:** each post spends credits on about two images and at most one
-5-second clip. Skip the clip when it adds nothing.
+**Cost awareness:** each post spends about 4 credits on two pictures, plus 7.5
+if it has a clip. Skip the clip when it adds nothing.
 
 ## 6. Check, submit, report
 
 ```bash
-mkdir -p ~/.raanzlr/drafts/<slug>          # post.json + cover.png live here, never in the repo
+mkdir -p ~/.raanzlr/drafts/<slug>          # post.json and its pictures live here, never in the repo
 node tools/insights/check-post.mjs ~/.raanzlr/drafts/<slug>/post.json
-node tools/insights/submit-draft.mjs ~/.raanzlr/drafts/<slug>/post.json
+node tools/insights/submit-draft.mjs ~/.raanzlr/drafts/<slug>/post.json --publish
 ```
 
+Exit code 3 / "NOT PUBLISHED" means the endpoint only saved a draft (the
+deployed function lacks publish support); report it, don't retry in a loop.
+
 Fix every ERROR (the checker enforces the rules above, including live internal
-links and Arabic dashes). Read the warnings and fix what's reasonable. Re-running
+links and dashes in either language). Read the warnings and fix what's reasonable. Re-running
 submit on the same slug updates the draft; a slug that is already published is
 refused by design.
 

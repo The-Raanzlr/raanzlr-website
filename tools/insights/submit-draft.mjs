@@ -2,8 +2,12 @@
 /**
  * Send a checked post to the create-post-draft edge function as a DRAFT.
  *
- *   node tools/insights/submit-draft.mjs path/to/post.json [--dry-run]
+ *   node tools/insights/submit-draft.mjs path/to/post.json [--dry-run] [--publish]
  *   node tools/insights/submit-draft.mjs --list      # existing posts + drafts
+ *
+ * - --publish asks the endpoint to publish right after saving (the site
+ *   rebuilds automatically). If the endpoint only saved a draft, the script
+ *   says so and exits with code 3.
  *
  * - Runs check-post.mjs first; any error stops the upload.
  * - Image fields may be local paths (relative to the JSON file); they are
@@ -44,9 +48,11 @@ function inline(ref, baseDir) {
   return `data:${type};base64,${readFileSync(path).toString("base64")}`;
 }
 
-const [file, flag] = process.argv.slice(2);
+const [file, ...rest] = process.argv.slice(2);
+const flags = new Set(rest);
+const publish = flags.has("--publish");
 if (!file) {
-  console.error("usage: node tools/insights/submit-draft.mjs post.json [--dry-run] | --list");
+  console.error("usage: node tools/insights/submit-draft.mjs post.json [--dry-run] [--publish] | --list");
   process.exit(1);
 }
 
@@ -74,6 +80,7 @@ if (errors.length) {
 const base = dirname(resolve(file));
 const payload = {
   ...post,
+  ...(publish ? { publish: true } : {}),
   image: inline(post.image, base),
   sections: post.sections.map((s) => ({
     ...s,
@@ -94,8 +101,8 @@ if (bytes > 3 * 1024 * 1024) {
   process.exit(1);
 }
 
-if (flag === "--dry-run") {
-  console.log(`\nDry run OK: ${post.slug} would be sent as a draft (${JSON.stringify(payload).length} bytes).`);
+if (flags.has("--dry-run")) {
+  console.log(`\nDry run OK: ${post.slug} would be sent ${publish ? "and published" : "as a draft"} (${JSON.stringify(payload).length} bytes).`);
   process.exit(0);
 }
 
@@ -111,7 +118,20 @@ if (!res.ok) {
   for (const p of out.problems ?? []) console.error(`  - ${p}`);
   process.exit(1);
 }
+if (out.action === "published") {
+  console.log(`\nPublished: #${out.id} ${out.slug} (${out.images_stored} image(s) stored). The site rebuilds in about a minute.`);
+  console.log(`Live: ${out.live.en}`);
+  console.log(`      ${out.live.ar}`);
+  process.exit(0);
+}
 console.log(`\nDraft ${out.action}: #${out.id} ${out.slug} (${out.images_stored} image(s) stored)`);
+if (publish) {
+  console.error(
+    `\nNOT PUBLISHED: the endpoint saved a draft and ignored --publish. The deployed create-post-draft ` +
+      `function predates publish support; redeploy it (needs a Supabase access token).`,
+  );
+}
 console.log(`Review in Admin: https://raanzlr.com/admin → Blog → ${out.slug}`);
 console.log(`Preview (signed-in admin tab): ${out.preview.en}`);
 console.log(`                               ${out.preview.ar}`);
+if (publish) process.exit(3);

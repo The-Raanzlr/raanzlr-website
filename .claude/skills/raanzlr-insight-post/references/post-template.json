@@ -6,20 +6,20 @@
   "excerpt_ar": "جملة أو جملتان تذكران الخلاصة ولمن تفيد.",
   "tag_en": "AI Models",
   "tag_ar": "نماذج الذكاء الاصطناعي",
-  "image": "cover.png",
-  "seo_title_en": "≤ 60 chars, no ' — Raanzlr' suffix (the site adds it)",
+  "image": "cover.jpg",
+  "seo_title_en": "≤ 60 chars, no ' | Raanzlr' suffix (the site adds it)",
   "seo_title_ar": "≤ 60 حرفاً",
-  "seo_description_en": "140–160 chars. States the answer and the main entities.",
+  "seo_description_en": "140 to 160 chars. States the answer and the main entities.",
   "seo_description_ar": "١٤٠ إلى ١٦٠ حرفاً تقريباً، بلا شرطات.",
   "seo_keywords_en": "primary keyword, secondary keyword, entity",
   "seo_keywords_ar": "الكلمة الرئيسية, كلمة ثانوية",
 
-  "answer_block_en": { "q": "The question a buyer actually searches?", "a": "40–80 words, answer first, sourced numbers only." },
+  "answer_block_en": { "q": "The question a buyer actually searches?", "a": "40 to 80 words, answer first, sourced numbers only." },
   "answer_block_ar": { "q": "السؤال كما يبحث عنه القارئ؟", "a": "٤٠ إلى ٨٠ كلمة، الإجابة أولاً." },
   "faq_en": [
-    { "q": "Question 1?", "a": "40–80 words." },
-    { "q": "Question 2?", "a": "40–80 words." },
-    { "q": "Question 3?", "a": "40–80 words." }
+    { "q": "Question 1?", "a": "40 to 80 words." },
+    { "q": "Question 2?", "a": "40 to 80 words." },
+    { "q": "Question 3?", "a": "40 to 80 words." }
   ],
   "faq_ar": [
     { "q": "السؤال ١؟", "a": "٤٠ إلى ٨٠ كلمة." },
@@ -74,8 +74,8 @@
     {
       "heading": { "en": "Single-series chart example", "ar": "مثال رسم بسلسلة واحدة" },
       "body": { "en": "Text.", "ar": "نص." },
-      "image": "https://<higgsfield result_url>.png",
-      "video": "https://<higgsfield result_url>.mp4",
+      "image": "section-5.webp",
+      "video": "https://<higgsfield clip result_url>.mp4",
       "aiGenerated": true,
       "imageCaption": { "en": "What the image shows.", "ar": "ما تعرضه الصورة." },
       "chart": {
@@ -89,7 +89,7 @@
     {
       "heading": { "en": "What this means for business automation", "ar": "ماذا يعني هذا لأتمتة الأعمال؟" },
       "body": {
-        "en": "80–140 words. Capability, not track record. Link 2+ services and 1+ market: [AI agents](/en/services/ai-chatbots), [workflow automation](/en/services/workflow-automation), [Saudi Arabia](/en/markets/saudi-arabia).",
+        "en": "80 to 140 words. Capability, not track record. Link 2+ services and 1+ market: [AI agents](/en/services/ai-chatbots), [workflow automation](/en/services/workflow-automation), [Saudi Arabia](/en/markets/saudi-arabia).",
         "ar": "٨٠ إلى ١٤٠ كلمة. روابط: [وكلاء الذكاء الاصطناعي](/ar/services/ai-chatbots) و[أتمتة سير العمل](/ar/services/workflow-automation) و[السعودية](/ar/markets/saudi-arabia)."
       }
     },

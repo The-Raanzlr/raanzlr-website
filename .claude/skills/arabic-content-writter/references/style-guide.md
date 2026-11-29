@@ -29,18 +29,16 @@ this with `ai-detection-rules.md` (what to avoid) — this file is what to do.
 
 The approved copy uses **Arabic-Indic numerals** (`٠١٢٣٤٥٦٧٨٩`) in Arabic prose:
 
-- Percentages: `٩٠٪+`, `٧٦٪`, `+٨٫٤٪`, `٥٣٪`, `حتى ٣٠–٤٠٪`
+- Percentages: `٩٠٪+`, `٧٦٪`, `+٨٫٤٪`, `٥٣٪`, `حتى ٣٠ إلى ٤٠٪`
 - Large numbers: `٢٫٠٨ تريليون دولار`, `٧٣٩٫٦ مليار دولار`, `١٣٥٫٢ مليار دولار`
 - Decimal separator is the Arabic decimal `٫` (e.g. `٢٫٠٨`), thousands as written
   in the notes.
 - Years: `٢٠٣٤`, `٢٠٣٠`, `٢٠٢٦`.
 - The percent sign used is the Arabic `٪`.
 
-> Note: within a numeric **range** the notes sometimes keep a short dash
-> (`٣٠–٤٠٪`). A dash inside a number range is a numeric convention, not prose
-> punctuation. The zero-dash rule targets **prose** em/en dashes. When possible
-> prefer `٣٠ إلى ٤٠٪` in body text, but a range dash in a stat figure is
-> tolerable. Never use a prose em-dash.
+> Note: a numeric **range** takes no dash either (owner's direction,
+> 2026-11-29: no em or en dashes anywhere). Write `٣٠ إلى ٤٠٪` or
+> `من ٣٠ إلى ٤٠٪`, in stat figures as well as in body text.
 
 ## Latin terms — keep untranslated, inline in Arabic
 
