@@ -1,13 +1,38 @@
-import React from "react";
+import React, { useState } from "react";
+import { motion, type MotionValue } from "framer-motion";
+import {
+  ArrowUpRight,
+  Building2,
+  Factory,
+  GraduationCap,
+  Heart,
+  Hotel,
+  Scale,
+  ShoppingCart,
+  Truck,
+} from "lucide-react";
 import { Link } from "../components/LocalizedLink";
-import { motion } from "framer-motion";
-import { Building2, ShoppingCart, Heart, GraduationCap, Truck, Hotel, Scale, Factory, ArrowRight } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
-import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
-import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import SEO from "../components/SEO";
+import Schematic from "../components/home/Schematic";
+import PageHero from "../components/site/PageHero";
+import PageSheet from "../components/site/PageSheet";
+import ClosingBand from "../components/site/ClosingBand";
+import IndustryReel from "../components/site/IndustryReel";
+import { INDUSTRY_SCHEMATICS } from "../components/site/IndustryArt";
 import { itemListSchema } from "../lib/pageSchema";
+
+/**
+ * Industries hub.
+ *
+ *   hero     the page heading over a picture, with a quick index of the
+ *            eight industries at its foot on wide screens
+ *   reel     the industries as a pinned, sideways-travelling row of posters:
+ *            each poster's picture drifts as the row moves, and hovering one
+ *            draws that industry as a schematic over it
+ *   close    the closing band
+ */
 
 const INDUSTRIES = [
   {
@@ -68,11 +93,107 @@ const INDUSTRIES = [
   },
 ];
 
-export default function Industries() {
+type Industry = (typeof INDUSTRIES)[number];
+
+const arrowUp =
+  "ease-move h-4 w-4 text-signal-text [--ease-ms:300ms] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5";
+
+/**
+ * One industry as a poster: a dark island in both themes, the picture full
+ * bleed behind the words. Hovering (mouse) or focusing (keyboard) dims the
+ * picture and draws the industry as a schematic in the space above the words.
+ */
+function Poster({
+  industry,
+  index,
+  drift,
+  drawn,
+  onDraw,
+}: {
+  industry: Industry;
+  index: number;
+  drift: MotionValue<string>;
+  drawn: boolean;
+  onDraw: (key: string | null) => void;
+}) {
   const { isAr } = useLang();
+  const content = isAr ? industry.ar : industry.en;
+  const Icon = industry.icon;
+  const spec = INDUSTRY_SCHEMATICS[industry.key];
 
   return (
-    <div className="relative">
+    <Link
+      to={`/industries/${industry.key}`}
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") onDraw(industry.key);
+      }}
+      onPointerLeave={() => onDraw(null)}
+      onFocus={(e) => {
+        if (e.currentTarget.matches(":focus-visible")) onDraw(industry.key);
+      }}
+      onBlur={() => onDraw(null)}
+      className="group dark relative flex h-[33rem] w-[min(84vw,21rem)] flex-col overflow-clip rounded-3xl border border-rule bg-canvas text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal lg:h-[max(32rem,min(66svh,38rem))] lg:w-[clamp(21rem,30vw,28rem)]"
+    >
+      <motion.img
+        src={industry.image}
+        alt=""
+        width={1600}
+        height={893}
+        loading="lazy"
+        decoding="async"
+        className="ease-move absolute inset-y-0 -left-[7%] h-full w-[114%] max-w-none object-cover [--ease-ms:700ms] group-hover:scale-105 group-focus-visible:scale-105"
+        style={{ x: drift }}
+      />
+      {/* quiet ground under the words; the whole picture dims on hover */}
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/85 via-50% to-canvas/15" />
+      <div
+        aria-hidden
+        className="ease-fade absolute inset-0 bg-canvas/60 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+      />
+
+      <div className="relative flex items-center justify-between p-5">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-rule-strong bg-canvas/60 text-signal-text">
+          <Icon aria-hidden className="h-5 w-5" strokeWidth={1.5} />
+        </span>
+        <span aria-hidden dir="ltr" className="t-data text-ink-2">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+      </div>
+
+      {/* how it works, drawn in the space above the words */}
+      <div className="relative min-h-0 flex-1 px-6">
+        {drawn && spec ? <Schematic spec={spec} flip={isAr} className="h-full w-full" /> : null}
+      </div>
+
+      <div className="relative p-6 pt-4">
+        <h2 className="t-title text-[1.5rem]">{content.title}</h2>
+        <p className="t-body mt-2.5 text-[0.9375rem]">{content.desc}</p>
+        <ul className="mt-4 flex flex-wrap gap-1.5">
+          {content.tags.map((tag) => (
+            <li
+              key={tag}
+              className="rounded-full border border-rule-strong bg-canvas/40 px-2.5 py-1.5 text-[0.8125rem] leading-none text-ink-2"
+            >
+              {tag}
+            </li>
+          ))}
+        </ul>
+        <span className="mt-2 inline-flex min-h-11 items-center gap-2 text-[0.875rem] font-semibold text-ink-2 group-hover:text-ink">
+          {isAr ? "اكتشف المزيد" : "Explore"}
+          <ArrowUpRight className={arrowUp} aria-hidden />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+export default function Industries() {
+  const { isAr } = useLang();
+  const [drawn, setDrawn] = useState<string | null>(null);
+  const pageTitle = isAr ? "القطاعات" : "Industries";
+
+  return (
+    <div data-testid="industries-page" className="relative isolate bg-canvas text-ink">
       <SEO
         pageKey="industries"
         path="/industries"
@@ -88,90 +209,60 @@ export default function Industries() {
         )}
       />
 
-      <section className="relative min-h-[60vh] flex items-center overflow-hidden pt-28 sm:pt-32">
-        <div className="absolute inset-0 bg-grid" />
-        <div className="absolute inset-0 bg-radial-fade" />
-        <div className="absolute -top-20 left-1/3 h-[400px] w-[400px] rounded-full bg-blue-600/10 blur-[100px]" />
-        <div className="noise absolute inset-0" />
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8 w-full py-16 sm:py-20">
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300">
-            {isAr ? "القطاعات" : "INDUSTRIES"}
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}
-            className="mt-6 max-w-4xl font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.04] tracking-tighter text-chrome">
-            {isAr ? "القطاعات" : "Industries"}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25 }}
-            className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65">
-            {isAr
-              ? "لكل قطاع تحدياته ومتطلباته الخاصة، لذلك نصمم حلول الذكاء الاصطناعي والبرمجيات بما يتناسب مع طبيعة كل نشاط، مع التركيز على تحسين الكفاءة، وأتمتة العمليات، وتقديم حلول مرنة تدعم نمو الأعمال."
-              : "Each industry has its unique challenges and requirements, so we design AI and software solutions tailored to each sector's nature, focusing on improving efficiency, automating processes, and delivering flexible solutions that support business growth."}
-          </motion.p>
-        </div>
-      </section>
-
-      <PulseDivider />
-
-      <section className="relative py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {INDUSTRIES.map((ind) => {
-              const Icon = ind.icon;
-              const content = isAr ? ind.ar : ind.en;
-              return (
-                <StaggerItem key={ind.key}>
-                  <Link to={`/industries/${ind.key}`} className="group relative overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/[0.02] hover:border-cyan-400/30 transition-colors h-full flex flex-col block">
-                    <div className="relative h-36 overflow-hidden">
-                      <img src={ind.image} alt={content.title} loading="lazy" className="w-full h-full object-cover opacity-100" />
-                      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background hidden dark:block" />
-                      <div className="absolute bottom-3 left-4">
-                        <div className="h-10 w-10 rounded-xl border border-cyan-400/40 bg-cyan-400/10 flex items-center justify-center">
-                          <Icon className="h-5 w-5 text-cyan-300" />
-                        </div>
-                      </div>
-                    </div>
-                    <div className="p-5 flex flex-col flex-1">
-                      <h3 className="font-display text-lg font-semibold text-foreground">{content.title}</h3>
-                      <p className="mt-2 text-sm text-foreground/55 leading-relaxed flex-1">{content.desc}</p>
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {content.tags.map((tag) => (
-                          <span key={tag} className="text-[10px] font-mono-accent uppercase tracking-[0.15em] px-2 py-1 rounded-full border border-cyan-400/20 text-primary bg-cyan-400/5">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="mt-4 pt-4 border-t border-foreground/5 flex items-center gap-1.5 text-xs font-mono-accent uppercase tracking-[0.15em] text-primary/80 group-hover:text-primary transition-colors">
-                        {isAr ? "اكتشف المزيد" : "Explore"}
-                        <ArrowRight className="h-3 w-3 rtl:rotate-180" />
-                      </div>
-                    </div>
+      <PageHero
+        title={pageTitle}
+        lead={
+          isAr
+            ? "لكل قطاع تحدياته ومتطلباته الخاصة، لذلك نصمم حلول الذكاء الاصطناعي والبرمجيات بما يتناسب مع طبيعة كل نشاط، مع التركيز على تحسين الكفاءة، وأتمتة العمليات، وتقديم حلول مرنة تدعم نمو الأعمال."
+            : "Each industry has its unique challenges and requirements, so we design AI and software solutions tailored to each sector's nature, focusing on improving efficiency, automating processes, and delivering flexible solutions that support business growth."
+        }
+        image="/industries/logistics.webp"
+        imageWidth={1600}
+        imageHeight={893}
+        imagePosition="50% 42%"
+        foot={
+          <nav aria-label={pageTitle} className="border-t border-rule pt-2">
+            {/* one swipeable line on narrow screens, a wrapping row on wide ones */}
+            <ul className="-mx-[var(--gutter)] flex gap-x-8 overflow-x-auto px-[var(--gutter)] py-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
+              {INDUSTRIES.map((ind) => (
+                <li key={ind.key} className="flex-none">
+                  <Link
+                    to={`/industries/${ind.key}`}
+                    className="focus-ring inline-flex min-h-11 items-center whitespace-nowrap text-[0.9375rem] font-semibold text-ink-2 hover:text-ink"
+                  >
+                    <span className="link-draw">{isAr ? ind.ar.title : ind.en.title}</span>
                   </Link>
-                </StaggerItem>
-              );
-            })}
-          </Stagger>
-        </div>
-      </section>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        }
+      />
 
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center">
-          <Reveal>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-chrome">
-              {isAr ? "لم تجد قطاعك هنا؟" : "Don't see your industry here?"}
-            </h2>
-            <p className="mt-4 text-foreground/60 max-w-lg mx-auto">
-              {isAr
-                ? "نعمل مع شركات في طيف واسع من القطاعات. تواصل معنا لنناقش كيف يمكننا تطبيق تخصصنا في حل تحديات قطاعك."
-                : "We work with companies across a wide spectrum of verticals. Reach out to discuss how we can apply our expertise to your industry's unique challenges."}
-            </p>
-            <div className="mt-8 flex justify-center gap-4 flex-wrap">
-              <MagneticButton to="/contact" ctaLocation="industries_hub_cta">{isAr ? "تحدث مع خبير" : "Talk to an Expert"}</MagneticButton>
-              <MagneticButton to="/services" variant="ghost">{isAr ? "استعرض الخدمات" : "View Our Services"}</MagneticButton>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <PageSheet>
+        {/* REEL: the industries travel sideways past a pinned frame. */}
+        <IndustryReel items={INDUSTRIES} itemKey={(ind) => ind.key} label={pageTitle}>
+          {(ind, i, drift) => (
+            <Poster industry={ind} index={i} drift={drift} drawn={drawn === ind.key} onDraw={setDrawn} />
+          )}
+        </IndustryReel>
+
+        <ClosingBand
+          title={isAr ? "لم تجد قطاعك هنا؟" : "Don't see your industry here?"}
+          text={
+            isAr
+              ? "نعمل مع شركات في طيف واسع من القطاعات. تواصل معنا لنناقش كيف يمكننا تطبيق تخصصنا في حل تحديات قطاعك."
+              : "We work with companies across a wide spectrum of verticals. Reach out to discuss how we can apply our expertise to your industry's unique challenges."
+          }
+        >
+          <MagneticButton to="/contact" ctaLocation="industries_hub_cta">
+            {isAr ? "تحدث مع خبير" : "Talk to an Expert"}
+          </MagneticButton>
+          <MagneticButton to="/services" variant="ghost">
+            {isAr ? "استعرض الخدمات" : "View Our Services"}
+          </MagneticButton>
+        </ClosingBand>
+      </PageSheet>
     </div>
   );
 }

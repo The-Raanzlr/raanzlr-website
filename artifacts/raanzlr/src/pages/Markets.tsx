@@ -1,31 +1,47 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { Globe2, MapPin } from "lucide-react";
+import React, { useMemo } from "react";
+import { CodeXml, Headphones, ListChecks, Rocket, ScanSearch } from "lucide-react";
 import { Link } from "../components/LocalizedLink";
 import { useLang } from "../contexts/LanguageContext";
-import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
-import PulseDivider from "../components/PulseDivider";
-import Heartbeat from "../components/Heartbeat";
-
+import MagneticButton from "../components/MagneticButton";
 import SEO from "../components/SEO";
+import MarketFlag from "../components/site/MarketFlag";
+import Words from "../components/motion/Words";
+import ScrubText from "../components/home/ScrubText";
+import type { SchematicSpec } from "../components/home/Schematic";
+import PageHero from "../components/site/PageHero";
+import PageSheet from "../components/site/PageSheet";
+import SchematicPicture from "../components/site/SchematicPicture";
+import ClosingBand from "../components/site/ClosingBand";
+import MarketAtlas, { type MarketAtlasItem } from "../components/site/MarketAtlas";
 import { itemListSchema } from "../lib/pageSchema";
 import { trackCta } from "../lib/analytics";
-import FlagImage from "../components/FlagImage";
+
+/**
+ * Markets hub.
+ *
+ *   hero      the page heading over the world picture, with every market's
+ *             flag as a quick index at its foot on wide screens
+ *   atlas     the markets as a browsable index beside one pinned stage: the
+ *             stage shows the picture, flag and name of the market being
+ *             read (the row at the centre of the screen, or under the pointer)
+ *   delivery  how the work is delivered, beside the route drawn as a schematic
+ *   close     the closing band
+ */
 
 const MARKETS = [
   {
     flag: "🇺🇸",
     code: "US",
     slug: "united-states",
-    en: { name: "United States", region: "North America", sub: "Remote, US-wide", desc: "Remote AI automation and custom software services for US businesses — AI agents, workflow automation, dashboards, and integrations. Raanzlr is registered in Wyoming and delivers every engagement online.", highlights: ["Wyoming-registered company", "Calls in your US time zone", "You own the code and accounts"] },
-    ar: { name: "الولايات المتحدة", region: "أمريكا الشمالية", sub: "عن بُعد، جميع الولايات", desc: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد لشركات الولايات المتحدة — وكلاء ذكاء اصطناعي وأتمتة عمليات ولوحات بيانات وتكاملات. راانزلر مسجّلة في وايومنغ وتنفّذ كل مشروع عبر الإنترنت.", highlights: ["شركة مسجّلة في وايومنغ", "مكالمات ضمن منطقتكم الزمنية", "تملكون الشيفرة والحسابات"] },
+    en: { name: "United States", region: "North America", sub: "Remote, US-wide", desc: "Remote AI automation and custom software services for US businesses: AI agents, workflow automation, dashboards, and integrations. Raanzlr is registered in Wyoming and delivers every engagement online.", highlights: ["Wyoming-registered company", "Calls in your US time zone", "You own the code and accounts"] },
+    ar: { name: "الولايات المتحدة", region: "أمريكا الشمالية", sub: "عن بُعد، جميع الولايات", desc: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد لشركات الولايات المتحدة: وكلاء ذكاء اصطناعي وأتمتة عمليات ولوحات بيانات وتكاملات. راانزلر مسجّلة في وايومنغ وتنفّذ كل مشروع عبر الإنترنت.", highlights: ["شركة مسجّلة في وايومنغ", "مكالمات ضمن منطقتكم الزمنية", "تملكون الشيفرة والحسابات"] },
   },
   {
     flag: "🇨🇦",
     code: "CA",
     slug: "canada",
-    en: { name: "Canada", region: "North America", sub: "Remote, Canada-wide", desc: "Remote AI automation and custom software services available for Canadian businesses. Raanzlr has no Canadian office; data-handling and storage-location decisions are made with the client.", highlights: ["No Canadian office — fully remote", "PIPEDA-aware technical controls", "English/French bilingual systems"] },
-    ar: { name: "كندا", region: "أمريكا الشمالية", sub: "عن بُعد، جميع أنحاء كندا", desc: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد متاحة للشركات الكندية. لا يوجد لراانزلر مكتب في كندا، وتُحدَّد خيارات التعامل مع البيانات ومكان تخزينها مع العميل.", highlights: ["لا مكتب في كندا — عن بُعد بالكامل", "ضوابط تقنية تراعي PIPEDA", "أنظمة ثنائية اللغة إنجليزي/فرنسي"] },
+    en: { name: "Canada", region: "North America", sub: "Remote, Canada-wide", desc: "Remote AI automation and custom software services available for Canadian businesses. Raanzlr has no Canadian office; data-handling and storage-location decisions are made with the client.", highlights: ["No Canadian office, fully remote", "PIPEDA-aware technical controls", "English/French bilingual systems"] },
+    ar: { name: "كندا", region: "أمريكا الشمالية", sub: "عن بُعد، جميع أنحاء كندا", desc: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد متاحة للشركات الكندية. لا يوجد لراانزلر مكتب في كندا، وتُحدَّد خيارات التعامل مع البيانات ومكان تخزينها مع العميل.", highlights: ["لا مكتب في كندا، عن بُعد بالكامل", "ضوابط تقنية تراعي PIPEDA", "أنظمة ثنائية اللغة إنجليزي/فرنسي"] },
   },
   {
     flag: "🇸🇦",
@@ -73,7 +89,7 @@ const MARKETS = [
     flag: "SYRIA_FLAG",
     code: "SY",
     slug: "syria",
-    en: { name: "Syria", region: "Levant", sub: "Damascus, Aleppo", desc: "Raanzlr offers carefully scoped software and operational systems for Syrian organisations, distributed teams, and diaspora-led initiatives — built to strengthen coordination and continuity, delivered remotely.", highlights: ["Arabic-native systems", "Distributed-team coordination", "Careful data-access design"] },
+    en: { name: "Syria", region: "Levant", sub: "Damascus, Aleppo", desc: "Raanzlr offers carefully scoped software and operational systems for Syrian organisations, distributed teams, and diaspora-led initiatives, built to strengthen coordination and continuity, delivered remotely.", highlights: ["Arabic-native systems", "Distributed-team coordination", "Careful data-access design"] },
     ar: { name: "سوريا", region: "بلاد الشام", sub: "دمشق وحلب", desc: "ندعم المؤسسات والفرق الموزعة والمبادرات التي يقودها سوريون في المهجر بأنظمة برمجية وتشغيلية محددة النطاق، تعزز التنسيق واستمرارية العمل.", highlights: ["أنظمة تبدأ من العربية", "تنسيق الفرق الموزعة", "تصميم حذر لصلاحيات الوصول إلى البيانات"] },
   },
   {
@@ -92,11 +108,69 @@ const MARKETS = [
   },
 ];
 
+/** The markets that have a picture of their own in /public/markets. */
+const WITH_PICTURE = new Set([
+  "saudi-arabia",
+  "uae",
+  "qatar",
+  "kuwait",
+  "bahrain",
+  "oman",
+  "syria",
+  "turkey",
+  "europe",
+]);
+
+/** A market's picture; the two remote-only markets share the world picture. */
+function pictureOf(slug: string) {
+  return WITH_PICTURE.has(slug)
+    ? { picture: `/markets/${slug}.webp`, pictureWidth: 1600, pictureHeight: 893 }
+    : { picture: "/about-hero-global.webp", pictureWidth: 2000, pictureHeight: 848 };
+}
+
+/** The remote delivery route the copy names: discovery, planning, development, launch, support. */
+const DELIVERY_SPEC: SchematicSpec = {
+  width: 320,
+  height: 200,
+  nodes: [
+    { id: "discover", x: 34, y: 100, icon: ScanSearch },
+    { id: "plan", x: 97, y: 100, icon: ListChecks },
+    { id: "build", x: 160, y: 100, icon: CodeXml, kind: "signal" },
+    { id: "launch", x: 223, y: 100, icon: Rocket },
+    { id: "support", x: 286, y: 100, icon: Headphones },
+  ],
+  wires: [
+    { from: "discover", to: "plan" },
+    { from: "plan", to: "build" },
+    { from: "build", to: "launch" },
+    { from: "launch", to: "support" },
+  ],
+};
+
 export default function Markets() {
-  const { isAr, localizedPath } = useLang();
+  const { t, isAr } = useLang();
+  const pageTitle = isAr ? "الأسواق" : "Markets";
+
+  const items = useMemo<MarketAtlasItem[]>(
+    () =>
+      MARKETS.map((m) => {
+        const content = isAr ? m.ar : m.en;
+        return {
+          code: m.code,
+          slug: m.slug,
+          ...pictureOf(m.slug),
+          name: content.name,
+          region: content.region,
+          sub: content.sub,
+          desc: content.desc,
+          highlights: content.highlights,
+        };
+      }),
+    [isAr],
+  );
 
   return (
-    <div className="relative">
+    <div data-testid="markets-page" className="relative isolate bg-canvas text-ink">
       <SEO
         pageKey="markets"
         path="/markets"
@@ -112,111 +186,96 @@ export default function Markets() {
         )}
       />
 
-      <section className="relative min-h-[60vh] flex items-center overflow-hidden pt-28 sm:pt-32">
-        <div className="absolute inset-0 bg-grid" />
-        <div className="absolute inset-0 bg-radial-fade" />
-        <div className="noise absolute inset-0" />
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8 w-full py-16 sm:py-20">
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300">
-            <Globe2 className="h-3.5 w-3.5" /> {isAr ? "الأسواق" : "MARKETS"}
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}
-            className="mt-6 max-w-4xl font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.04] tracking-tighter text-chrome">
-            {isAr ? "الأسواق" : "Markets"}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25 }}
-            className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65">
-            {isAr
-              ? "نطور حلول الذكاء الاصطناعي والبرمجيات المخصصة للشركات في أسواق متعددة، مع مراعاة احتياجات كل سوق، واختلاف بيئات العمل، والمتطلبات التنظيمية، وطبيعة المستخدمين، لضمان حلول عملية وقابلة للتوسع."
-              : "We develop AI solutions and custom software for companies in multiple markets, taking into account each market's needs, different work environments, regulatory requirements, and user characteristics, to ensure practical and scalable solutions."}
-          </motion.p>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.5 }} className="mt-8">
-            <Heartbeat className="w-48 h-8" />
-          </motion.div>
-        </div>
-      </section>
-
-      <PulseDivider />
-
-      <section className="relative py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {MARKETS.map((m) => {
-              const content = isAr ? m.ar : m.en;
-              return (
-                <StaggerItem key={m.code}>
-                  <Link 
-                     to={localizedPath(`/markets/${m.slug}`)}
-                    className="group relative overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/[0.02] hover:border-cyan-400/30 transition-colors p-6 h-full flex flex-col block"
+      <PageHero
+        title={pageTitle}
+        lead={
+          isAr
+            ? "نطور حلول الذكاء الاصطناعي والبرمجيات المخصصة للشركات في أسواق متعددة، مع مراعاة احتياجات كل سوق، واختلاف بيئات العمل، والمتطلبات التنظيمية، وطبيعة المستخدمين، لضمان حلول عملية وقابلة للتوسع."
+            : "We develop AI solutions and custom software for companies in multiple markets, taking into account each market's needs, different work environments, regulatory requirements, and user characteristics, to ensure practical and scalable solutions."
+        }
+        image="/about-hero-global.webp"
+        imageWidth={2000}
+        imageHeight={848}
+        foot={
+          <nav aria-label={pageTitle} className="border-t border-rule pt-2">
+            {/* one swipeable line on narrow screens, a wrapping row on wide ones */}
+            <ul className="-mx-[var(--gutter)] flex gap-x-7 overflow-x-auto px-[var(--gutter)] py-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
+              {MARKETS.map((m) => (
+                <li key={m.code} className="flex-none">
+                  <Link
+                    to={`/markets/${m.slug}`}
+                    className="focus-ring inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap text-[0.9375rem] font-semibold text-ink-2 hover:text-ink"
                   >
-                    <div className="shimmer-layer absolute inset-0 pointer-events-none" />
-                    <div className="flex items-center justify-between mb-4">
-                      <FlagImage code={m.code} alt={`${content.name} flag`} className="w-14 h-10 object-cover rounded-sm" />
-                      <span className="text-[10px] font-mono-accent uppercase tracking-[0.18em] px-2 py-1 rounded-full border border-foreground/10 text-foreground/40">{content.region}</span>
-                    </div>
-                    <h3 className="font-display text-xl font-bold text-foreground">{content.name}</h3>
-                    <div className="flex items-center gap-1.5 mt-1 mb-3">
-                      <MapPin className="h-3 w-3 text-cyan-400" />
-                      <span className="text-xs text-foreground/45">{content.sub}</span>
-                    </div>
-                    <p className="text-sm text-foreground/55 leading-relaxed flex-1">{content.desc}</p>
-                    <ul className="mt-5 space-y-2 pt-4 border-t border-foreground/8">
-                      {content.highlights.map((h, i) => (
-                        <li key={i} className="flex items-center gap-2 text-xs text-cyan-300/80">
-                          <span className="h-1 w-1 rounded-full bg-cyan-400 shrink-0" />
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
+                    <MarketFlag
+                      code={m.code}
+                      alt=""
+                      eager
+                      className="h-5 w-[1.875rem] flex-none rounded-[3px] border border-rule-strong"
+                    />
+                    <span className="link-draw">{isAr ? m.ar.name : m.en.name}</span>
                   </Link>
-                </StaggerItem>
-              );
-            })}
-          </Stagger>
-        </div>
-      </section>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        }
+      />
 
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center">
-          <Reveal>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-chrome">
-              {isAr ? "مسجّلة في الولايات المتحدة. تُنفَّذ عن بُعد." : "Registered in the U.S. Delivered remotely."}
-            </h2>
-            <p className="mt-4 text-foreground/60 max-w-lg mx-auto">
-              {isAr
-                ? "كل مشروع يمرّ عبر الاكتشاف والتخطيط والتطوير والإطلاق والدعم عن بُعد، بجدولة تتوافق مع ساعات عملكم."
-                : "Every engagement runs through remote discovery, planning, development, launch, and support, scheduled to overlap your working hours."}
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <PageSheet>
+        {/* ATLAS: one pinned stage, the markets scroll past it. */}
+        <section className="pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.62)] lg:pb-0 lg:pt-0">
+          <div className="shell">
+            <MarketAtlas items={items} cta={t.cta.viewDetails} flagAlt={(name) => `${name} flag`} />
+          </div>
+        </section>
 
-      {/* CTA Section */}
-      <section className="py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl px-6 lg:px-8">
-          <Reveal>
-            <div className="relative overflow-hidden rounded-3xl border border-cyan-400/20 bg-gradient-to-b from-cyan-500/[0.06] to-transparent p-8 sm:p-12 text-center">
-              <div className="absolute inset-0 bg-grid opacity-30" />
-              <div className="relative">
-                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-chrome">
-                  {isAr ? "هل أنت مستعد للبدء؟" : "Ready to get started?"}
-                </h3>
-                <p className="mt-4 text-foreground/60 max-w-lg mx-auto">
-                  {isAr
-                    ? "دعنا نناقش كيف يمكننا مساعدتك في بناء حلول ذكية لسوقك."
-                    : "Let's discuss how we can help you build intelligent solutions for your market."}
-                </p>
-                <div className="mt-8">
-                  <Link to={localizedPath("/contact")} onClick={() => trackCta(isAr ? "تواصل معنا" : "Contact us", "markets_hub_cta")} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-3 text-sm font-bold text-[#050505] hover:opacity-90 transition-opacity">
-                    {isAr ? "تواصل معنا" : "Contact Us"}
-                  </Link>
-                </div>
-              </div>
+        {/* DELIVERY: how every engagement runs, beside the route drawn out. */}
+        <section className="section-pad border-t border-rule bg-paper-2/50">
+          <div className="shell lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-8">
+            <div className="lg:col-span-6">
+              <Words
+                as="h2"
+                className="t-section"
+                text={isAr ? "مسجّلة في الولايات المتحدة. تُنفَّذ عن بُعد." : "Registered in the U.S. Delivered remotely."}
+              />
+              <ScrubText
+                className="t-statement mt-7 max-w-[38rem]"
+                text={
+                  isAr
+                    ? "كل مشروع يمرّ عبر الاكتشاف والتخطيط والتطوير والإطلاق والدعم عن بُعد، بجدولة تتوافق مع ساعات عملكم."
+                    : "Every engagement runs through remote discovery, planning, development, launch, and support, scheduled to overlap your working hours."
+                }
+              />
             </div>
-          </Reveal>
-        </div>
-      </section>
+            <SchematicPicture
+              src="/services/consulting.webp"
+              spec={DELIVERY_SPEC}
+              flip={isAr}
+              from="end"
+              className="mt-10 aspect-[5/4] w-full lg:col-span-5 lg:col-start-8 lg:mt-0"
+            />
+          </div>
+        </section>
+
+        <ClosingBand
+          title={isAr ? "هل أنت مستعد للبدء؟" : "Ready to get started?"}
+          text={
+            isAr
+              ? "دعنا نناقش كيف يمكننا مساعدتك في بناء حلول ذكية لسوقك."
+              : "Let's discuss how we can help you build intelligent solutions for your market."
+          }
+        >
+          {/* The click is reported by hand so the event keeps the label it has
+              always carried; the button's own tracking is switched off. */}
+          <MagneticButton
+            to="/contact"
+            track={false}
+            onClick={() => trackCta(isAr ? "تواصل معنا" : "Contact us", "markets_hub_cta")}
+          >
+            {isAr ? "تواصل معنا" : "Contact Us"}
+          </MagneticButton>
+        </ClosingBand>
+      </PageSheet>
     </div>
   );
 }

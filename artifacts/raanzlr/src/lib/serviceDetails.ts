@@ -29,7 +29,7 @@ export interface StackGroup {
   items: string[];
 }
 
-/** A row cell of "✓" renders as a positive check, "—" as a muted dash. */
+/** A row cell of "✓" renders as a positive check, "-" as a muted dash. */
 export interface SpecTable {
   title: string;
   caption?: string;
@@ -111,42 +111,42 @@ type LocalizedDetail = { en: ServiceDetailContent; ar: ServiceDetailContent };
 const webDevelopment: LocalizedDetail = {
   en: {
     tagline:
-      "Marketing sites, SaaS dashboards, portals, and storefronts — engineered for speed, search, conversion, and years of easy maintenance.",
+      "Marketing sites, SaaS dashboards, portals, and storefronts, engineered for speed, search, conversion, and years of easy maintenance.",
     stats: [
       { value: "≤1.5s", label: "Target mobile LCP", sub: "Core Web Vitals “Good” threshold" },
-      { value: "95–100", label: "Lighthouse scores", sub: "Performance · SEO · A11y" },
-      { value: "2–8 wks", label: "Typical delivery", sub: "Kickoff to launch" },
+      { value: "95 to 100", label: "Lighthouse scores", sub: "Performance · SEO · A11y" },
+      { value: "2 to 8 wks", label: "Typical delivery", sub: "Kickoff to launch" },
       { value: "100%", label: "Bilingual & RTL", sub: "Arabic + English, day one" },
     ],
     sections: [
       {
         eyebrow: "Design & UX",
         title: "Design systems, not just pretty pages",
-        body: "We design a reusable system — type scale, color, spacing, and components — so every page feels consistent and new pages take hours, not weeks. Layouts are built around real user tasks and conversion, with accessibility (WCAG) and responsive behavior from the smallest phone to the widest desktop considered from the first frame.",
+        body: "We design a reusable system (type scale, color, spacing, and components) so every page feels consistent and new pages take hours, not weeks. Layouts are built around real user tasks and conversion, with accessibility (WCAG) and responsive behavior from the smallest phone to the widest desktop considered from the first frame.",
         bullets: ["Wireframes → high-fidelity UI", "Reusable component library", "Mobile-first, responsive", "WCAG AA accessibility"],
       },
       {
         eyebrow: "Frontend",
         title: "Frontend engineering that stays fast",
-        body: "Built with React, TypeScript, and Tailwind on a modern build pipeline. Code-splitting, lazy loading, image optimization, and a strict performance budget keep pages light. The result loads fast on mid-range phones over mobile data — not just on a developer's laptop.",
+        body: "Built with React, TypeScript, and Tailwind on a modern build pipeline. Code-splitting, lazy loading, image optimization, and a strict performance budget keep pages light. The result loads fast on mid-range phones over mobile data, not just on a developer's laptop.",
         bullets: ["React + TypeScript", "Code-splitting & lazy loading", "Optimized images & fonts", "Smooth, intentional motion"],
       },
       {
         eyebrow: "Backend & Infra",
         title: "Backend, data, and hosting as one system",
-        body: "We deliver the parts users don't see too: APIs, databases, authentication, admin tools, and integrations. Everything runs on fast edge/serverless infrastructure with CI/CD, preview deployments, and monitoring — so releases are safe and the site stays up.",
+        body: "We deliver the parts users don't see too: APIs, databases, authentication, admin tools, and integrations. Everything runs on fast edge/serverless infrastructure with CI/CD, preview deployments, and monitoring, so releases are safe and the site stays up.",
         bullets: ["APIs, auth & databases", "Edge / serverless hosting", "CI/CD + preview deploys", "Backups & uptime monitoring"],
       },
       {
         eyebrow: "SEO",
         title: "Technical & on-page SEO, built in",
-        body: "Search optimization isn't an afterthought. We ship server-rendered, crawlable pages with clean URLs, semantic HTML, metadata, Open Graph, Schema.org structured data, XML sitemaps, and hreflang for bilingual targeting — then wire up Google Search Console and analytics so you can measure it.",
+        body: "Search optimization isn't an afterthought. We ship server-rendered, crawlable pages with clean URLs, semantic HTML, metadata, Open Graph, Schema.org structured data, XML sitemaps, and hreflang for bilingual targeting, then wire up Google Search Console and analytics so you can measure it.",
         bullets: ["Server-rendered & crawlable", "Schema.org structured data", "Sitemaps + hreflang", "Search Console & analytics"],
       },
       {
         eyebrow: "AEO / GEO",
         title: "Built to be cited by AI answer engines",
-        body: "More buyers now ask ChatGPT, Perplexity, Gemini, and Google's AI Overviews instead of scrolling ten blue links. We optimize for Answer Engine Optimization (AEO): answer-first content, clear entities, quotable facts, FAQ and Q&A blocks, structured data, and an llms.txt — so your business shows up inside AI answers, not just search results.",
+        body: "More buyers now ask ChatGPT, Perplexity, Gemini, and Google's AI Overviews instead of scrolling ten blue links. We optimize for Answer Engine Optimization (AEO): answer-first content, clear entities, quotable facts, FAQ and Q&A blocks, structured data, and an llms.txt, so your business shows up inside AI answers, not just search results.",
         bullets: ["Answer-first content blocks", "Clear entities & quotable facts", "FAQ / Q&A schema", "llms.txt + AI-crawler access"],
       },
       {
@@ -164,7 +164,7 @@ const webDevelopment: LocalizedDetail = {
     ],
     radar: {
       title: "Build readiness vs. a DIY / template site",
-      caption: "Scored 0–100 across the dimensions that decide whether a site performs.",
+      caption: "Scored 0 to 100 across the dimensions that decide whether a site performs.",
       seriesA: "DIY / template site",
       seriesB: "Raanzlr build",
       data: [
@@ -177,7 +177,7 @@ const webDevelopment: LocalizedDetail = {
       ],
     },
     bars: {
-      title: "Lighthouse scores — typical template vs. Raanzlr",
+      title: "Lighthouse scores: typical template vs. Raanzlr",
       caption: "Google's automated quality audit, scored out of 100. Higher is better.",
       seriesA: "Typical template",
       seriesB: "Raanzlr build",
@@ -202,25 +202,25 @@ const webDevelopment: LocalizedDetail = {
     tables: [
       {
         title: "Pages & modules by package",
-        caption: "A starting map — we confirm the exact page list during discovery.",
+        caption: "A starting map. We confirm the exact page list during discovery.",
         headers: ["Page / module", "Starter", "Growth", "Scale"],
         rows: [
           ["Landing / Home", "✓", "✓", "✓"],
           ["About / Team", "✓", "✓", "✓"],
-          ["Services overview", "—", "✓", "✓"],
-          ["Service detail pages", "—", "Up to 8", "Unlimited"],
-          ["Blog / Insights", "—", "✓", "✓"],
-          ["Case studies / Portfolio", "—", "✓", "✓"],
+          ["Services overview", "-", "✓", "✓"],
+          ["Service detail pages", "-", "Up to 8", "Unlimited"],
+          ["Blog / Insights", "-", "✓", "✓"],
+          ["Case studies / Portfolio", "-", "✓", "✓"],
           ["Contact + forms", "✓", "✓", "✓"],
           ["Legal (privacy / terms)", "✓", "✓", "✓"],
-          ["CMS / self-serve editing", "—", "✓", "✓"],
+          ["CMS / self-serve editing", "-", "✓", "✓"],
           ["Arabic (RTL) version", "Optional", "✓", "✓"],
-          ["Customer portal / dashboard", "—", "—", "✓"],
-          ["E-commerce / checkout", "—", "Add-on", "✓"],
+          ["Customer portal / dashboard", "-", "-", "✓"],
+          ["E-commerce / checkout", "-", "Add-on", "✓"],
         ],
       },
       {
-        title: "SEO vs. AEO — what we optimize",
+        title: "SEO vs. AEO: what we optimize",
         caption: "Two different games. We play both, because buyers now search in both places.",
         headers: ["Dimension", "SEO (Google)", "AEO / GEO (AI answers)"],
         rows: [
@@ -234,27 +234,27 @@ const webDevelopment: LocalizedDetail = {
       },
     ],
     process: [
-      { phase: "01", title: "Discovery & scope", desc: "Goals, audience, page map, keywords, and success metrics. You get a fixed scope and budget range.", duration: "3–5 days" },
-      { phase: "02", title: "Design system & prototype", desc: "Brand-aligned UI, component library, and a clickable prototype to approve before code.", duration: "1–2 weeks" },
-      { phase: "03", title: "Frontend & backend build", desc: "Pages, APIs, CMS, and integrations built against the performance budget.", duration: "2–4 weeks" },
-      { phase: "04", title: "SEO, AEO & performance pass", desc: "Structured data, sitemaps, metadata, Core Web Vitals tuning, and AI-search readiness.", duration: "3–5 days" },
-      { phase: "05", title: "QA, launch & handover", desc: "Cross-device testing, analytics, training, and a clean go-live with documentation.", duration: "2–4 days" },
+      { phase: "01", title: "Discovery & scope", desc: "Goals, audience, page map, keywords, and success metrics. You get a fixed scope and budget range.", duration: "3 to 5 days" },
+      { phase: "02", title: "Design system & prototype", desc: "Brand-aligned UI, component library, and a clickable prototype to approve before code.", duration: "1 to 2 weeks" },
+      { phase: "03", title: "Frontend & backend build", desc: "Pages, APIs, CMS, and integrations built against the performance budget.", duration: "2 to 4 weeks" },
+      { phase: "04", title: "SEO, AEO & performance pass", desc: "Structured data, sitemaps, metadata, Core Web Vitals tuning, and AI-search readiness.", duration: "3 to 5 days" },
+      { phase: "05", title: "QA, launch & handover", desc: "Cross-device testing, analytics, training, and a clean go-live with documentation.", duration: "2 to 4 days" },
       { phase: "06", title: "Iterate & grow", desc: "Post-launch support, A/B tests, and content growth to keep climbing.", duration: "Ongoing" },
     ],
     packages: [
       {
         name: "Starter",
         tagline: "Launch a credible presence, fast",
-        pages: "1–5 pages",
-        timeline: "2–3 weeks",
+        pages: "1 to 5 pages",
+        timeline: "2 to 3 weeks",
         bestFor: "New brands, campaigns, MVPs",
         features: ["Up to 5 pages", "Responsive + animated", "Core SEO setup", "Contact forms", "Analytics", "Single language"],
       },
       {
         name: "Growth",
         tagline: "Convert traffic and rank",
-        pages: "6–20 pages + CMS",
-        timeline: "4–6 weeks",
+        pages: "6 to 20 pages + CMS",
+        timeline: "4 to 6 weeks",
         bestFor: "Growing companies & agencies",
         featured: true,
         features: ["Up to 20 pages", "CMS / self-serve editing", "Full SEO + AEO", "Bilingual EN/AR (RTL)", "Blog & case studies", "Conversion tracking"],
@@ -270,12 +270,12 @@ const webDevelopment: LocalizedDetail = {
     ],
     forCompanies: {
       intro:
-        "Most companies come to us when their current site is quietly costing them leads — it's slow, hard to update, invisible in search, or simply doesn't reflect the business anymore. Here's how to know it's time, and how to make the project move fast.",
+        "Most companies come to us when their current site is quietly costing them leads: it's slow, hard to update, invisible in search, or simply doesn't reflect the business anymore. Here's how to know it's time, and how to make the project move fast.",
       signsTitle: "Signs you need this",
       signs: [
         "Your site loads slowly on mobile or fails Core Web Vitals",
         "You can't update content without calling a developer",
-        "You're not ranking — and never appear in ChatGPT / AI answers",
+        "You're not ranking, and never appear in ChatGPT / AI answers",
         "There's no Arabic (RTL) version for Gulf & MENA customers",
         "Traffic comes, but very few visitors convert",
         "The design looks dated next to your competitors",
@@ -286,7 +286,7 @@ const webDevelopment: LocalizedDetail = {
         "Core content: services, about, key pages (or we draft them)",
         "Domain & hosting access, or let us set it up",
         "Target keywords and the questions customers ask",
-        "2–3 reference sites you like — and why",
+        "2 to 3 reference sites you like, and why",
       ],
       deliverablesTitle: "What you walk away with",
       deliverables: [
@@ -300,7 +300,7 @@ const webDevelopment: LocalizedDetail = {
     faq: [
       {
         q: "How many pages can my website have?",
-        a: "As many as you need. Starter covers 1–5 core pages, Growth scales to around 20 with a CMS, and Scale is unlimited — including portals, dashboards, and multi-language sections. We map the exact page list during discovery.",
+        a: "As many as you need. Starter covers 1 to 5 core pages, Growth scales to around 20 with a CMS, and Scale is unlimited, including portals, dashboards, and multi-language sections. We map the exact page list during discovery.",
       },
       {
         q: "What's the difference between SEO and AEO?",
@@ -312,52 +312,52 @@ const webDevelopment: LocalizedDetail = {
       },
       {
         q: "Will my site work in Arabic?",
-        a: "Yes. We build bilingual Arabic/English with proper right-to-left (RTL) layouts, native wording, and SEO for both languages — not a bolted-on translation.",
+        a: "Yes. We build bilingual Arabic/English with proper right-to-left (RTL) layouts, native wording, and SEO for both languages, not a bolted-on translation.",
       },
       {
         q: "How long does it take, and what does it cost?",
-        a: "Typical timelines run 2–8 weeks depending on scope. After a short discovery call we send a fixed scope, timeline, and a real budget range — no vague hourly surprises.",
+        a: "Typical timelines run 2 to 8 weeks depending on scope. After a short discovery call we send a fixed scope, timeline, and a real budget range, with no vague hourly surprises.",
       },
     ],
   },
   ar: {
     tagline:
-      "مواقع تسويقية، لوحات تحكم سحابية، بوابات، ومتاجر إلكترونية — مبنية للسرعة والظهور في البحث والتحويل وسهولة الصيانة لسنوات.",
+      "مواقع تسويقية، لوحات تحكم سحابية، بوابات، ومتاجر إلكترونية، مبنية للسرعة والظهور في البحث والتحويل وسهولة الصيانة لسنوات.",
     stats: [
       { value: "≤1.5s", label: "زمن تحميل الجوال المستهدف", sub: "ضمن حد “جيد” لمؤشرات الويب الأساسية" },
-      { value: "95–100", label: "نتائج Lighthouse", sub: "الأداء · SEO · الوصولية" },
-      { value: "2–8 أسابيع", label: "مدة التنفيذ المعتادة", sub: "من البدء حتى الإطلاق" },
+      { value: "95 إلى 100", label: "نتائج Lighthouse", sub: "الأداء · SEO · الوصولية" },
+      { value: "2 إلى 8 أسابيع", label: "مدة التنفيذ المعتادة", sub: "من البدء حتى الإطلاق" },
       { value: "100%", label: "ثنائي اللغة و RTL", sub: "عربي + إنجليزي من اليوم الأول" },
     ],
     sections: [
       {
         eyebrow: "التصميم وتجربة المستخدم",
         title: "أنظمة تصميم، لا مجرد صفحات جميلة",
-        body: "نصمم نظاماً قابلاً لإعادة الاستخدام — مقاسات الخطوط والألوان والمسافات والمكونات — ليبدو كل صفحة متناسقاً وتُبنى الصفحات الجديدة في ساعات لا أسابيع. التصاميم مبنية حول مهام المستخدم الحقيقية والتحويل، مع مراعاة سهولة الوصول (WCAG) والاستجابة من أصغر هاتف إلى أعرض شاشة منذ اللحظة الأولى.",
+        body: "نصمم نظاماً قابلاً لإعادة الاستخدام (مقاسات الخطوط والألوان والمسافات والمكونات) ليبدو كل صفحة متناسقاً وتُبنى الصفحات الجديدة في ساعات لا أسابيع. التصاميم مبنية حول مهام المستخدم الحقيقية والتحويل، مع مراعاة سهولة الوصول (WCAG) والاستجابة من أصغر هاتف إلى أعرض شاشة منذ اللحظة الأولى.",
         bullets: ["من المخططات إلى واجهات عالية الدقة", "مكتبة مكونات قابلة لإعادة الاستخدام", "تصميم متجاوب يبدأ من الجوال", "وصولية بمعيار WCAG AA"],
       },
       {
         eyebrow: "الواجهة الأمامية",
         title: "هندسة واجهة أمامية تبقى سريعة",
-        body: "مبنية بـ React وTypeScript وTailwind على خط بناء حديث. تقسيم الكود والتحميل المؤجل وتحسين الصور وميزانية أداء صارمة تُبقي الصفحات خفيفة. والنتيجة تُحمّل بسرعة على الهواتف المتوسطة عبر بيانات الجوال — لا على جهاز المطور فقط.",
+        body: "مبنية بـ React وTypeScript وTailwind على خط بناء حديث. تقسيم الكود والتحميل المؤجل وتحسين الصور وميزانية أداء صارمة تُبقي الصفحات خفيفة. والنتيجة تُحمّل بسرعة على الهواتف المتوسطة عبر بيانات الجوال، لا على جهاز المطور فقط.",
         bullets: ["React + TypeScript", "تقسيم الكود والتحميل المؤجل", "صور وخطوط مُحسّنة", "حركة سلسة ومقصودة"],
       },
       {
         eyebrow: "الخلفية والبنية التحتية",
         title: "الخلفية والبيانات والاستضافة كنظام واحد",
-        body: "نسلّم أيضاً الأجزاء التي لا يراها المستخدم: الواجهات البرمجية وقواعد البيانات والمصادقة وأدوات الإدارة والتكاملات. كل شيء يعمل على بنية تحتية سحابية سريعة مع CI/CD ونشر تجريبي ومراقبة — فتكون الإصدارات آمنة ويبقى الموقع متاحاً.",
+        body: "نسلّم أيضاً الأجزاء التي لا يراها المستخدم: الواجهات البرمجية وقواعد البيانات والمصادقة وأدوات الإدارة والتكاملات. كل شيء يعمل على بنية تحتية سحابية سريعة مع CI/CD ونشر تجريبي ومراقبة، فتكون الإصدارات آمنة ويبقى الموقع متاحاً.",
         bullets: ["واجهات برمجية ومصادقة وقواعد بيانات", "استضافة edge / serverless", "CI/CD ونشر معاينة", "نسخ احتياطي ومراقبة التوافر"],
       },
       {
         eyebrow: "تحسين محركات البحث",
         title: "SEO تقني وعلى الصفحة، مدمج من الأساس",
-        body: "تحسين البحث ليس فكرة لاحقة. نطلق صفحات مُولّدة من الخادم وقابلة للفهرسة بروابط نظيفة وHTML دلالي وبيانات وصفية وOpen Graph وبيانات منظمة Schema.org وخرائط موقع XML وhreflang للاستهداف ثنائي اللغة — ثم نربط Google Search Console والتحليلات لتقيس النتائج.",
+        body: "تحسين البحث ليس فكرة لاحقة. نطلق صفحات مُولّدة من الخادم وقابلة للفهرسة بروابط نظيفة وHTML دلالي وبيانات وصفية وOpen Graph وبيانات منظمة Schema.org وخرائط موقع XML وhreflang للاستهداف ثنائي اللغة، ثم نربط Google Search Console والتحليلات لتقيس النتائج.",
         bullets: ["مُولّدة من الخادم وقابلة للفهرسة", "بيانات منظمة Schema.org", "خرائط موقع + hreflang", "Search Console والتحليلات"],
       },
       {
         eyebrow: "تحسين محركات الإجابة",
         title: "مبنية ليستشهد بها الذكاء الاصطناعي",
-        body: "صار عدد أكبر من العملاء يسأل ChatGPT وPerplexity وGemini ونظرات Google الذكية بدل تصفح عشر نتائج. نُحسّن لتحسين محركات الإجابة (AEO): محتوى يبدأ بالإجابة، وكيانات واضحة، وحقائق قابلة للاقتباس، وكتل أسئلة وأجوبة، وبيانات منظمة، وملف llms.txt — ليظهر نشاطك داخل إجابات الذكاء الاصطناعي لا في نتائج البحث وحدها.",
+        body: "صار عدد أكبر من العملاء يسأل ChatGPT وPerplexity وGemini ونظرات Google الذكية بدل تصفح عشر نتائج. نُحسّن لتحسين محركات الإجابة (AEO): محتوى يبدأ بالإجابة، وكيانات واضحة، وحقائق قابلة للاقتباس، وكتل أسئلة وأجوبة، وبيانات منظمة، وملف llms.txt، ليظهر نشاطك داخل إجابات الذكاء الاصطناعي لا في نتائج البحث وحدها.",
         bullets: ["كتل محتوى تبدأ بالإجابة", "كيانات واضحة وحقائق قابلة للاقتباس", "مخطط أسئلة وأجوبة", "llms.txt ووصول زواحف الذكاء الاصطناعي"],
       },
       {
@@ -388,7 +388,7 @@ const webDevelopment: LocalizedDetail = {
       ],
     },
     bars: {
-      title: "نتائج Lighthouse — قالب معتاد مقابل راانزلر",
+      title: "نتائج Lighthouse: قالب معتاد مقابل راانزلر",
       caption: "تدقيق الجودة الآلي من Google، من 100. الأعلى أفضل.",
       seriesA: "قالب معتاد",
       seriesB: "بناء راانزلر",
@@ -413,25 +413,25 @@ const webDevelopment: LocalizedDetail = {
     tables: [
       {
         title: "الصفحات والوحدات حسب الباقة",
-        caption: "خريطة مبدئية — نؤكد قائمة الصفحات الدقيقة أثناء مرحلة الاكتشاف.",
+        caption: "خريطة مبدئية. نؤكد قائمة الصفحات الدقيقة أثناء مرحلة الاكتشاف.",
         headers: ["الصفحة / الوحدة", "البداية", "النمو", "التوسّع"],
         rows: [
           ["الهبوط / الرئيسية", "✓", "✓", "✓"],
           ["من نحن / الفريق", "✓", "✓", "✓"],
-          ["نظرة عامة على الخدمات", "—", "✓", "✓"],
-          ["صفحات تفاصيل الخدمات", "—", "حتى 8", "غير محدود"],
-          ["المدونة / الرؤى", "—", "✓", "✓"],
-          ["دراسات الحالة / الأعمال", "—", "✓", "✓"],
+          ["نظرة عامة على الخدمات", "-", "✓", "✓"],
+          ["صفحات تفاصيل الخدمات", "-", "حتى 8", "غير محدود"],
+          ["المدونة / الرؤى", "-", "✓", "✓"],
+          ["دراسات الحالة / الأعمال", "-", "✓", "✓"],
           ["تواصل + نماذج", "✓", "✓", "✓"],
           ["القانوني (الخصوصية / الشروط)", "✓", "✓", "✓"],
-          ["نظام إدارة محتوى ذاتي", "—", "✓", "✓"],
+          ["نظام إدارة محتوى ذاتي", "-", "✓", "✓"],
           ["نسخة عربية (RTL)", "اختياري", "✓", "✓"],
-          ["بوابة عملاء / لوحة تحكم", "—", "—", "✓"],
-          ["تجارة إلكترونية / دفع", "—", "إضافة", "✓"],
+          ["بوابة عملاء / لوحة تحكم", "-", "-", "✓"],
+          ["تجارة إلكترونية / دفع", "-", "إضافة", "✓"],
         ],
       },
       {
-        title: "SEO مقابل AEO — ماذا نُحسّن",
+        title: "SEO مقابل AEO: ماذا نُحسّن",
         caption: "لعبتان مختلفتان. نلعب كلتيهما لأن العملاء يبحثون الآن في الموضعين.",
         headers: ["البُعد", "SEO (Google)", "AEO / GEO (إجابات الذكاء الاصطناعي)"],
         rows: [
@@ -445,27 +445,27 @@ const webDevelopment: LocalizedDetail = {
       },
     ],
     process: [
-      { phase: "01", title: "الاكتشاف وتحديد النطاق", desc: "الأهداف والجمهور وخريطة الصفحات والكلمات المفتاحية ومقاييس النجاح. تحصل على نطاق ونطاق ميزانية ثابتين.", duration: "3–5 أيام" },
-      { phase: "02", title: "نظام التصميم والنموذج", desc: "واجهة متوافقة مع علامتك ومكتبة مكونات ونموذج تفاعلي للموافقة قبل البرمجة.", duration: "1–2 أسبوع" },
-      { phase: "03", title: "بناء الواجهة والخلفية", desc: "الصفحات والواجهات البرمجية ونظام المحتوى والتكاملات مبنية وفق ميزانية الأداء.", duration: "2–4 أسابيع" },
-      { phase: "04", title: "جولة SEO و AEO والأداء", desc: "بيانات منظمة وخرائط موقع وبيانات وصفية وضبط مؤشرات الويب وجاهزية بحث الذكاء الاصطناعي.", duration: "3–5 أيام" },
-      { phase: "05", title: "الاختبار والإطلاق والتسليم", desc: "اختبار عبر الأجهزة وتحليلات وتدريب وإطلاق نظيف مع التوثيق.", duration: "2–4 أيام" },
+      { phase: "01", title: "الاكتشاف وتحديد النطاق", desc: "الأهداف والجمهور وخريطة الصفحات والكلمات المفتاحية ومقاييس النجاح. تحصل على نطاق ونطاق ميزانية ثابتين.", duration: "3 إلى 5 أيام" },
+      { phase: "02", title: "نظام التصميم والنموذج", desc: "واجهة متوافقة مع علامتك ومكتبة مكونات ونموذج تفاعلي للموافقة قبل البرمجة.", duration: "أسبوع إلى أسبوعين" },
+      { phase: "03", title: "بناء الواجهة والخلفية", desc: "الصفحات والواجهات البرمجية ونظام المحتوى والتكاملات مبنية وفق ميزانية الأداء.", duration: "2 إلى 4 أسابيع" },
+      { phase: "04", title: "جولة SEO و AEO والأداء", desc: "بيانات منظمة وخرائط موقع وبيانات وصفية وضبط مؤشرات الويب وجاهزية بحث الذكاء الاصطناعي.", duration: "3 إلى 5 أيام" },
+      { phase: "05", title: "الاختبار والإطلاق والتسليم", desc: "اختبار عبر الأجهزة وتحليلات وتدريب وإطلاق نظيف مع التوثيق.", duration: "2 إلى 4 أيام" },
       { phase: "06", title: "التحسين والنمو", desc: "دعم بعد الإطلاق واختبارات A/B ونمو المحتوى لمواصلة الصعود.", duration: "مستمر" },
     ],
     packages: [
       {
         name: "البداية",
         tagline: "أطلق حضوراً موثوقاً بسرعة",
-        pages: "1–5 صفحات",
-        timeline: "2–3 أسابيع",
+        pages: "1 إلى 5 صفحات",
+        timeline: "2 إلى 3 أسابيع",
         bestFor: "العلامات الجديدة والحملات والنماذج الأولية",
         features: ["حتى 5 صفحات", "متجاوب + متحرك", "إعداد SEO أساسي", "نماذج تواصل", "تحليلات", "لغة واحدة"],
       },
       {
         name: "النمو",
         tagline: "حوّل الزيارات واصعد في الترتيب",
-        pages: "6–20 صفحة + نظام محتوى",
-        timeline: "4–6 أسابيع",
+        pages: "6 إلى 20 صفحة + نظام محتوى",
+        timeline: "4 إلى 6 أسابيع",
         bestFor: "الشركات النامية والوكالات",
         featured: true,
         features: ["حتى 20 صفحة", "نظام محتوى ذاتي التحرير", "SEO + AEO كامل", "ثنائي اللغة عربي/إنجليزي (RTL)", "مدونة ودراسات حالة", "تتبع التحويل"],
@@ -481,12 +481,12 @@ const webDevelopment: LocalizedDetail = {
     ],
     forCompanies: {
       intro:
-        "تأتي معظم الشركات إلينا حين يكون موقعها الحالي يكلّفها عملاء بصمت — بطيء، صعب التحديث، غير ظاهر في البحث، أو ببساطة لم يعد يعكس النشاط. إليك كيف تعرف أن الوقت قد حان، وكيف تجعل المشروع ينطلق بسرعة.",
+        "تأتي معظم الشركات إلينا حين يكون موقعها الحالي يكلّفها عملاء بصمت: بطيء، صعب التحديث، غير ظاهر في البحث، أو ببساطة لم يعد يعكس النشاط. إليك كيف تعرف أن الوقت قد حان، وكيف تجعل المشروع ينطلق بسرعة.",
       signsTitle: "علامات أنك تحتاج هذه الخدمة",
       signs: [
         "موقعك يُحمّل ببطء على الجوال أو يفشل في مؤشرات الويب الأساسية",
         "لا تستطيع تحديث المحتوى دون الاتصال بمطوّر",
-        "لا تظهر في الترتيب — ولا تظهر أبداً في إجابات الذكاء الاصطناعي",
+        "لا تظهر في الترتيب، ولا تظهر أبداً في إجابات الذكاء الاصطناعي",
         "لا توجد نسخة عربية (RTL) لعملاء الخليج والشرق الأوسط",
         "تأتي الزيارات لكن قلة قليلة من الزوار تتحوّل",
         "التصميم يبدو قديماً بجانب منافسيك",
@@ -497,7 +497,7 @@ const webDevelopment: LocalizedDetail = {
         "المحتوى الأساسي: الخدمات، من نحن، الصفحات الرئيسية (أو نصيغها)",
         "صلاحية الدومين والاستضافة، أو نتولّى إعدادها",
         "الكلمات المفتاحية والأسئلة التي يطرحها العملاء",
-        "2–3 مواقع مرجعية تعجبك — ولماذا",
+        "من 2 إلى 3 مواقع مرجعية تعجبك، ولماذا",
       ],
       deliverablesTitle: "ما تحصل عليه في النهاية",
       deliverables: [
@@ -511,7 +511,7 @@ const webDevelopment: LocalizedDetail = {
     faq: [
       {
         q: "كم عدد الصفحات التي يمكن أن يحويها موقعي؟",
-        a: "بقدر ما تحتاج. باقة البداية تغطي 1–5 صفحات أساسية، والنمو تتوسّع إلى نحو 20 صفحة مع نظام محتوى، والتوسّع غير محدودة — بما في ذلك البوابات ولوحات التحكم والأقسام متعددة اللغات. نرسم قائمة الصفحات الدقيقة أثناء الاكتشاف.",
+        a: "بقدر ما تحتاج. باقة البداية تغطي من 1 إلى 5 صفحات أساسية، والنمو تتوسّع إلى نحو 20 صفحة مع نظام محتوى، والتوسّع غير محدودة، بما في ذلك البوابات ولوحات التحكم والأقسام متعددة اللغات. نرسم قائمة الصفحات الدقيقة أثناء الاكتشاف.",
       },
       {
         q: "ما الفرق بين SEO و AEO؟",
@@ -523,11 +523,11 @@ const webDevelopment: LocalizedDetail = {
       },
       {
         q: "هل سيعمل موقعي بالعربية؟",
-        a: "نعم. نبني ثنائي اللغة عربي/إنجليزي بتخطيطات صحيحة من اليمين إلى اليسار (RTL) وصياغة أصيلة وتحسين بحث للغتين — لا ترجمة مُلصقة.",
+        a: "نعم. نبني ثنائي اللغة عربي/إنجليزي بتخطيطات صحيحة من اليمين إلى اليسار (RTL) وصياغة أصيلة وتحسين بحث للغتين، لا ترجمة مُلصقة.",
       },
       {
         q: "كم يستغرق الأمر، وكم يكلّف؟",
-        a: "تتراوح المدد المعتادة بين 2 و8 أسابيع حسب النطاق. بعد مكالمة اكتشاف قصيرة نرسل نطاقاً ثابتاً وجدولاً زمنياً ونطاق ميزانية حقيقياً — دون مفاجآت بالساعة.",
+        a: "تتراوح المدد المعتادة بين 2 و8 أسابيع حسب النطاق. بعد مكالمة اكتشاف قصيرة نرسل نطاقاً ثابتاً وجدولاً زمنياً ونطاق ميزانية حقيقياً، دون مفاجآت بالساعة.",
       },
     ],
   },

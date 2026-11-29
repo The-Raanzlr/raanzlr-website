@@ -49,7 +49,7 @@ const en = {
     whySub: "Clear thinking, senior engineering, and results you can measure.",
     servicesLabel: "// services",
     servicesPreview: "AI & software services we build",
-    servicesPreviewSub: "From conversational AI to enterprise platforms — engineered with precision.",
+    servicesPreviewSub: "From conversational AI to enterprise platforms, engineered with precision.",
     features: [
       { title: "Give your team time back", desc: "We replace repetitive manual work with reliable systems. Your people get to focus on sales, service, operations, and decisions that need judgment." },
       { title: "AI that handles real work", desc: "Our agents answer questions, qualify leads, schedule bookings, and hand off to humans when the conversation needs a real person." },
@@ -60,7 +60,7 @@ const en = {
   services: {
     eyebrow: "OUR EXPERTISE",
     title: "Software that fits your operation, not the other way around.",
-    sub: "We ship practical systems for sales, support, ops, and product teams — WhatsApp AI agents, automation, web platforms, mobile apps.",
+    sub: "We ship practical systems for sales, support, ops, and product teams: WhatsApp AI agents, automation, web platforms, mobile apps.",
     intro:
       "Raanzlr builds and ships software. Ten service lines, grouped below by the kind of problem they solve. Every engagement is delivered remotely, in Arabic and English, and starts with a free discovery call rather than a proposal.",
     groups: {
@@ -103,7 +103,7 @@ const en = {
         key: "workflow-automation", tier: "high",
         title: "Workflow Automation",
         desc: "Connect your tools and kill manual data entry with reliable workflows across sales, support, finance, and ops.",
-        long: "We build automations with n8n, Zapier, Make, APIs, and custom scripts — from reporting and lead routing to approvals and data cleanup. Your CRM, ERP, helpdesk, and databases stay in sync without someone copying and pasting.",
+        long: "We build automations with n8n, Zapier, Make, APIs, and custom scripts, from reporting and lead routing to approvals and data cleanup. Your CRM, ERP, helpdesk, and databases stay in sync without someone copying and pasting.",
         helps: [
           "No more copy-paste between platforms",
           "Customer, order, and reporting data stays synced",
@@ -129,7 +129,7 @@ const en = {
         key: "web-development", tier: "high",
         title: "Custom Software & Web Applications",
         desc: "Custom software, web applications, portals, and marketing sites built for speed, conversion, and maintenance.",
-        long: "We build accessible, SEO-ready web experiences with modern frameworks and clean architecture. Landing pages, multilingual corporate sites, customer portals, storefronts, multi-tenant SaaS products — all with strong RTL support.",
+        long: "We build accessible, SEO-ready web experiences with modern frameworks and clean architecture. Landing pages, multilingual corporate sites, customer portals, storefronts, multi-tenant SaaS products, all with strong RTL support.",
         helps: [
           "More visitors become qualified leads",
           "Better performance, accessibility, crawlability",
@@ -141,7 +141,7 @@ const en = {
       {
         key: "mobile-apps", tier: "standard",
         title: "Mobile App Development",
-        desc: "iOS and Android apps for customers, field teams, and internal ops — built for speed, reliability, and real-world use.",
+        desc: "iOS and Android apps for customers, field teams, and internal ops, built for speed, reliability, and real-world use.",
         long: "We build native and cross-platform mobile apps for consumer and B2B use. Each app is designed around real user flows, offline reliability where needed, and the standards required by the App Store and Google Play.",
         helps: [
           "Reach users on their preferred devices",
@@ -181,7 +181,7 @@ const en = {
         key: "ui-ux", tier: "standard",
         title: "UI/UX & Product Design",
         desc: "Product design, UX flows, design systems, and interfaces that make complex software easier to use.",
-        long: "We design user journeys, wireframes, design systems, and polished interfaces alongside engineering. Grounded in real tasks, accessibility, and conversion — not decoration.",
+        long: "We design user journeys, wireframes, design systems, and polished interfaces alongside engineering. Grounded in real tasks, accessibility, and conversion, not decoration.",
         helps: [
           "Higher conversion across all touchpoints",
           "Less friction, less drop-off in core flows",
@@ -233,7 +233,7 @@ const en = {
     hqLabel: "// registered office",
     address: "4030 Plaza Dr #3 #15 (10030), Casper, WY 82604",
     hqTitle: "Raanzlr is a US-registered company, working remotely.",
-    hqDesc: "Raanzlr is registered in Casper, Wyoming, United States. Every engagement is delivered remotely — through online discovery, planning, development, launch, and support — with meetings scheduled to overlap the client's working hours.",
+    hqDesc: "Raanzlr is registered in Casper, Wyoming, United States. Every engagement is delivered remotely (through online discovery, planning, development, launch, and support), with meetings scheduled to overlap the client's working hours.",
   },
   contact: {
     eyebrow: "LET'S COLLABORATE",
@@ -283,57 +283,57 @@ const en = {
   isAr: false,
   seo: {
     home: {
-      title: "Raanzlr — AI Automation & Custom Software Company",
-      description: "Raanzlr builds AI agents, workflow automation, dashboards, and custom software — delivered remotely, in English and Arabic. Focused on the US, Canada, GCC, Türkiye, and Europe.",
+      title: "Raanzlr | AI Automation & Custom Software Company",
+      description: "Raanzlr builds AI agents, workflow automation, dashboards, and custom software, delivered remotely, in English and Arabic. Focused on the US, Canada, GCC, Türkiye, and Europe.",
       keywords: "AI automation agency, Arabic AI chatbot, workflow automation, custom AI development, web application development, mobile app development, software engineering GCC, AI agency MENA, Raanzlr, Ranzlr, Raanzler, Ranzler, Raanzelr, راانزلر, رانزلر",
     },
     services: {
-      title: "AI Automation & Custom Software Services — Raanzlr",
-      description: "AI agents, workflow automation, custom software, web apps, dashboards, and API integrations — remote services for businesses targeting operational efficiency.",
+      title: "AI Automation & Custom Software Services | Raanzlr",
+      description: "AI agents, workflow automation, custom software, web apps, dashboards, and API integrations. Remote services for businesses targeting operational efficiency.",
       keywords: "AI chatbot development, workflow automation n8n, web development agency, mobile app development, API integration, UI UX design, technical consulting MENA",
     },
     about: {
-      title: "About Raanzlr — AI Automation & Custom Software Company",
-      description: "Raanzlr is a Wyoming-registered software company, founded 2023. How it scopes and builds AI automation and custom software — every engagement delivered remotely.",
+      title: "About Raanzlr | AI Automation & Custom Software Company",
+      description: "Raanzlr is a Wyoming-registered software company, founded 2023. How it scopes and builds AI automation and custom software, with every engagement delivered remotely.",
       keywords: "Raanzlr team, software engineering studio, AI development company, MENA tech agency, multilingual software development",
     },
     contact: {
-      title: "Contact Raanzlr — Start Your AI or Automation Project Today",
+      title: "Contact Raanzlr | Start Your AI or Automation Project Today",
       description: "Get in touch with Raanzlr's engineering team to discuss your AI, automation, or software project. We respond within one business day.",
       keywords: "contact software engineering firm, AI project inquiry, automation consulting, hire AI developers, technical consultation",
     },
     insights: {
-      title: "AI, Automation & Software Engineering Insights — Raanzlr",
+      title: "AI, Automation & Software Engineering Insights | Raanzlr",
       description: "Practical articles on AI agents, Arabic NLP, workflow automation, RAG systems, WhatsApp automation, and software product development.",
       keywords: "AI automation blog, Arabic NLP, RAG systems, WhatsApp Business API, workflow automation ROI, SaaS development GCC",
     },
     caseStudies: {
-      title: "AI & Automation Solution Scenarios — Raanzlr",
+      title: "AI & Automation Solution Scenarios | Raanzlr",
       description: "Illustrative scenarios showing how Raanzlr approaches AI agents, workflow automation, dashboards and bilingual software. Projected outcomes, not client results.",
       keywords: "AI automation case studies, GCC software projects, WhatsApp AI agent case study, CRM automation, RAG case study Arabic",
     },
     industries: {
       title: "AI Automation by Industry · Raanzlr",
-      description: "AI agents, automation, and custom software for finance, retail, healthcare, education, logistics, hospitality, legal, and manufacturing teams — delivered remotely.",
+      description: "AI agents, automation, and custom software for finance, retail, healthcare, education, logistics, hospitality, legal, and manufacturing teams, delivered remotely.",
       keywords: "AI for finance, AI for retail, healthcare automation, EdTech AI, logistics automation, legal AI, manufacturing AI",
     },
     markets: {
-      title: "AI Automation & Custom Software by Market — Raanzlr",
+      title: "AI Automation & Custom Software by Market | Raanzlr",
       description: "Raanzlr offers remote AI automation and custom software services, with a focus on the United States, Canada, the GCC, Türkiye, and Europe.",
       keywords: "AI agency Saudi Arabia, AI agency UAE, software engineering GCC, AI development Türkiye, MENA automation company",
     },
     faq: {
-      title: "Raanzlr FAQ — AI Automation, Pricing, Process & Support",
+      title: "Raanzlr FAQ | AI Automation, Pricing, Process & Support",
       description: "Answers about Raanzlr services, Arabic AI support, project timelines, pricing, integrations, consultations, and post-launch support.",
       keywords: "AI automation FAQ, chatbot pricing, software project timeline, Arabic AI support, automation consultation",
     },
     privacyPolicy: {
-      title: "Privacy Policy — Raanzlr",
-      description: "Raanzlr's privacy policy — how we collect, use, and protect your personal data in compliance with GDPR and applicable local regulations.",
+      title: "Privacy Policy | Raanzlr",
+      description: "Raanzlr's privacy policy: how we collect, use, and protect your personal data in compliance with GDPR and applicable local regulations.",
       keywords: "Raanzlr privacy policy, data protection, GDPR compliance",
     },
     termsOfService: {
-      title: "Terms of Service — Raanzlr",
+      title: "Terms of Service | Raanzlr",
       description: "Raanzlr's terms of service covering project engagements, payments, intellectual property, and client responsibilities.",
       keywords: "Raanzlr terms of service, software contract, project agreement",
     },
@@ -507,7 +507,7 @@ const ar: Translations = {
     hqLabel: "// المكتب المسجّل",
     address: "4030 Plaza Dr #3 #15 (10030), Casper, WY 82604",
     hqTitle: "راانزلر شركة مسجّلة في الولايات المتحدة، وتعمل عن بُعد",
-    hqDesc: "راانزلر مسجّلة في كاسبر بولاية وايومنغ الأمريكية. يُنفَّذ كل مشروع عن بُعد — عبر الاكتشاف والتخطيط والتطوير والإطلاق والدعم على الإنترنت — مع جدولة الاجتماعات بما يتوافق مع ساعات عمل العميل.",
+    hqDesc: "راانزلر مسجّلة في كاسبر بولاية وايومنغ الأمريكية. يُنفَّذ كل مشروع عن بُعد، عبر الاكتشاف والتخطيط والتطوير والإطلاق والدعم على الإنترنت، مع جدولة الاجتماعات بما يتوافق مع ساعات عمل العميل.",
   },
   contact: {
     eyebrow: "لنتعاون",
@@ -563,12 +563,12 @@ const ar: Translations = {
     },
     services: {
       title: "خدمات الذكاء الاصطناعي والأتمتة وتطوير المواقع والتطبيقات · Raanzlr",
-      description: "وكلاء ذكاء اصطناعي، وأتمتة سير العمل، وبرمجيات مخصصة، وتطبيقات ويب، ولوحات بيانات، وتكاملات API — خدمات عن بُعد للشركات التي تستهدف كفاءة التشغيل.",
+      description: "وكلاء ذكاء اصطناعي، وأتمتة سير العمل، وبرمجيات مخصصة، وتطبيقات ويب، ولوحات بيانات، وتكاملات API. خدمات عن بُعد للشركات التي تستهدف كفاءة التشغيل.",
       keywords: "خدمات ذكاء اصطناعي، تطوير روبوت واتساب، أتمتة n8n، شركة تطوير ويب، تطوير تطبيقات iOS و Android",
     },
     about: {
       title: "عن راانزلر Raanzlr | استوديو هندسي لبرمجيات عصر الذكاء الاصطناعي",
-      description: "راانزلر شركة برمجيات مسجّلة في وايومنغ، تأسست 2023. كيف تحدّد نطاق حلول أتمتة الذكاء الاصطناعي والبرمجيات المخصصة وتبنيها — وكل مشروع يُنفَّذ عن بُعد.",
+      description: "راانزلر شركة برمجيات مسجّلة في وايومنغ، تأسست 2023. كيف تحدّد نطاق حلول أتمتة الذكاء الاصطناعي والبرمجيات المخصصة وتبنيها، وكل مشروع يُنفَّذ عن بُعد.",
       keywords: "فريق راانزلر، من هي راانزلر، شركة رانزلر، Raanzlr، شركة هندسة برمجيات، فريق ذكاء اصطناعي الشرق الأوسط، وكالة تقنية تركيا",
     },
     contact: {
@@ -588,11 +588,11 @@ const ar: Translations = {
     },
     industries: {
       title: "حلول ذكاء اصطناعي وأتمتة حسب القطاع · Raanzlr",
-      description: "حلول ذكاء اصطناعي وأتمتة وبرمجيات مخصصة للمالية والتجزئة والصحة والتعليم واللوجستيات والضيافة والقانون والتصنيع — تُنفَّذ عن بُعد.",
+      description: "حلول ذكاء اصطناعي وأتمتة وبرمجيات مخصصة للمالية والتجزئة والصحة والتعليم واللوجستيات والضيافة والقانون والتصنيع، تُنفَّذ عن بُعد.",
       keywords: "ذكاء اصطناعي للمالية، أتمتة التجزئة، أتمتة الرعاية الصحية، ذكاء اصطناعي للتعليم، أتمتة اللوجستيات",
     },
     markets: {
-      title: "أتمتة ذكاء اصطناعي وبرمجيات مخصصة حسب السوق — Raanzlr",
+      title: "أتمتة ذكاء اصطناعي وبرمجيات مخصصة حسب السوق | Raanzlr",
       description: "تقدّم راانزلر خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد، مع تركيز على الولايات المتحدة وكندا والخليج وتركيا وأوروبا.",
       keywords: "شركة ذكاء اصطناعي السعودية، شركة ذكاء اصطناعي الإمارات، تطوير برمجيات الخليج، أتمتة الشرق الأوسط",
     },

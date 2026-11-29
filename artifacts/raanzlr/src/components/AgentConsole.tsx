@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import { RotateCcw } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
 
 /**
@@ -66,8 +67,8 @@ const SCENARIOS: Scenario[] = [
       { kind: "trace", label: "tool", value: "pricing.lookup(service=ai_agent)", ms: 41 },
       {
         kind: "agent",
-        en: "Yes — WhatsApp agents are one of our core builds. A basic AI agent runs $5,000–$15,000. With CRM integration and custom training it's $15,000–$50,000+. What should it handle for you?",
-        ar: "Yes — WhatsApp agents are one of our core builds. A basic AI agent runs $5,000–$15,000. With CRM integration and custom training it's $15,000–$50,000+. What should it handle for you?",
+        en: "Yes, WhatsApp agents are one of our core builds. A basic AI agent runs $5,000 to $15,000. With CRM integration and custom training it's $15,000 to $50,000+. What should it handle for you?",
+        ar: "Yes, WhatsApp agents are one of our core builds. A basic AI agent runs $5,000 to $15,000. With CRM integration and custom training it's $15,000 to $50,000+. What should it handle for you?",
       },
       {
         kind: "user",
@@ -77,8 +78,8 @@ const SCENARIOS: Scenario[] = [
       { kind: "trace", label: "tool", value: "calendar.slots(range=7d)", ms: 88 },
       {
         kind: "agent",
-        en: "That sits inside the basic range. I can hold 30 minutes with an engineer — Tuesday 14:00 or Wednesday 11:00 GST?",
-        ar: "That sits inside the basic range. I can hold 30 minutes with an engineer — Tuesday 14:00 or Wednesday 11:00 GST?",
+        en: "That sits inside the basic range. I can hold 30 minutes with an engineer. Tuesday 14:00 or Wednesday 11:00 GST?",
+        ar: "That sits inside the basic range. I can hold 30 minutes with an engineer. Tuesday 14:00 or Wednesday 11:00 GST?",
       },
       { kind: "trace", label: "outcome", value: "lead_qualified  handoff=scheduled", done: true },
     ],
@@ -100,8 +101,8 @@ const SCENARIOS: Scenario[] = [
       { kind: "trace", label: "tool", value: "calendar.slots(range=7d)", ms: 76 },
       {
         kind: "agent",
-        en: "وعليكم السلام. أقدر أحجز لك جلسة تعريفية مدتها ٣٠ دقيقة. متاح الثلاثاء ٢:٠٠م أو الأربعاء ١١:٠٠ص بتوقيت الخليج — أيهما يناسبك؟",
-        ar: "وعليكم السلام. أقدر أحجز لك جلسة تعريفية مدتها ٣٠ دقيقة. متاح الثلاثاء ٢:٠٠م أو الأربعاء ١١:٠٠ص بتوقيت الخليج — أيهما يناسبك؟",
+        en: "وعليكم السلام. أقدر أحجز لك جلسة تعريفية مدتها ٣٠ دقيقة. متاح الثلاثاء ٢:٠٠م أو الأربعاء ١١:٠٠ص بتوقيت الخليج، أيهما يناسبك؟",
+        ar: "وعليكم السلام. أقدر أحجز لك جلسة تعريفية مدتها ٣٠ دقيقة. متاح الثلاثاء ٢:٠٠م أو الأربعاء ١١:٠٠ص بتوقيت الخليج، أيهما يناسبك؟",
       },
       { kind: "user", en: "الثلاثاء يناسبني", ar: "الثلاثاء يناسبني" },
       { kind: "trace", label: "tool", value: "calendar.book(slot=tue_1400)", ms: 143 },
@@ -147,8 +148,8 @@ const SCENARIOS: Scenario[] = [
       { kind: "trace", label: "policy", value: "billing_dispute → human_required", warn: true },
       {
         kind: "agent",
-        en: "I'm getting a person on this now — billing disputes always go to a human. I've flagged your last two charges, and a support engineer will reply in this thread within the hour.",
-        ar: "أحوّلك لموظف الآن — نزاعات الفوترة تُحوَّل دائماً إلى شخص حقيقي. سجّلت آخر عمليتي خصم، وسيرد عليك أحد مهندسي الدعم في نفس المحادثة خلال ساعة.",
+        en: "I'm getting a person on this now. Billing disputes always go to a human. I've flagged your last two charges, and a support engineer will reply in this thread within the hour.",
+        ar: "أحوّلك لموظف الآن. نزاعات الفوترة تُحوَّل دائماً إلى شخص حقيقي. سجّلت آخر عمليتي خصم، وسيرد عليك أحد مهندسي الدعم في نفس المحادثة خلال ساعة.",
       },
       { kind: "trace", label: "handoff", value: "agent→human  queue=billing  sla=60m" },
       { kind: "trace", label: "outcome", value: "escalated  transcript_attached", done: true },
@@ -158,8 +159,8 @@ const SCENARIOS: Scenario[] = [
 
 /** Reply to anything typed into the demo input. Never invents an answer. */
 const SCRIPTED_REPLY: Record<Locale, string> = {
-  en: "This transcript is scripted, so I can't answer that one live. Pick a scenario to watch a full run — or email info@raanzlr.com and a real engineer replies within 24 business hours.",
-  ar: "هذه المحادثة معدّة مسبقاً، فلا أستطيع الرد على هذا مباشرة. اختر سيناريو لمشاهدة تشغيل كامل — أو راسلنا على info@raanzlr.com ويرد عليك مهندس حقيقي خلال ٢٤ ساعة عمل.",
+  en: "This transcript is scripted, so I can't answer that one live. Pick a scenario to watch a full run, or email info@raanzlr.com and a real engineer replies within 24 business hours.",
+  ar: "هذه المحادثة معدّة مسبقاً، فلا أستطيع الرد على هذا مباشرة. اختر سيناريو لمشاهدة تشغيل كامل، أو راسلنا على info@raanzlr.com ويرد عليك مهندس حقيقي خلال ٢٤ ساعة عمل.",
 };
 
 const ARABIC = /[؀-ۿ]/;
@@ -309,182 +310,212 @@ export default function AgentConsole() {
     );
   };
 
-  const eyebrow = "font-mono-accent text-[0.7rem] uppercase tracking-[0.16em] text-foreground/45";
+  // Running total of tool latency for the rows shown so far: it climbs as
+  // each tool call lands and ends on the scenario's total.
+  const elapsedMs = visible.reduce((total, s) => total + (s.ms ?? 0), 0);
+  const finished = shown >= scenario.steps.length && !typing;
+  const running = started && !finished;
+
+  const paneLabel = "t-label mb-3 block";
+  const chip = "t-data rounded-md border border-rule-strong px-2 py-0.5 text-ink-2";
 
   return (
     <div
       ref={rootRef}
-      className="overflow-hidden rounded-xl border border-foreground/10 bg-card/80 shadow-[0_40px_90px_-50px_rgba(0,229,255,0.35)] backdrop-blur-sm"
+      className={`console-shell relative rounded-2xl border border-rule-strong bg-paper-2 ${
+        running ? "is-running" : ""
+      }`}
     >
-      {/* status bar */}
-      <div className="flex flex-wrap items-center gap-3 border-b border-foreground/10 bg-foreground/[0.03] px-4 py-3 font-mono-accent text-[0.7rem] text-foreground/50">
-        <span className="h-[7px] w-[7px] flex-none rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
-        <span dir="ltr" className="text-foreground/70">
-          agent://raanzlr/demo
-        </span>
-        <span
-          dir="ltr"
-          className="rounded-full border border-cyan-400/40 px-2.5 py-0.5 text-cyan-300"
-        >
-          {scenario.tag}
-        </span>
-        <span dir="ltr" className="rounded-full border border-foreground/15 px-2.5 py-0.5">
-          tools {toolMs}ms
-        </span>
-        <span className="flex-1" />
-        <button
-          type="button"
-          onClick={() => play(active)}
-          className="rounded-full border border-foreground/15 px-3 py-1 text-foreground/70 transition hover:border-cyan-400/60 hover:text-cyan-300"
-        >
-          {isAr ? "↻ إعادة" : "↻ replay"}
-        </button>
-      </div>
+      {/* A light travels the frame while a run is in progress and stops when
+          it completes: the motion is the console's "working" state. */}
+      <span aria-hidden className="console-beam" />
 
-      <div className="grid min-h-0 lg:grid-cols-[210px_minmax(0,1fr)_minmax(0,320px)]">
-        {/* scenarios */}
-        <div
-          role="tablist"
-          aria-label={isAr ? "السيناريوهات" : "Scenarios"}
-          className="flex gap-2 overflow-x-auto border-b border-foreground/10 p-3 lg:flex-col lg:overflow-visible lg:border-b-0 lg:border-e lg:p-3.5"
-        >
-          <span className={`mb-1 hidden lg:block ${eyebrow}`}>
-            {isAr ? "// السيناريوهات" : "// scenarios"}
+      <div className="relative overflow-clip rounded-[inherit]">
+        {/* status bar */}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-rule px-4 py-3 sm:px-5">
+          <span
+            aria-hidden
+            className={`h-2 w-2 flex-none rounded-full transition-colors duration-300 ${
+              finished ? "bg-ok" : "bg-signal"
+            }`}
+          />
+          <span dir="ltr" className="t-data text-ink">
+            agent://raanzlr/demo
           </span>
-          {SCENARIOS.map((s, i) => (
-            <button
-              key={s.id}
-              type="button"
-              role="tab"
-              aria-selected={i === active}
-              onClick={() => play(i)}
-              className={`grid gap-0.5 whitespace-nowrap rounded-lg border px-3 py-2.5 text-start text-[0.82rem] leading-tight transition ${
-                i === active
-                  ? "border-cyan-400/55 bg-cyan-400/[0.07] text-foreground"
-                  : "border-foreground/10 bg-foreground/[0.02] text-foreground/70 hover:border-foreground/20 hover:text-foreground"
-              }`}
-            >
-              <span>{s.label[locale]}</span>
-              <small
-                className={`font-mono-accent text-[0.62rem] tracking-[0.08em] ${
-                  i === active ? "text-cyan-300" : "text-foreground/45"
-                }`}
-              >
-                {s.sub[locale]}
-              </small>
-            </button>
-          ))}
+          <span dir="ltr" className={chip}>
+            {scenario.tag}
+          </span>
+          <span dir="ltr" className={chip}>
+            tools {elapsedMs}ms
+          </span>
+          <span className="flex-1" />
+          <button
+            type="button"
+            onClick={() => play(active)}
+            className="focus-ring inline-flex min-h-9 items-center gap-2 rounded-lg border border-rule-strong px-3 text-[0.8125rem] font-semibold text-ink-2 transition-colors duration-200 hover:border-ink-3 hover:text-ink"
+          >
+            <RotateCcw aria-hidden className="h-3.5 w-3.5" />
+            {isAr ? "إعادة" : "Replay"}
+          </button>
         </div>
 
-        {/* transcript */}
-        <div className="flex min-w-0 flex-col">
-          <div
-            ref={chatRef}
-            aria-live="polite"
-            className="flex min-h-[260px] flex-1 flex-col gap-3 overflow-y-auto p-4 lg:max-h-[430px] lg:min-h-[380px] lg:p-5"
-          >
-            {messages.map(({ step, key }) => {
-              const body = step[locale] ?? step.en ?? "";
-              const rtl = ARABIC.test(body);
-              const isUser = step.kind === "user";
-              return (
-                <div
-                  key={key}
-                  dir={rtl ? "rtl" : "ltr"}
-                  className={`max-w-[86%] rounded-xl border px-3.5 py-2.5 text-[0.9rem] leading-relaxed motion-safe:animate-[fadeInUp_0.34s_cubic-bezier(0.2,0.8,0.2,1)_both] ${
-                    isUser
-                      ? "self-end border-foreground/15 bg-foreground/[0.06] text-foreground"
-                      : "self-start border-cyan-400/25 bg-cyan-400/[0.07] text-foreground"
-                  }`}
-                >
-                  <span
-                    className={`mb-1.5 block font-mono-accent text-[0.6rem] uppercase tracking-[0.12em] ${
-                      isUser ? "text-foreground/45" : "text-cyan-300"
+        <div className="grid min-h-0 grid-cols-[minmax(0,1fr)] lg:grid-cols-[232px_minmax(0,1fr)_minmax(0,348px)]">
+          {/* scenarios */}
+          <div className="border-b border-rule p-3 lg:border-b-0 lg:border-e lg:p-4">
+            <span className={`${paneLabel} hidden lg:block`}>{isAr ? "السيناريوهات" : "Scenarios"}</span>
+            <div
+              role="tablist"
+              aria-label={isAr ? "السيناريوهات" : "Scenarios"}
+              className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible"
+            >
+              {SCENARIOS.map((s, i) => {
+                const selected = i === active;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => play(i)}
+                    className={`focus-ring relative grid min-h-[3.25rem] flex-none gap-0.5 rounded-[0.625rem] px-3.5 py-2.5 text-start transition-colors duration-200 ${
+                      selected ? "text-ink" : "text-ink-2 hover:text-ink"
                     }`}
                   >
-                    {isUser
-                      ? isAr
-                        ? "العميل"
-                        : "customer"
-                      : isAr
-                        ? "الوكيل"
-                        : "agent"}
-                  </span>
-                  {body}
-                </div>
-              );
-            })}
-
-            {typing && (
-              <div className="inline-flex self-start gap-1 rounded-xl border border-cyan-400/20 bg-cyan-400/[0.05] px-4 py-3.5">
-                {[0, 1, 2].map((i) => (
-                  <span
-                    key={i}
-                    className="block h-1.5 w-1.5 rounded-full bg-cyan-300 motion-safe:animate-pulse"
-                    style={{ animationDelay: `${i * 0.16}s` }}
-                  />
-                ))}
-              </div>
-            )}
+                    {/* A plain colour transition. A shared-layout animation here made
+                        framer-motion re-measure the console on every transcript
+                        step, which is part of what made this section feel heavy. */}
+                    <span
+                      aria-hidden
+                      className={`absolute inset-0 rounded-[0.625rem] border transition-colors duration-300 ${
+                        selected ? "border-signal bg-signal-soft" : "border-rule bg-transparent"
+                      }`}
+                    />
+                    <span className="relative whitespace-nowrap text-[0.9375rem] font-semibold leading-tight">
+                      {s.label[locale]}
+                    </span>
+                    <span
+                      className={`relative whitespace-nowrap text-[0.8125rem] leading-tight ${
+                        selected ? "text-signal-text" : "text-ink-3"
+                      }`}
+                    >
+                      {s.sub[locale]}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <form
-            onSubmit={handleSubmit}
-            className="flex gap-2 border-t border-foreground/10 bg-foreground/[0.03] px-4 py-3"
-          >
-            <input
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              autoComplete="off"
-              aria-label={isAr ? "راسل الوكيل التجريبي" : "Message the demo agent"}
-              placeholder={isAr ? "اكتب رسالة…" : "Type a message…"}
-              className="flex-1 rounded-full border border-foreground/10 bg-background px-4 py-2 text-[0.85rem] text-foreground outline-none placeholder:text-foreground/35 focus-visible:border-cyan-400/60"
-            />
-            <button
-              type="submit"
-              className="rounded-full bg-cyan-400 px-4 py-2 text-[0.82rem] font-semibold text-[#031014] transition hover:bg-cyan-300"
-            >
-              {isAr ? "إرسال" : "Send"}
-            </button>
-          </form>
-        </div>
-
-        {/* execution trace */}
-        <div
-          ref={traceRef}
-          className="flex max-h-[250px] flex-col overflow-y-auto border-t border-foreground/10 bg-foreground/[0.02] p-3.5 lg:max-h-[430px] lg:border-t-0 lg:border-s"
-        >
-          <span className={`mb-2.5 ${eyebrow}`}>
-            {isAr ? "// سجل التنفيذ" : "// execution trace"}
-          </span>
-          {traces.map(({ step, key, traceIndex }) => (
+          {/* transcript */}
+          <div className="flex min-w-0 flex-col">
             <div
-              key={key}
-              dir="ltr"
-              className="grid grid-cols-[auto_auto_minmax(0,1fr)] gap-x-2 border-b border-foreground/[0.04] py-1 text-left font-mono-accent text-[0.68rem] leading-normal"
+              ref={chatRef}
+              aria-live="polite"
+              data-lenis-prevent
+              className="flex h-[340px] flex-col gap-3 overflow-y-auto p-4 sm:p-5 lg:h-[452px]"
             >
-              <span className="text-foreground/30">{stampAt(traceIndex)}</span>
-              <span
-                className={
-                  step.done ? "text-emerald-400" : step.warn ? "text-amber-400" : "text-cyan-300"
-                }
-              >
-                {step.label}
-              </span>
-              <span className="break-words text-foreground/50">
-                {step.value}
-                {step.ms ? `  ${step.ms}ms` : ""}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+              {messages.map(({ step, key }) => {
+                const body = step[locale] ?? step.en ?? "";
+                const rtl = ARABIC.test(body);
+                const isUser = step.kind === "user";
+                return (
+                  <div
+                    key={key}
+                    dir={rtl ? "rtl" : "ltr"}
+                    className={`max-w-[86%] rounded-xl px-4 py-3 text-[0.9375rem] leading-relaxed text-ink motion-safe:animate-[row-in_0.42s_cubic-bezier(0.16,1,0.3,1)_both] ${
+                      isUser ? "self-end bg-paper-3" : "self-start border border-rule-strong bg-paper"
+                    }`}
+                  >
+                    <span
+                      className={`mb-1 block text-[0.8125rem] font-semibold capitalize ${
+                        isUser ? "text-ink-3" : "text-signal-text"
+                      }`}
+                    >
+                      {isUser ? (isAr ? "العميل" : "customer") : isAr ? "الوكيل" : "agent"}
+                    </span>
+                    {body}
+                  </div>
+                );
+              })}
 
-      {/* the disclaimer is part of the component, not decoration — see the file header */}
-      <div className="border-t border-foreground/10 bg-foreground/[0.03] px-4 py-2.5 text-[0.7rem] text-foreground/45">
-        {isAr
-          ? "عرض مُعدّ مسبقاً لنمط تشغيل حقيقي — وليس نموذجاً مباشراً. الوكلاء في الإنتاج يعملون على أنظمتك أنت."
-          : "Scripted demo of a real deployment pattern — not a live model. Production agents run against your own systems."}
+              {typing && (
+                <div
+                  aria-hidden
+                  className="inline-flex gap-1.5 self-start rounded-xl border border-rule-strong bg-paper px-4 py-4"
+                >
+                  {[0, 1, 2].map((i) => (
+                    <span
+                      key={i}
+                      className="block h-1.5 w-1.5 rounded-full bg-signal motion-safe:animate-[dot-wave_1s_ease-in-out_infinite]"
+                      style={{ animationDelay: `${i * 0.14}s` }}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <form onSubmit={handleSubmit} className="flex gap-2 border-t border-rule p-3 sm:px-5">
+              <input
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                autoComplete="off"
+                name="demo-message"
+                aria-label={isAr ? "راسل الوكيل التجريبي" : "Message the demo agent"}
+                placeholder={isAr ? "اكتب رسالة…" : "Type a message…"}
+                className="h-[2.875rem] min-w-0 flex-1 rounded-[0.625rem] border border-field-edge bg-paper px-4 text-base text-ink outline-none placeholder:text-ink-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal"
+              />
+              <button type="submit" className="btn btn-signal">
+                {isAr ? "إرسال" : "Send"}
+              </button>
+            </form>
+          </div>
+
+          {/* execution trace: each step is a node on one line */}
+          <div
+            ref={traceRef}
+            data-lenis-prevent
+            className="max-h-[280px] overflow-y-auto border-t border-rule p-4 lg:max-h-[521px] lg:border-s lg:border-t-0"
+          >
+            <span className={paneLabel}>{isAr ? "سجل التنفيذ" : "Execution trace"}</span>
+            <ol dir="ltr" className="ms-1 border-s border-rule-strong text-left">
+              {traces.map(({ step, key, traceIndex }) => {
+                const tone = step.done ? "ok" : step.warn ? "warn" : "signal";
+                return (
+                  <li
+                    key={key}
+                    className="relative pb-3.5 ps-5 motion-safe:animate-[row-in_0.36s_cubic-bezier(0.16,1,0.3,1)_both]"
+                  >
+                    <span
+                      aria-hidden
+                      className={`absolute -start-[4.5px] top-[5px] h-2 w-2 rounded-full ${
+                        tone === "ok" ? "bg-ok" : tone === "warn" ? "bg-warn" : "bg-signal"
+                      }`}
+                    />
+                    <div className="t-data flex items-baseline gap-2">
+                      <span
+                        className={`font-medium ${
+                          tone === "ok" ? "text-ok" : tone === "warn" ? "text-warn" : "text-signal-text"
+                        }`}
+                      >
+                        {step.label}
+                      </span>
+                      <span className="text-ink-3">{stampAt(traceIndex)}</span>
+                      {step.ms ? <span className="ms-auto text-ink-2">{step.ms}ms</span> : null}
+                    </div>
+                    <div className="t-data mt-0.5 break-words text-ink-2">{step.value}</div>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </div>
+
+        {/* the disclaimer is part of the component, not decoration — see the file header */}
+        <div className="border-t border-rule px-4 py-3 text-[0.8125rem] leading-relaxed text-ink-3 sm:px-5">
+          {isAr
+            ? "عرض مُعدّ مسبقاً لنمط تشغيل حقيقي، وليس نموذجاً مباشراً. الوكلاء في الإنتاج يعملون على أنظمتك أنت."
+            : "Scripted demo of a real deployment pattern, not a live model. Production agents run against your own systems."}
+        </div>
       </div>
     </div>
   );

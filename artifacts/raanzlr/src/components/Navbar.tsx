@@ -1,11 +1,34 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
 import { trackCta } from "../lib/analytics";
+import { EASE_OUT, SPRING_SCROLL } from "../lib/motion";
 import LanguageToggle from "./LanguageToggle";
 import ThemeToggle from "./ThemeToggle";
+
+/**
+ * Site header.
+ *
+ * At the top of a page it is a bare row over the content. Once the page has
+ * scrolled it becomes a floating bar: a blurred sheet with a hairline edge
+ * and, along its lower edge, a signal-coloured line showing how far down the
+ * page you are. It slides away while you scroll down and returns the moment
+ * you scroll up.
+ *
+ * Every page opens on a dark stage in both themes (the home film, or a
+ * PageHero marked `data-dark-hero`), so while the header sits over it the
+ * header itself is switched to the dark tokens (class `dark`), which also
+ * swaps the wordmark. Past the hero it follows the page theme again.
+ */
 
 const NAV_LINKS = [
   { key: "home", href: "/" },
@@ -29,43 +52,122 @@ const NAV_LABELS: Record<string, { en: string; ar: string }> = {
 
 export default function Navbar() {
   const { isAr, localizedPath } = useLang();
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const reduce = useReducedMotion();
   const location = useLocation();
   const currentPath = location.pathname.replace(/^\/(en|ar)(?=\/|$)/, "") || "/";
+  const isHome = currentPath === "/";
+
+  const [scrolled, setScrolled] = useState(false);
+  const [overHero, setOverHero] = useState(true);
+  const [hidden, setHidden] = useState(false);
+  const [open, setOpen] = useState(false);
+  const lastY = useRef(0);
+  // Where the page's dark hero ends, in page pixels. null means "not measured
+  // yet", which is read as one viewport height.
+  const heroEnd = useRef<number | null>(null);
+  const isOverHero = (y: number) => y < (heroEnd.current ?? window.innerHeight) - 96;
+
+  const { scrollY, scrollYProgress } = useScroll();
+  const read = useSpring(scrollYProgress, SPRING_SCROLL);
+
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const previous = lastY.current;
+    lastY.current = y;
+    setScrolled(y > 24);
+    setOverHero(isOverHero(y));
+    // Away on the way down (once clear of the top), back on the way up.
+    if (y > 320 && y > previous + 4) setHidden(true);
+    else if (y < previous - 4 || y <= 320) setHidden(false);
+  });
 
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
+    setOpen(false);
+    setHidden(false);
+  }, [location.pathname]);
 
-  useEffect(() => { setOpen(false); }, [location.pathname]);
+  // Find the page's dark hero (the element marked `data-dark-hero`) and note
+  // where it ends. Measured again when the window or the hero changes size,
+  // and when a lazily loaded page arrives after this effect has already run.
+  // The home hero carries no mark: it is one viewport tall by construction.
+  // A page with no dark hero gets 0, so the header follows the page theme.
+  useEffect(() => {
+    heroEnd.current = null;
+    let hero: Element | null = null;
+    const sizes = new ResizeObserver(() => measure());
+    function measure() {
+      const found = document.querySelector("[data-dark-hero]");
+      if (found !== hero) {
+        if (hero) sizes.unobserve(hero);
+        if (found) sizes.observe(found);
+        hero = found;
+      }
+      heroEnd.current = found
+        ? found.getBoundingClientRect().bottom + window.scrollY
+        : isHome
+          ? null
+          : 0;
+      setOverHero(isOverHero(window.scrollY));
+    }
+    measure();
+    const arrivals = new MutationObserver(measure);
+    const main = document.querySelector("main");
+    if (main) arrivals.observe(main, { childList: true });
+    window.addEventListener("resize", measure);
+    return () => {
+      sizes.disconnect();
+      arrivals.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname, isHome]);
 
-  // Never render the marketing navbar on the admin app — belt-and-suspenders with App.tsx's
+  // The page behind a full-screen menu should not scroll.
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+
+  // Never render the marketing navbar on the admin app. Belt and braces with App.tsx's
   // gate, so the admin never shows a second (site) header regardless of trailing slashes.
   if (/(^|\/)admin\/?$/.test(location.pathname)) return null;
+
+  const onDarkStage = overHero && !open;
+  const contactLabel = isAr ? "تواصل" : "Contact";
 
   return (
     <>
       <motion.header
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled ? "border-b border-foreground/8 bg-background/90 backdrop-blur-xl" : "bg-transparent"}`}
+        initial={{ y: -90, opacity: 0 }}
+        animate={{ y: hidden && !open ? "-120%" : 0, opacity: 1 }}
+        transition={reduce ? { duration: 0 } : { duration: 0.5, ease: EASE_OUT }}
+        className={`fixed inset-x-0 top-0 z-50 ${onDarkStage ? "dark" : ""}`}
       >
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 sm:h-18">
+        <div
+          className={`mx-auto max-w-[calc(80rem+2*var(--gutter))] transition-[padding,margin] duration-500 ease-out ${
+            scrolled ? "mt-2.5 px-3 sm:px-5" : "mt-0 px-0"
+          }`}
+        >
+          <div
+            className={`relative flex h-16 items-center justify-between gap-4 overflow-clip border transition-[background-color,border-color,border-radius,padding] duration-500 ease-out ${
+              scrolled
+                ? "rounded-2xl border-rule bg-paper/85 px-4 backdrop-blur-md sm:px-5"
+                : "rounded-none border-transparent bg-transparent px-[var(--gutter)]"
+            }`}
+          >
             {/* Logo */}
-            <Link to={localizedPath("/")} className="flex items-center gap-2.5 shrink-0" aria-label="Raanzlr Home">
-              <img src="/logo-raanzlr-80.webp" srcSet="/logo-raanzlr-80.webp 80w, /logo-raanzlr.webp 160w" sizes="(min-width: 640px) 62px, 41px" alt="Raanzlr logo" width="48" height="28" className={`h-6 sm:h-9 w-auto ${isAr ? "order-last" : "order-first"}`} />
+            <Link to={localizedPath("/")} className="focus-ring flex shrink-0 items-center gap-2.5" aria-label="Raanzlr Home">
+              <img src="/logo-raanzlr-80.webp" srcSet="/logo-raanzlr-80.webp 80w, /logo-raanzlr.webp 160w" sizes="(min-width: 640px) 62px, 41px" alt="Raanzlr logo" width="48" height="28" className={`h-6 w-auto sm:h-8 ${isAr ? "order-last" : "order-first"}`} />
               {/* Dark wordmark for light theme, light wordmark for dark theme */}
-              <img src="/Raanzlr-280-dark.webp" srcSet="/Raanzlr-280-dark.webp 280w, /Raanzlr-dark.webp 560w" sizes="(min-width: 640px) 189px, 108px" alt="Raanzlr" width="189" height="28" className="h-4 w-auto sm:h-7 dark:hidden" />
-              <img src="/Raanzlr-280.webp" srcSet="/Raanzlr-280.webp 280w, /Raanzlr.webp 560w" sizes="(min-width: 640px) 189px, 108px" alt="Raanzlr" width="189" height="28" className="h-4 w-auto sm:h-7 hidden dark:block" />
+              <img src="/Raanzlr-280-dark.webp" srcSet="/Raanzlr-280-dark.webp 280w, /Raanzlr-dark.webp 560w" sizes="(min-width: 640px) 189px, 108px" alt="Raanzlr" width="189" height="28" className="h-4 w-auto sm:h-6 dark:hidden" />
+              <img src="/Raanzlr-280.webp" srcSet="/Raanzlr-280.webp 280w, /Raanzlr.webp 560w" sizes="(min-width: 640px) 189px, 108px" alt="Raanzlr" width="189" height="28" className="hidden h-4 w-auto sm:h-6 dark:block" />
             </Link>
 
-            {/* Desktop Nav */}
-            <nav className="hidden lg:flex items-center gap-1">
+            {/* Desktop nav */}
+            <nav className="hidden items-center gap-0.5 lg:flex">
               {NAV_LINKS.map((l) => {
                 const isActive = currentPath === l.href;
                 const label = isAr ? NAV_LABELS[l.key].ar : NAV_LABELS[l.key].en;
@@ -73,75 +175,99 @@ export default function Navbar() {
                   <Link
                     key={l.key}
                     to={localizedPath(l.href)}
-                    className={`relative px-3 py-2 text-sm font-medium transition-colors rounded-lg ${isActive ? "text-foreground" : "text-foreground/55 hover:text-foreground"}`}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`focus-ring relative whitespace-nowrap rounded-lg px-3 py-2 text-[0.9375rem] font-medium transition-colors duration-200 ${
+                      isActive ? "text-ink" : "text-ink-2 hover:text-ink"
+                    }`}
                   >
-                    {label}
                     {isActive && (
-                      <motion.div
+                      <motion.span
                         layoutId="nav-pill"
-                        className="absolute inset-0 rounded-lg bg-foreground/[0.06]"
-                        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                        className="absolute inset-0 rounded-lg bg-ink/[0.08]"
+                        transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 340, damping: 34 }}
                       />
                     )}
+                    <span className="relative">{label}</span>
                   </Link>
                 );
               })}
             </nav>
 
-            {/* Right */}
-            <div className="flex items-center gap-2 sm:gap-3">
+            {/* Actions */}
+            <div className="flex items-center gap-2 sm:gap-2.5">
               <ThemeToggle />
               <LanguageToggle className="hidden sm:flex" />
               <Link
                 to={localizedPath("/contact")}
-                onClick={() => trackCta(isAr ? "تواصل" : "Contact", "navbar")}
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-2 text-xs font-bold text-[#050505] shadow-[0_0_16px_rgba(0,240,255,0.3)] hover:shadow-[0_0_24px_rgba(0,240,255,0.5)] transition-shadow"
+                onClick={() => trackCta(contactLabel, "navbar")}
+                className="btn btn-signal hidden min-h-10 px-4 sm:inline-flex"
               >
-                {isAr ? "تواصل" : "Contact"}
+                {contactLabel}
               </Link>
               <button
                 type="button"
                 onClick={() => setOpen(!open)}
-                className="lg:hidden p-2 rounded-lg text-foreground/60 hover:text-foreground transition-colors"
+                className="focus-ring flex h-11 w-11 items-center justify-center rounded-lg text-ink-2 transition-colors hover:text-ink lg:hidden"
                 aria-label="Toggle menu"
+                aria-expanded={open}
               >
                 {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>
             </div>
+
+            {/* reading progress, only once the bar is floating */}
+            <motion.span
+              aria-hidden
+              className={`absolute inset-x-0 bottom-0 h-px origin-left bg-signal transition-opacity duration-300 rtl:origin-right ${
+                scrolled ? "opacity-100" : "opacity-0"
+              }`}
+              style={{ scaleX: read }}
+            />
           </div>
         </div>
       </motion.header>
 
-      {/* Mobile Menu */}
+      {/* Mobile menu: a full-screen sheet with the links set large */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-x-0 top-16 z-40 bg-background/95 backdrop-blur-xl border-b border-foreground/10 lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-40 overflow-y-auto bg-paper lg:hidden"
           >
-            <div className="px-6 py-6 space-y-1">
-              {NAV_LINKS.map((l) => {
-                const label = isAr ? NAV_LABELS[l.key].ar : NAV_LABELS[l.key].en;
-                return (
-                  <Link
-                    key={l.key}
-                    to={localizedPath(l.href)}
-                    className={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${currentPath === l.href ? "bg-foreground/[0.06] text-foreground" : "text-foreground/60 hover:text-foreground"}`}
-                  >
-                    {label}
-                  </Link>
-                );
-              })}
-              <div className="pt-4 flex items-center gap-3">
+            <div className="flex min-h-full flex-col px-[var(--gutter)] pb-10 pt-24">
+              <nav className="flex flex-col">
+                {NAV_LINKS.map((l, i) => {
+                  const label = isAr ? NAV_LABELS[l.key].ar : NAV_LABELS[l.key].en;
+                  const isActive = currentPath === l.href;
+                  return (
+                    <motion.div
+                      key={l.key}
+                      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 18 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.45, ease: EASE_OUT, delay: 0.05 + i * 0.04 }}
+                      className="border-b border-rule"
+                    >
+                      <Link
+                        to={localizedPath(l.href)}
+                        aria-current={isActive ? "page" : undefined}
+                        className={`t-title block py-4 text-[1.625rem] ${isActive ? "text-signal-text" : "text-ink"}`}
+                      >
+                        {label}
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </nav>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <ThemeToggle />
                 <LanguageToggle />
                 <Link
                   to={localizedPath("/contact")}
-                onClick={() => trackCta(isAr ? "تواصل" : "Contact", "navbar")}
-                  className="inline-flex rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-2 text-sm font-bold text-[#050505]"
+                  onClick={() => trackCta(isAr ? "تواصل" : "Contact", "navbar")}
+                  className="btn btn-signal"
                 >
                   {isAr ? "تواصل معنا" : "Contact Us"}
                 </Link>

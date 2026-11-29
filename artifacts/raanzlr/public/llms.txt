@@ -8,30 +8,30 @@ Languages: Arabic (including RTL interfaces), English, Turkish.
 
 ## Services
 
-- **AI Agents & Chatbots** — https://raanzlr.com/en/services/ai-chatbots — Multilingual agents for WhatsApp, web and Instagram that answer questions, qualify leads, book appointments, and hand over to a person when they should.
-- **Workflow Automation** — https://raanzlr.com/en/services/workflow-automation — Business process automation built on n8n, Make and custom pipelines.
-- **Custom Software & Web Applications** — https://raanzlr.com/en/services/web-development — Custom software, full-stack web platforms and SaaS applications.
-- **Mobile Apps** — https://raanzlr.com/en/services/mobile-apps — iOS and Android applications, including AI features.
-- **Custom AI** — https://raanzlr.com/en/services/custom-ai — RAG systems, retrieval pipelines, and bespoke model work.
-- **CRM & API Integrations** — https://raanzlr.com/en/services/crm-integration — Connecting CRM, helpdesk and business systems through their APIs.
-- **Dashboards & Data Systems** — https://raanzlr.com/en/services/dashboards — Live operational dashboards and data pipelines built from your own systems.
-- **AI Video Dubbing** — https://raanzlr.com/en/services/ai-video-dubbing — Multilingual video dubbing and localisation.
-- **UI/UX Design** — https://raanzlr.com/en/services/ui-ux — Interface design with Arabic RTL expertise.
-- **Consulting** — https://raanzlr.com/en/services/consulting — AI strategy and technical advisory.
+- **AI Agents & Chatbots** (https://raanzlr.com/en/services/ai-chatbots): Multilingual agents for WhatsApp, web and Instagram that answer questions, qualify leads, book appointments, and hand over to a person when they should.
+- **Workflow Automation** (https://raanzlr.com/en/services/workflow-automation): Business process automation built on n8n, Make and custom pipelines.
+- **Custom Software & Web Applications** (https://raanzlr.com/en/services/web-development): Custom software, full-stack web platforms and SaaS applications.
+- **Mobile Apps** (https://raanzlr.com/en/services/mobile-apps): iOS and Android applications, including AI features.
+- **Custom AI** (https://raanzlr.com/en/services/custom-ai): RAG systems, retrieval pipelines, and bespoke model work.
+- **CRM & API Integrations** (https://raanzlr.com/en/services/crm-integration): Connecting CRM, helpdesk and business systems through their APIs.
+- **Dashboards & Data Systems** (https://raanzlr.com/en/services/dashboards): Live operational dashboards and data pipelines built from your own systems.
+- **AI Video Dubbing** (https://raanzlr.com/en/services/ai-video-dubbing): Multilingual video dubbing and localisation.
+- **UI/UX Design** (https://raanzlr.com/en/services/ui-ux): Interface design with Arabic RTL expertise.
+- **Consulting** (https://raanzlr.com/en/services/consulting): AI strategy and technical advisory.
 
 ## Markets (remote delivery)
 
-- United States — https://raanzlr.com/en/markets/united-states
-- Canada — https://raanzlr.com/en/markets/canada
-- Saudi Arabia — https://raanzlr.com/en/markets/saudi-arabia
-- United Arab Emirates — https://raanzlr.com/en/markets/uae
-- Qatar — https://raanzlr.com/en/markets/qatar
-- Kuwait — https://raanzlr.com/en/markets/kuwait
-- Bahrain — https://raanzlr.com/en/markets/bahrain
-- Oman — https://raanzlr.com/en/markets/oman
-- Syria — https://raanzlr.com/en/markets/syria
-- Türkiye — https://raanzlr.com/en/markets/turkey
-- Europe — https://raanzlr.com/en/markets/europe
+- United States: https://raanzlr.com/en/markets/united-states
+- Canada: https://raanzlr.com/en/markets/canada
+- Saudi Arabia: https://raanzlr.com/en/markets/saudi-arabia
+- United Arab Emirates: https://raanzlr.com/en/markets/uae
+- Qatar: https://raanzlr.com/en/markets/qatar
+- Kuwait: https://raanzlr.com/en/markets/kuwait
+- Bahrain: https://raanzlr.com/en/markets/bahrain
+- Oman: https://raanzlr.com/en/markets/oman
+- Syria: https://raanzlr.com/en/markets/syria
+- Türkiye: https://raanzlr.com/en/markets/turkey
+- Europe: https://raanzlr.com/en/markets/europe
 
 ## Industries
 

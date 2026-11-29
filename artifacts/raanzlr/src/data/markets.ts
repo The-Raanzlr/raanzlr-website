@@ -12,12 +12,12 @@ export const MARKET_DETAILS = [
       metaDescription: "AI automation and custom software development for Saudi businesses, delivered remotely. Arabic-first systems aligned with Vision 2030 priorities.",
       keywords: "AI automation Saudi Arabia, software development Riyadh, business automation KSA, AI solutions Saudi, custom software Jeddah, Vision 2030 technology, Saudi Arabia AI company",
       heroTitle: "AI Automation & Custom Software Development for Saudi Arabia",
-      heroDescription: "Saudi Vision 2030 has sparked an incredible transformation across every sector—from healthcare and logistics to finance and retail. Companies throughout the Kingdom are racing to digitize, automate, and innovate. We partner with Saudi businesses to turn ambitious goals into working systems: AI agents that handle customer inquiries in Arabic and English, workflow automation that eliminates repetitive manual work, and custom platforms built to scale with your growth.",
+      heroDescription: "Saudi Vision 2030 has sparked an incredible transformation across every sector, from healthcare and logistics to finance and retail. Companies throughout the Kingdom are racing to digitize, automate, and innovate. We partner with Saudi businesses to turn ambitious goals into working systems: AI agents that handle customer inquiries in Arabic and English, workflow automation that eliminates repetitive manual work, and custom platforms built to scale with your growth.",
       whyTitle: "Why Saudi Companies Are Moving Fast on AI & Automation",
       whyParagraphs: [
-        "The Kingdom is not just talking about digital transformation—it's investing heavily in it. With mega-projects like NEOM, the Red Sea Development, and a rapidly expanding tech ecosystem in Riyadh, there's unprecedented demand for intelligent software that can keep pace.",
-        "Saudi enterprises commonly run into manual processes that worked five years ago but can't scale today. Customer follow-ups handled through WhatsApp and spreadsheets, sales teams buried in data entry, operations teams unable to get real-time visibility—these aren't just inefficiencies. They're bottlenecks that limit growth.",
-        "Our approach is straightforward: we listen to how your team actually works, identify where automation or AI can create real value, and build solutions that integrate seamlessly with your existing systems—whether that's SAP, Microsoft Dynamics, or a custom-built platform."
+        "The Kingdom is not just talking about digital transformation. It's investing heavily in it. With mega-projects like NEOM, the Red Sea Development, and a rapidly expanding tech ecosystem in Riyadh, there's unprecedented demand for intelligent software that can keep pace.",
+        "Saudi enterprises commonly run into manual processes that worked five years ago but can't scale today. Customer follow-ups handled through WhatsApp and spreadsheets, sales teams buried in data entry, operations teams unable to get real-time visibility. These aren't just inefficiencies. They're bottlenecks that limit growth.",
+        "Our approach is straightforward: we listen to how your team actually works, identify where automation or AI can create real value, and build solutions that integrate seamlessly with your existing systems, whether that's SAP, Microsoft Dynamics, or a custom-built platform."
       ],
       keyAdvantages: [
         "Arabic-first AI systems with full right-to-left support",
@@ -42,7 +42,7 @@ export const MARKET_DETAILS = [
         },
         {
           title: "Workflow Automation",
-          description: "Connect your tools—CRM, ERP, WhatsApp, emails, spreadsheets—and let workflows run automatically."
+          description: "Connect your tools (CRM, ERP, WhatsApp, emails, spreadsheets) and let workflows run automatically."
         },
         {
           title: "Dashboards & Reporting Systems",
@@ -50,7 +50,7 @@ export const MARKET_DETAILS = [
         },
         {
           title: "API Integrations",
-          description: "Connect local and international platforms—from Mada payments to Salesforce CRM—in one unified system."
+          description: "Connect local and international platforms, from Mada payments to Salesforce CRM, in one unified system."
         }
       ],
       industriesTitle: "Industries We Serve in Saudi Arabia",
@@ -99,7 +99,7 @@ export const MARKET_DETAILS = [
       whyRaanzlrTitle: "Why Saudi Companies Choose Raanzlr",
       whyRaanzlr: [
         "We understand Saudi business culture and decision-making processes",
-        "Arabic-first engineering—not English software with Arabic translation tacked on",
+        "Arabic-first engineering, not English software with Arabic translation tacked on",
         "We've worked with CITC compliance, SAMA regulations, SDAIA guidelines, and platforms like Absher and Najiz",
         "Riyadh timezone availability for meetings and support",
         "Integrations with local platforms (Mada, STC Pay, Zid, Salla)",
@@ -113,7 +113,7 @@ export const MARKET_DETAILS = [
         },
         {
           q: "Can you build AI automation for Arabic-speaking teams?",
-          a: "Yes—it's what we specialize in. Our solutions work natively in Arabic (with full RTL support) and English. From AI chatbots to workflow automation, everything is designed for bilingual Saudi workflows."
+          a: "Yes, it's what we specialize in. Our solutions work natively in Arabic (with full RTL support) and English. From AI chatbots to workflow automation, everything is designed for bilingual Saudi workflows."
         },
         {
           q: "Do you integrate with local Saudi systems like Mada and STC Pay?",
@@ -281,12 +281,12 @@ export const MARKET_DETAILS = [
       metaDescription: "AI automation and custom software for UAE businesses. From Dubai to Abu Dhabi, we build intelligent systems for the region's most ambitious companies.",
       keywords: "AI automation UAE, software development Dubai, business automation Abu Dhabi, AI solutions Emirates, custom software UAE, Dubai tech company",
       heroTitle: "AI Automation & Custom Software Development for the UAE",
-      heroDescription: "The UAE is a global technology hub—home to ambitious businesses that move at lightning speed. From Dubai's thriving fintech scene to Abu Dhabi's government digitization initiatives, there's an appetite for intelligent automation that few other markets can match. We work with UAE enterprises, startups, and government entities to build AI-powered systems that handle the complexity of a multilingual, multicultural, hyper-connected market.",
+      heroDescription: "The UAE is a global technology hub, home to ambitious businesses that move at lightning speed. From Dubai's thriving fintech scene to Abu Dhabi's government digitization initiatives, there's an appetite for intelligent automation that few other markets can match. We work with UAE enterprises, startups, and government entities to build AI-powered systems that handle the complexity of a multilingual, multicultural, hyper-connected market.",
       whyTitle: "Why UAE Companies Are Leading in AI Adoption",
       whyParagraphs: [
-        "The Emirates didn't become a business hub by accident. The government's AI Strategy 2031 aims to make the UAE the world's most AI-ready nation, and that ambition cascades down to every sector. Companies here understand that operational excellence isn't optional—it's the price of entry.",
+        "The Emirates didn't become a business hub by accident. The government's AI Strategy 2031 aims to make the UAE the world's most AI-ready nation, and that ambition cascades down to every sector. Companies here understand that operational excellence isn't optional. It's the price of entry.",
         "We see UAE businesses facing unique challenges: multilingual customer bases (Arabic, English, Hindi, Urdu), complex regulatory environments across free zones and mainland jurisdictions, and incredibly high customer expectations shaped by world-class service standards. Manual processes don't scale when you're competing on a global stage.",
-        "That's where intelligent automation becomes essential. Whether it's an AI agent handling customer inquiries across three languages simultaneously, a workflow that automates compliance reporting for DIFC or ADGM, or a custom dashboard that gives your leadership team real-time visibility into operations across multiple emirates—technology is what separates fast-moving winners from those struggling to keep up."
+        "That's where intelligent automation becomes essential. Whether it's an AI agent handling customer inquiries across three languages simultaneously, a workflow that automates compliance reporting for DIFC or ADGM, or a custom dashboard that gives your leadership team real-time visibility into operations across multiple emirates, technology is what separates fast-moving winners from those struggling to keep up."
       ],
       keyAdvantages: [
         "Multilingual AI systems (Arabic, English, Hindi) with cultural awareness",
@@ -368,7 +368,7 @@ export const MARKET_DETAILS = [
       whyRaanzlr: [
         "We understand the UAE's multicultural business environment",
         "Designed with free zone and mainland regulatory requirements in mind",
-        "Multilingual engineering—not just English with translations",
+        "Multilingual engineering, not just English with translations",
         "Dubai/Abu Dhabi timezone support and rapid response times",
         "Integration expertise with UAE-specific platforms and payment systems",
         "Track record with both scale-ups and established enterprises"
@@ -389,7 +389,7 @@ export const MARKET_DETAILS = [
         },
         {
           q: "Can you integrate with UAE payment systems?",
-          a: "Raanzlr can support integrations with payment, CRM, and business platforms — including local and international processors — where the platform exposes a documented API. Feasibility and scope are confirmed during discovery."
+          a: "Raanzlr can support integrations with payment, CRM, and business platforms, including local and international processors, where the platform exposes a documented API. Feasibility and scope are confirmed during discovery."
         },
         {
           q: "What's your typical project timeline?",
@@ -584,7 +584,7 @@ export const MARKET_DETAILS = [
         },
         {
           title: "Custom Business Applications",
-          description: "Tailored software for Qatar's unique business needs—from construction management to events coordination."
+          description: "Tailored software for Qatar's unique business needs, from construction management to events coordination."
         },
         {
           title: "AI Agents & Chatbots",
@@ -660,7 +660,7 @@ export const MARKET_DETAILS = [
         },
         {
           q: "Can you integrate with our existing systems?",
-          a: "Yes, we specialize in integration. Whether you're using international platforms like SAP or Oracle, regional systems, or custom software—we can connect them."
+          a: "Yes, we specialize in integration. Whether you're using international platforms like SAP or Oracle, regional systems, or custom software, we can connect them."
         },
         {
           q: "How do we start?",
@@ -816,9 +816,9 @@ export const MARKET_DETAILS = [
       heroDescription: "Kuwait's financial services sector, trading companies, and growing tech ecosystem present unique opportunities for intelligent automation. Companies across Kuwait City and beyond are looking for ways to digitize operations, reduce manual work, and compete regionally. We help Kuwaiti businesses build AI-powered systems that streamline workflows, automate customer engagement, and deliver operational intelligence.",
       whyTitle: "Why Kuwaiti Companies Are Exploring AI & Automation",
       whyParagraphs: [
-        "Kuwait has a mature business environment with established enterprises in finance, logistics, retail, and professional services. Many of these companies rely on processes that were efficient a decade ago but struggle to scale today—manual approvals, spreadsheet-based reporting, and fragmented communication across teams.",
-        "Forward-thinking Kuwaiti businesses recognize that automation isn't just about cutting costs—it's about enabling growth. When customer inquiries get instant responses in Arabic or English, when data flows automatically between systems, and when leadership has real-time visibility into operations, companies can move faster and serve customers better.",
-        "Our approach focuses on practical value: we identify repetitive tasks that drain time, design automation workflows that actually fit how your team works, and build custom solutions that integrate with the tools you already use—whether that's local banking systems, CRM platforms, or communication channels like WhatsApp."
+        "Kuwait has a mature business environment with established enterprises in finance, logistics, retail, and professional services. Many of these companies rely on processes that were efficient a decade ago but struggle to scale today: manual approvals, spreadsheet-based reporting, and fragmented communication across teams.",
+        "Forward-thinking Kuwaiti businesses recognize that automation isn't just about cutting costs. It's about enabling growth. When customer inquiries get instant responses in Arabic or English, when data flows automatically between systems, and when leadership has real-time visibility into operations, companies can move faster and serve customers better.",
+        "Our approach focuses on practical value: we identify repetitive tasks that drain time, design automation workflows that actually fit how your team works, and build custom solutions that integrate with the tools you already use, whether that's local banking systems, CRM platforms, or communication channels like WhatsApp."
       ],
       keyAdvantages: [
         "Arabic and English bilingual AI systems",
@@ -872,15 +872,15 @@ export const MARKET_DETAILS = [
       useCases: [
         {
           title: "Automating Customer Follow-ups for Service Companies",
-          description: "Imagine a Kuwaiti service provider that receives dozens of inquiries daily via WhatsApp and website forms. An AI agent could capture these leads instantly, respond with initial information in Arabic or English, and route qualified leads to the right salesperson—reducing response time from hours to seconds."
+          description: "Imagine a Kuwaiti service provider that receives dozens of inquiries daily via WhatsApp and website forms. An AI agent could capture these leads instantly, respond with initial information in Arabic or English, and route qualified leads to the right salesperson, reducing response time from hours to seconds."
         },
         {
           title: "Building Real-Time Dashboards for Financial Services",
-          description: "Picture a financial services firm compiling weekly reports from multiple systems manually. A custom dashboard could pull data automatically from accounting software, CRM, and transaction systems—displaying live metrics that leadership can access anytime."
+          description: "Picture a financial services firm compiling weekly reports from multiple systems manually. A custom dashboard could pull data automatically from accounting software, CRM, and transaction systems, displaying live metrics that leadership can access anytime."
         },
         {
           title: "Creating Custom CRM for Retail Chains",
-          description: "Consider a retail chain managing customer data, inventory, and sales across multiple locations using spreadsheets. A custom CRM built specifically for their workflow could centralize data, track customer preferences, automate loyalty programs, and generate insights—all with an Arabic interface."
+          description: "Consider a retail chain managing customer data, inventory, and sales across multiple locations using spreadsheets. A custom CRM built specifically for their workflow could centralize data, track customer preferences, automate loyalty programs, and generate insights, all with an Arabic interface."
         },
         {
           title: "Connecting Website Forms to Sales Pipelines",
@@ -888,17 +888,17 @@ export const MARKET_DETAILS = [
         },
         {
           title: "Deploying AI Agents for Customer Support",
-          description: "Envision a healthcare clinic network overwhelmed with appointment booking calls and WhatsApp messages. An AI agent could handle appointment scheduling, send reminders, answer common questions in Arabic, and escalate complex cases to staff—freeing up the team for patient care."
+          description: "Envision a healthcare clinic network overwhelmed with appointment booking calls and WhatsApp messages. An AI agent could handle appointment scheduling, send reminders, answer common questions in Arabic, and escalate complex cases to staff, freeing up the team for patient care."
         },
         {
           title: "Automating Invoice Generation and Approvals",
-          description: "Imagine a professional services firm spending hours weekly on invoice creation and approval routing. An automated system could generate invoices based on completed work, route them through the approval chain automatically, and send them to clients—with minimal manual intervention."
+          description: "Imagine a professional services firm spending hours weekly on invoice creation and approval routing. An automated system could generate invoices based on completed work, route them through the approval chain automatically, and send them to clients, with minimal manual intervention."
         }
       ],
       whyRaanzlrTitle: "Why Kuwaiti Companies Choose Raanzlr",
       whyRaanzlr: [
         "We understand Kuwaiti business culture and the importance of relationships",
-        "Bilingual engineering—systems that work naturally in Arabic and English",
+        "Bilingual engineering: systems that work naturally in Arabic and English",
         "Built around GCC markets and regional business practices",
         "Kuwait City timezone availability for calls and ongoing support",
         "Focus on practical ROI, not technology for technology's sake",
@@ -920,7 +920,7 @@ export const MARKET_DETAILS = [
         },
         {
           q: "What's the first step to get started?",
-          a: "Book a free discovery call. We'll discuss your current operations, identify automation opportunities, and provide a clear proposal with scope, timeline, and investment. The first conversation has no commitment—it's purely exploratory."
+          a: "Book a free discovery call. We'll discuss your current operations, identify automation opportunities, and provide a clear proposal with scope, timeline, and investment. The first conversation has no commitment. It's purely exploratory."
         },
         {
           q: "How long does a typical project take?",
@@ -928,7 +928,7 @@ export const MARKET_DETAILS = [
         },
         {
           q: "What if we already have existing systems?",
-          a: "That's common and usually not a problem. We specialize in integrations—connecting your existing CRM, ERP, accounting software, or other tools with new automation and AI capabilities. You don't have to replace what's working."
+          a: "That's common and usually not a problem. We specialize in integrations: connecting your existing CRM, ERP, accounting software, or other tools with new automation and AI capabilities. You don't have to replace what's working."
         }
       ],
       ctaTitle: "Ready to Automate Your Business in Kuwait?",
@@ -1209,33 +1209,33 @@ export const MARKET_DETAILS = [
       name: "United States",
       region: "North America",
       cities: "Remote delivery, US-wide",
-      seoTitle: "AI Automation & Custom Software in the United States — Raanzlr",
-      metaDescription: "Remote AI automation and custom software services for US businesses, from Raanzlr — a Wyoming-registered company. AI agents, workflow automation, dashboards, integrations.",
+      seoTitle: "AI Automation & Custom Software in the United States | Raanzlr",
+      metaDescription: "Remote AI automation and custom software services for US businesses, from Raanzlr, a Wyoming-registered company. AI agents, workflow automation, dashboards, integrations.",
       keywords: "AI automation company United States, AI automation services USA, custom software development US, workflow automation US business, AI agents for US companies",
       heroTitle: "AI Automation & Custom Software for US Businesses",
-      heroDescription: "Raanzlr provides remote AI automation and custom software services for companies in the United States — AI agents, workflow automation, dashboards, API integrations, and full custom applications. Raanzlr is registered in Casper, Wyoming, and every engagement runs remotely: discovery, build, launch, and support. No office visit, and no in-house AI hire to make first.",
+      heroDescription: "Raanzlr provides remote AI automation and custom software services for companies in the United States: AI agents, workflow automation, dashboards, API integrations, and full custom applications. Raanzlr is registered in Casper, Wyoming, and every engagement runs remotely: discovery, build, launch, and support. No office visit, and no in-house AI hire to make first.",
       answerBlock: {
         q: "How can US companies use AI automation?",
-        a: "US companies use AI automation to remove repetitive work from operations, support, and back-office teams: AI agents that answer customers and qualify leads, workflows that move data between a CRM, billing, and support tools, and dashboards that replace manual reporting. Raanzlr provides these systems as a remote service — scoped, built, and supported online.",
+        a: "US companies use AI automation to remove repetitive work from operations, support, and back-office teams: AI agents that answer customers and qualify leads, workflows that move data between a CRM, billing, and support tools, and dashboards that replace manual reporting. Raanzlr provides these systems as a remote service: scoped, built, and supported online.",
       },
       whyTitle: "When a Remote AI Automation Partner Makes Sense for US Companies",
       whyParagraphs: [
         "Hiring in-house for AI and automation is slow and expensive. A mid-level ML or integration engineer in most US metros is a six-figure commitment before a single workflow ships, and the work is often project-shaped rather than a permanent role. A remote partner lets a team get the system built without adding headcount for it.",
-        "Most operational friction in a US business is not a missing tool — it is the gaps between the tools already in use. Leads sit in a form nobody routes, finance re-keys the same numbers into a spreadsheet, support answers the same question a hundred times a week. Automation and AI agents close those gaps directly.",
+        "Most operational friction in a US business is not a missing tool. It is the gaps between the tools already in use. Leads sit in a form nobody routes, finance re-keys the same numbers into a spreadsheet, support answers the same question a hundred times a week. Automation and AI agents close those gaps directly.",
         "Raanzlr's delivery model is built for how a distributed US team already operates: written scope, shared docs, calls scheduled to your time zone, and sprint delivery with a working demo every week. Contracting and invoicing run through the US-registered entity.",
       ],
       keyAdvantages: [
-        "US-registered company (Casper, Wyoming) — straightforward contracting and invoicing",
+        "US-registered company (Casper, Wyoming), with straightforward contracting and invoicing",
         "Calls scheduled to overlap your US business hours",
-        "Fixed, written scope per project — no open-ended retainer required",
+        "Fixed, written scope per project, with no open-ended retainer required",
         "AI agents and interfaces built for English first, with Spanish or Arabic where your customers need it",
-        "Designed to integrate with the tools US teams commonly use — HubSpot, Salesforce, Zendesk, Stripe, QuickBooks, Snowflake, and custom APIs",
+        "Designed to integrate with the tools US teams commonly use: HubSpot, Salesforce, Zendesk, Stripe, QuickBooks, Snowflake, and custom APIs",
         "No lock-in: you own the code, the infrastructure, and the accounts",
       ],
       servicesTitle: "What Raanzlr Offers US Businesses",
       services: [
         { title: "AI Agents & Chatbots", description: "Agents on your website, WhatsApp, or help desk that answer questions, qualify leads, and book meetings against real availability, then hand off to a person when they should." },
-        { title: "Workflow Automation", description: "Business process automation that routes work, moves data between systems, runs approvals, and handles scheduled jobs — built on n8n, Make, or custom pipelines." },
+        { title: "Workflow Automation", description: "Business process automation that routes work, moves data between systems, runs approvals, and handles scheduled jobs, built on n8n, Make, or custom pipelines." },
         { title: "Custom Software & Web Apps", description: "Full-stack web platforms and internal tools built to your process instead of forcing your process into off-the-shelf software." },
         { title: "Dashboards & Data Systems", description: "Operations and executive dashboards, plus the data pipelines behind them, so reporting stops being a manual weekly job." },
         { title: "API & Systems Integration", description: "Connecting your CRM, billing, support, and data warehouse through their APIs so records stay in sync without re-keying." },
@@ -1244,10 +1244,10 @@ export const MARKET_DETAILS = [
       industriesTitle: "US Industries Raanzlr Builds For",
       industries: ["Healthcare & practice operations", "Real estate & property management", "Logistics & supply chain", "Retail & e-commerce", "Professional & financial services", "SaaS & technology", "Home & field services", "Nonprofits & associations"],
       useCasesTitle: "AI Automation & Custom Software Use Cases for US Companies",
-      useCasesIntro: "Common operational problems and the kind of system that addresses each. These are illustrative patterns to show what is possible — not descriptions of delivered projects.",
+      useCasesIntro: "Common operational problems and the kind of system that addresses each. These are illustrative patterns to show what is possible, not descriptions of delivered projects.",
       useCases: [
         { title: "Inbound lead routing", description: "Web-form and inbound-call leads can be captured, enriched, scored, and routed to the right rep in seconds, with follow-up reminders, instead of sitting in an inbox overnight." },
-        { title: "Tier-1 customer support", description: "An AI agent can resolve the repeat questions — order status, account changes, policy questions — in English and Spanish, around the clock, and escalate the rest with full context." },
+        { title: "Tier-1 customer support", description: "An AI agent can resolve the repeat questions (order status, account changes, policy questions) in English and Spanish, around the clock, and escalate the rest with full context." },
         { title: "Back-office data entry", description: "Invoices, applications, and intake forms can be read, validated, and written into the system of record automatically, with a human review step only for exceptions." },
         { title: "Cross-tool reporting", description: "Data from a CRM, billing, and support tools can be pulled into one dashboard with the numbers leadership actually asks for, refreshed automatically." },
         { title: "Approval workflows", description: "Purchase requests, discounts, contract changes, and time off can move through defined approval steps with a full audit trail and automatic reminders." },
@@ -1255,12 +1255,12 @@ export const MARKET_DETAILS = [
       ],
       whyRaanzlrTitle: "How Raanzlr Works With US Teams",
       whyRaanzlr: [
-        "A US-registered company — contracting, invoicing, and payment work the way your finance team expects",
+        "A US-registered company, so contracting, invoicing, and payment work the way your finance team expects",
         "A defined remote delivery method: discovery, written scope, sprint build, launch, support window",
         "Weekly working demos, not status decks",
-        "Honest build-vs-buy advice — we say when off-the-shelf software is the better call",
+        "Honest build-vs-buy advice: we say when off-the-shelf software is the better call",
         "Documentation and a handover so your team can run and extend what we build",
-        "Clear scope limits — we say what we do not do",
+        "Clear scope limits: we say what we do not do",
       ],
       faqTitle: "Common Questions About Raanzlr's US Services",
       faqs: [
@@ -1272,20 +1272,20 @@ export const MARKET_DETAILS = [
         { q: "Who owns the code and the accounts?", a: "You do. Work is delivered into your repositories, your cloud accounts, and your third-party services. There is no proprietary platform you have to keep paying Raanzlr to use, and no lock-in that stops another team from taking over later." },
       ],
       ctaTitle: "Start a Conversation About Your US Operation",
-      ctaDescription: "Tell Raanzlr the process that is costing your team the most time. You will get an honest read on whether automation, a custom build, or a smaller fix is the right move — and a written scope if it is a fit.",
+      ctaDescription: "Tell Raanzlr the process that is costing your team the most time. You will get an honest read on whether automation, a custom build, or a smaller fix is the right move, and a written scope if it is a fit.",
     },
     ar: {
       name: "الولايات المتحدة",
       region: "أمريكا الشمالية",
       cities: "تنفيذ عن بُعد في جميع الولايات",
-      seoTitle: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة في الولايات المتحدة — Raanzlr",
+      seoTitle: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة في الولايات المتحدة | Raanzlr",
       metaDescription: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد لشركات الولايات المتحدة، من راانزلر، وهي شركة مسجّلة في وايومنغ. وكلاء ذكاء اصطناعي وأتمتة عمليات ولوحات بيانات وتكاملات.",
       keywords: "أتمتة الذكاء الاصطناعي الولايات المتحدة، خدمات أتمتة الذكاء الاصطناعي أمريكا، تطوير برمجيات مخصصة الولايات المتحدة، أتمتة سير العمل، وكلاء ذكاء اصطناعي للشركات الأمريكية",
       heroTitle: "أتمتة الذكاء الاصطناعي والبرمجيات المخصصة لشركات الولايات المتحدة",
-      heroDescription: "تقدّم راانزلر خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد للشركات في الولايات المتحدة — وكلاء ذكاء اصطناعي، وأتمتة سير العمل، ولوحات بيانات، وتكاملات API، وتطبيقات مخصصة كاملة. راانزلر مسجّلة في كاسبر بولاية وايومنغ، وكل مشروع يُنفَّذ عن بُعد: الاكتشاف، والبناء، والإطلاق، والدعم — دون زيارة مكتب أو توظيف فريق ذكاء اصطناعي داخلي أولاً.",
+      heroDescription: "تقدّم راانزلر خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد للشركات في الولايات المتحدة: وكلاء ذكاء اصطناعي، وأتمتة سير العمل، ولوحات بيانات، وتكاملات API، وتطبيقات مخصصة كاملة. راانزلر مسجّلة في كاسبر بولاية وايومنغ، وكل مشروع يُنفَّذ عن بُعد: الاكتشاف، والبناء، والإطلاق، والدعم، دون زيارة مكتب أو توظيف فريق ذكاء اصطناعي داخلي أولاً.",
       answerBlock: {
         q: "كيف يمكن للشركات الأمريكية استخدام أتمتة الذكاء الاصطناعي؟",
-        a: "تستخدم الشركات الأمريكية أتمتة الذكاء الاصطناعي لإزالة العمل المتكرر من فرق العمليات والدعم والمهام المكتبية: وكلاء ذكاء اصطناعي يجيبون العملاء ويؤهّلون العملاء المحتملين، وتدفقات عمل تنقل البيانات بين نظام إدارة العلاقات والفوترة وأدوات الدعم، ولوحات بيانات تحلّ محل التقارير اليدوية. تقدّم راانزلر هذه الأنظمة كخدمة عن بُعد — تحديد نطاق وبناء ودعم عبر الإنترنت.",
+        a: "تستخدم الشركات الأمريكية أتمتة الذكاء الاصطناعي لإزالة العمل المتكرر من فرق العمليات والدعم والمهام المكتبية: وكلاء ذكاء اصطناعي يجيبون العملاء ويؤهّلون العملاء المحتملين، وتدفقات عمل تنقل البيانات بين نظام إدارة العلاقات والفوترة وأدوات الدعم، ولوحات بيانات تحلّ محل التقارير اليدوية. تقدّم راانزلر هذه الأنظمة كخدمة عن بُعد: تحديد نطاق وبناء ودعم عبر الإنترنت.",
       },
       whyTitle: "متى يكون شريك أتمتة الذكاء الاصطناعي عن بُعد الخيار المناسب للشركات الأمريكية؟",
       whyParagraphs: [
@@ -1294,17 +1294,17 @@ export const MARKET_DETAILS = [
         "نموذج التنفيذ في راانزلر مبني على طريقة عمل الفرق الأمريكية الموزّعة: نطاق مكتوب، ومستندات مشتركة، ومكالمات تُجدوَل ضمن منطقتكم الزمنية، وتسليم على دفعات مع عرض عملي كل أسبوع. التعاقد والفوترة عبر الكيان المسجّل في الولايات المتحدة.",
       ],
       keyAdvantages: [
-        "شركة مسجّلة في الولايات المتحدة (كاسبر، وايومنغ) — تعاقد وفوترة مباشرة",
+        "شركة مسجّلة في الولايات المتحدة (كاسبر، وايومنغ): تعاقد وفوترة مباشرة",
         "مكالمات تُجدوَل بما يتوافق مع ساعات عملكم في الولايات المتحدة",
-        "نطاق مكتوب وثابت لكل مشروع — دون عقد احتجاز مفتوح",
+        "نطاق مكتوب وثابت لكل مشروع، دون عقد احتجاز مفتوح",
         "وكلاء ذكاء اصطناعي وواجهات بالإنجليزية أولاً، مع الإسبانية أو العربية عند حاجة عملائكم",
-        "مصمّمة للتكامل مع الأدوات الشائعة لدى الفرق الأمريكية — HubSpot وSalesforce وZendesk وStripe وQuickBooks وSnowflake وواجهات API مخصصة",
+        "مصمّمة للتكامل مع الأدوات الشائعة لدى الفرق الأمريكية: HubSpot وSalesforce وZendesk وStripe وQuickBooks وSnowflake وواجهات API مخصصة",
         "دون احتكار: تملكون الشيفرة والبنية التحتية والحسابات",
       ],
       servicesTitle: "ما تقدّمه راانزلر لشركات الولايات المتحدة",
       services: [
         { title: "وكلاء ومحادثات الذكاء الاصطناعي", description: "وكلاء على موقعكم أو واتساب أو مكتب الدعم يجيبون الأسئلة ويؤهّلون العملاء المحتملين ويحجزون المواعيد وفق التوافر الفعلي، ثم يحوّلون إلى شخص عند الحاجة." },
-        { title: "أتمتة سير العمل", description: "أتمتة العمليات التي توجّه العمل وتنقل البيانات بين الأنظمة وتدير الموافقات والمهام المجدولة — على n8n أو Make أو مسارات مخصصة." },
+        { title: "أتمتة سير العمل", description: "أتمتة العمليات التي توجّه العمل وتنقل البيانات بين الأنظمة وتدير الموافقات والمهام المجدولة، على n8n أو Make أو مسارات مخصصة." },
         { title: "برمجيات مخصصة وتطبيقات ويب", description: "منصات ويب وأدوات داخلية كاملة تُبنى وفق عمليتكم بدل إجبار عمليتكم على برمجيات جاهزة." },
         { title: "لوحات البيانات وأنظمة البيانات", description: "لوحات تشغيلية وتنفيذية مع مسارات البيانات خلفها، حتى تتوقف التقارير عن كونها مهمة يدوية أسبوعية." },
         { title: "تكامل الأنظمة وواجهات API", description: "ربط نظام إدارة العلاقات والفوترة والدعم ومستودع البيانات عبر واجهاتها البرمجية حتى تبقى السجلات متزامنة دون إعادة إدخال." },
@@ -1313,10 +1313,10 @@ export const MARKET_DETAILS = [
       industriesTitle: "قطاعات أمريكية تبني لها راانزلر",
       industries: ["عمليات الرعاية الصحية والعيادات", "العقارات وإدارة الممتلكات", "اللوجستيات وسلاسل الإمداد", "التجزئة والتجارة الإلكترونية", "الخدمات المهنية والمالية", "البرمجيات كخدمة والتقنية", "الخدمات المنزلية والميدانية", "المنظمات غير الربحية والجمعيات"],
       useCasesTitle: "حالات استخدام أتمتة الذكاء الاصطناعي والبرمجيات المخصصة للشركات الأمريكية",
-      useCasesIntro: "مشكلات تشغيلية شائعة ونوع النظام الذي يعالج كلاً منها. هذه أنماط توضيحية لبيان ما هو ممكن — وليست وصفاً لمشاريع مُنفَّذة.",
+      useCasesIntro: "مشكلات تشغيلية شائعة ونوع النظام الذي يعالج كلاً منها. هذه أنماط توضيحية لبيان ما هو ممكن، وليست وصفاً لمشاريع مُنفَّذة.",
       useCases: [
         { title: "توجيه العملاء المحتملين الواردين", description: "يمكن التقاط العملاء المحتملين من النماذج والمكالمات وإثراؤهم وتقييمهم وتوجيههم إلى المندوب المناسب خلال ثوانٍ، مع تذكيرات متابعة، بدل بقائهم في صندوق وارد." },
-        { title: "دعم العملاء من المستوى الأول", description: "يمكن لوكيل ذكاء اصطناعي حلّ الأسئلة المتكررة — حالة الطلب، تغييرات الحساب، أسئلة السياسات — بالإنجليزية والإسبانية على مدار الساعة، وتصعيد الباقي مع سياق كامل." },
+        { title: "دعم العملاء من المستوى الأول", description: "يمكن لوكيل ذكاء اصطناعي حلّ الأسئلة المتكررة (حالة الطلب، تغييرات الحساب، أسئلة السياسات) بالإنجليزية والإسبانية على مدار الساعة، وتصعيد الباقي مع سياق كامل." },
         { title: "الإدخال المكتبي للبيانات", description: "يمكن قراءة الفواتير والطلبات ونماذج الاستقبال والتحقق منها وكتابتها في نظام السجلات تلقائياً، مع خطوة مراجعة بشرية للاستثناءات فقط." },
         { title: "تقارير عبر الأدوات", description: "يمكن جمع البيانات من نظام إدارة العلاقات والفوترة وأدوات الدعم في لوحة واحدة بالأرقام التي تطلبها الإدارة فعلاً، محدّثة تلقائياً." },
         { title: "تدفقات الموافقات", description: "يمكن لطلبات الشراء والخصومات وتغييرات العقود والإجازات أن تمرّ عبر خطوات موافقة محددة مع سجل تدقيق كامل وتذكيرات تلقائية." },
@@ -1324,12 +1324,12 @@ export const MARKET_DETAILS = [
       ],
       whyRaanzlrTitle: "كيف تعمل راانزلر مع الفرق الأمريكية",
       whyRaanzlr: [
-        "شركة مسجّلة في الولايات المتحدة — التعاقد والفوترة والدفع بالطريقة التي يتوقعها فريقكم المالي",
+        "شركة مسجّلة في الولايات المتحدة: التعاقد والفوترة والدفع بالطريقة التي يتوقعها فريقكم المالي",
         "طريقة تنفيذ عن بُعد محددة: اكتشاف، نطاق مكتوب، بناء على دفعات، إطلاق، فترة دعم",
         "عروض عملية أسبوعية، لا شرائح حالة",
-        "نصيحة صريحة بين البناء والشراء — نقول متى تكون البرمجيات الجاهزة الخيار الأفضل",
+        "نصيحة صريحة بين البناء والشراء: نقول متى تكون البرمجيات الجاهزة الخيار الأفضل",
         "توثيق وتسليم يمكّن فريقكم من تشغيل ما نبنيه وتوسيعه",
-        "حدود نطاق واضحة — نقول ما لا نفعله",
+        "حدود نطاق واضحة: نقول ما لا نفعله",
       ],
       faqTitle: "أسئلة شائعة عن خدمات راانزلر في الولايات المتحدة",
       faqs: [
@@ -1341,7 +1341,7 @@ export const MARKET_DETAILS = [
         { q: "من يملك الشيفرة والحسابات؟", a: "أنتم. يُسلَّم العمل إلى مستودعاتكم وحسابات السحابة لديكم وخدماتكم الخارجية. لا توجد منصة خاصة عليكم الاستمرار بالدفع لراانزلر لاستخدامها، ولا احتكار يمنع فريقاً آخر من متابعة العمل لاحقاً." },
       ],
       ctaTitle: "ابدأ محادثة حول عملياتك في الولايات المتحدة",
-      ctaDescription: "أخبر راانزلر عن العملية التي تكلّف فريقك أكبر وقت. ستحصل على رأي صريح حول ما إذا كانت الأتمتة أو بناء مخصص أو حل أصغر هو الخيار الصحيح — ونطاق مكتوب إن كان مناسباً.",
+      ctaDescription: "أخبر راانزلر عن العملية التي تكلّف فريقك أكبر وقت. ستحصل على رأي صريح حول ما إذا كانت الأتمتة أو بناء مخصص أو حل أصغر هو الخيار الصحيح، ونطاق مكتوب إن كان مناسباً.",
     },
   },
 
@@ -1357,33 +1357,33 @@ export const MARKET_DETAILS = [
       name: "Canada",
       region: "North America",
       cities: "Remote delivery, Canada-wide",
-      seoTitle: "AI Automation & Custom Software Services in Canada — Raanzlr",
+      seoTitle: "AI Automation & Custom Software Services in Canada | Raanzlr",
       metaDescription: "Remote AI automation and custom software services available for Canadian businesses. AI agents, workflow automation, dashboards, integrations. Raanzlr has no Canadian office.",
       keywords: "AI automation Canada, custom software development Canada, workflow automation Canadian business, AI agents Canada, AI automation company Canada",
       heroTitle: "AI Automation & Custom Software for Canadian Businesses",
-      heroDescription: "Raanzlr's remote AI automation and custom software services are available for Canadian companies — AI agents, workflow automation, dashboards, API integrations, and custom applications. Raanzlr is a US-registered company with no office in Canada; it delivers to Canadian teams entirely online, through remote discovery, development, launch, and support, in English and Arabic.",
+      heroDescription: "Raanzlr's remote AI automation and custom software services are available for Canadian companies: AI agents, workflow automation, dashboards, API integrations, and custom applications. Raanzlr is a US-registered company with no office in Canada; it delivers to Canadian teams entirely online, through remote discovery, development, launch, and support, in English and Arabic.",
       answerBlock: {
         q: "How can Canadian companies use AI automation?",
-        a: "Canadian companies use AI automation to cut manual work in operations, customer support, and finance: AI agents that handle routine customer questions, workflows that connect a CRM, billing, and support tools, and dashboards that replace spreadsheet reporting. Raanzlr offers these systems as a remote service for Canadian teams, with data-handling choices — including where data is stored — decided with the client.",
+        a: "Canadian companies use AI automation to cut manual work in operations, customer support, and finance: AI agents that handle routine customer questions, workflows that connect a CRM, billing, and support tools, and dashboards that replace spreadsheet reporting. Raanzlr offers these systems as a remote service for Canadian teams, with data-handling choices, including where data is stored, decided with the client.",
       },
       whyTitle: "When a Remote Software Partner Makes Sense for Canadian Companies",
       whyParagraphs: [
         "Senior developer and ML hiring in Toronto, Vancouver, and Montreal is competitive and expensive, and much of the automation work a growing company needs is project-shaped rather than a permanent role. A remote partner delivers the system without adding a hire that has to be kept busy afterward.",
-        "The highest-value automation in most businesses sits in the gaps between existing systems — a CRM that does not talk to the billing tool, a support inbox handling the same questions all day, finance rebuilding the same report every week. Those are direct, well-bounded automation projects.",
+        "The highest-value automation in most businesses sits in the gaps between existing systems: a CRM that does not talk to the billing tool, a support inbox handling the same questions all day, finance rebuilding the same report every week. Those are direct, well-bounded automation projects.",
         "Raanzlr's delivery model is built for how a distributed Canadian team already operates: written scope, shared documents, calls in your time zone, and sprint delivery. Data-handling decisions, including storage location and access, are made with you during discovery rather than assumed.",
       ],
       keyAdvantages: [
-        "Remote delivery across all Canadian time zones — calls scheduled to your working hours",
+        "Remote delivery across all Canadian time zones, with calls scheduled to your working hours",
         "Data-handling and storage-location decisions made with you, with PIPEDA-aware technical controls (not legal advice)",
         "Fixed, written scope per project",
-        "English-first AI agents and interfaces, with French or Arabic where your users need it — Raanzlr builds the bilingual system and integrates French content and review provided by the client",
-        "Designed to integrate with the tools Canadian teams commonly use — Salesforce, HubSpot, Zendesk, Stripe, QuickBooks, and custom APIs",
+        "English-first AI agents and interfaces, with French or Arabic where your users need it. Raanzlr builds the bilingual system and integrates French content and review provided by the client",
+        "Designed to integrate with the tools Canadian teams commonly use: Salesforce, HubSpot, Zendesk, Stripe, QuickBooks, and custom APIs",
         "No lock-in: you own the code, infrastructure, and accounts",
       ],
       servicesTitle: "What Raanzlr Offers Canadian Businesses",
       services: [
         { title: "AI Agents & Chatbots", description: "Agents on your website, WhatsApp, or help desk that answer questions, qualify leads, and book meetings against real availability, then hand off to a person when they should." },
-        { title: "Workflow Automation", description: "Business process automation that routes work, moves data between systems, runs approvals, and handles scheduled jobs — built on n8n, Make, or custom pipelines." },
+        { title: "Workflow Automation", description: "Business process automation that routes work, moves data between systems, runs approvals, and handles scheduled jobs, built on n8n, Make, or custom pipelines." },
         { title: "Custom Software & Web Apps", description: "Full-stack web platforms and internal tools built to your process instead of forcing your process into off-the-shelf software." },
         { title: "Dashboards & Data Systems", description: "Operations and executive dashboards, plus the data pipelines behind them, so reporting stops being a manual weekly job." },
         { title: "API & Systems Integration", description: "Connecting your CRM, billing, support, and data warehouse through their APIs so records stay in sync without re-keying." },
@@ -1392,10 +1392,10 @@ export const MARKET_DETAILS = [
       industriesTitle: "Canadian Industries Raanzlr Builds For",
       industries: ["Healthcare & clinic operations", "Real estate & property management", "Logistics & distribution", "Retail & e-commerce", "Professional & financial services", "SaaS & technology", "Construction & trades", "Nonprofits & member organizations"],
       useCasesTitle: "AI Automation & Custom Software Use Cases for Canadian Companies",
-      useCasesIntro: "Common operational problems and the kind of system that addresses each. Illustrative patterns showing what is possible — not delivered projects.",
+      useCasesIntro: "Common operational problems and the kind of system that addresses each. Illustrative patterns showing what is possible, not delivered projects.",
       useCases: [
         { title: "Inbound lead routing", description: "Web-form and inbound-call leads can be captured, enriched, scored, and routed to the right rep in seconds, with follow-up reminders, instead of sitting in an inbox overnight." },
-        { title: "Tier-1 customer support", description: "An AI agent can resolve the repeat questions — order status, account changes, policy questions — in English and French, around the clock, and escalate the rest with full context." },
+        { title: "Tier-1 customer support", description: "An AI agent can resolve the repeat questions (order status, account changes, policy questions) in English and French, around the clock, and escalate the rest with full context." },
         { title: "Back-office data entry", description: "Invoices, applications, and intake forms can be read, validated, and written into the system of record automatically, with a human review step only for exceptions." },
         { title: "Cross-tool reporting", description: "Data from a CRM, billing, and support tools can be pulled into one dashboard with the numbers leadership asks for, and the dashboard can flag where each source system stores its data." },
         { title: "Approval workflows", description: "Purchase requests, discounts, contract changes, and time off can move through defined approval steps with a full audit trail and automatic reminders." },
@@ -1412,7 +1412,7 @@ export const MARKET_DETAILS = [
       ],
       faqTitle: "Common Questions About Raanzlr's Canada Services",
       faqs: [
-        { q: "Does Raanzlr have an office in Canada?", a: "No. Raanzlr is registered in Casper, Wyoming, USA, and has no office or staff in Canada. Its services are delivered to Canadian companies entirely remotely — discovery, development, launch, and support run through scheduled calls, shared documents, and sprint demos. Contracts are with the US entity." },
+        { q: "Does Raanzlr have an office in Canada?", a: "No. Raanzlr is registered in Casper, Wyoming, USA, and has no office or staff in Canada. Its services are delivered to Canadian companies entirely remotely: discovery, development, launch, and support run through scheduled calls, shared documents, and sprint demos. Contracts are with the US entity." },
         { q: "Where would our data be stored?", a: "That is decided with you during discovery. Raanzlr can deploy to a Canadian region of a major cloud provider, keep data within specific systems, and build PIPEDA-aware access controls. Raanzlr provides the technical implementation; your legal or privacy advisers determine compliance." },
         { q: "How does remote delivery work across Canadian time zones?", a: "Calls are scheduled to your working hours, whether the team is in Halifax or Vancouver. Between calls, work happens in shared documents and a project tracker, with a working demo at the end of each one-to-two week sprint, so progress is visible without a standing meeting." },
         { q: "How are projects priced and invoiced?", a: "Each project is scoped individually and quoted with a fixed price and milestones after the discovery call. Payment terms are set out in that written scope." },
@@ -1420,39 +1420,39 @@ export const MARKET_DETAILS = [
         { q: "Who owns the code and accounts?", a: "You do. Everything is delivered into your repositories, your cloud accounts, and your third-party services. There is no Raanzlr platform you have to keep paying for, and another team can take over the work at any time." },
       ],
       ctaTitle: "Start a Conversation About Your Canadian Operation",
-      ctaDescription: "Tell Raanzlr which process is costing your team the most time. You will get an honest assessment of whether automation, a custom build, or a smaller fix fits — plus a written scope and data-handling plan if it does.",
+      ctaDescription: "Tell Raanzlr which process is costing your team the most time. You will get an honest assessment of whether automation, a custom build, or a smaller fix fits, plus a written scope and data-handling plan if it does.",
     },
     ar: {
       name: "كندا",
       region: "أمريكا الشمالية",
       cities: "تنفيذ عن بُعد في جميع أنحاء كندا",
-      seoTitle: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة في كندا — Raanzlr",
+      seoTitle: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة في كندا | Raanzlr",
       metaDescription: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد، متاحة للشركات الكندية. وكلاء ذكاء اصطناعي وأتمتة عمليات ولوحات بيانات وتكاملات. لا يوجد لراانزلر مكتب في كندا.",
       keywords: "أتمتة الذكاء الاصطناعي كندا، تطوير برمجيات مخصصة كندا، أتمتة سير العمل للشركات الكندية، وكلاء ذكاء اصطناعي كندا، شركة أتمتة ذكاء اصطناعي كندا",
       heroTitle: "أتمتة الذكاء الاصطناعي والبرمجيات المخصصة للشركات الكندية",
-      heroDescription: "خدمات راانزلر لأتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد متاحة للشركات الكندية — وكلاء ذكاء اصطناعي، وأتمتة سير العمل، ولوحات بيانات، وتكاملات API، وتطبيقات مخصصة. راانزلر شركة مسجّلة في الولايات المتحدة وليس لها مكتب في كندا، والتسليم للفرق الكندية بالكامل عبر الإنترنت — اكتشافاً وبناءً وإطلاقاً ودعماً، بالإنجليزية والعربية.",
+      heroDescription: "خدمات راانزلر لأتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد متاحة للشركات الكندية: وكلاء ذكاء اصطناعي، وأتمتة سير العمل، ولوحات بيانات، وتكاملات API، وتطبيقات مخصصة. راانزلر شركة مسجّلة في الولايات المتحدة وليس لها مكتب في كندا، والتسليم للفرق الكندية بالكامل عبر الإنترنت، اكتشافاً وبناءً وإطلاقاً ودعماً، بالإنجليزية والعربية.",
       answerBlock: {
         q: "كيف يمكن للشركات الكندية استخدام أتمتة الذكاء الاصطناعي؟",
-        a: "تستخدم الشركات الكندية أتمتة الذكاء الاصطناعي لتقليل العمل اليدوي في العمليات ودعم العملاء والمالية: وكلاء ذكاء اصطناعي يتولّون أسئلة العملاء الروتينية، وتدفقات عمل تربط نظام إدارة العلاقات والفوترة وأدوات الدعم، ولوحات بيانات تحلّ محل تقارير جداول البيانات. تقدّم راانزلر هذه الأنظمة كخدمة عن بُعد للفرق الكندية، مع تحديد خيارات التعامل مع البيانات — بما فيها مكان تخزينها — مع العميل.",
+        a: "تستخدم الشركات الكندية أتمتة الذكاء الاصطناعي لتقليل العمل اليدوي في العمليات ودعم العملاء والمالية: وكلاء ذكاء اصطناعي يتولّون أسئلة العملاء الروتينية، وتدفقات عمل تربط نظام إدارة العلاقات والفوترة وأدوات الدعم، ولوحات بيانات تحلّ محل تقارير جداول البيانات. تقدّم راانزلر هذه الأنظمة كخدمة عن بُعد للفرق الكندية، مع تحديد خيارات التعامل مع البيانات، بما فيها مكان تخزينها، مع العميل.",
       },
       whyTitle: "متى يكون شريك البرمجيات عن بُعد الخيار المناسب للشركات الكندية؟",
       whyParagraphs: [
         "توظيف المطورين وخبراء التعلّم الآلي في تورنتو وفانكوفر ومونتريال تنافسي ومكلف، وكثير من عمل الأتمتة الذي تحتاجه شركة نامية بحجم مشروع لا وظيفة دائمة. الشريك عن بُعد يسلّم النظام دون إضافة موظف يجب إبقاؤه مشغولاً بعد ذلك.",
-        "أعلى قيمة للأتمتة في معظم الشركات تقع في الفجوات بين الأنظمة القائمة — نظام إدارة علاقات لا يتحدث مع أداة الفوترة، وصندوق دعم يعالج الأسئلة نفسها طوال اليوم، وفريق مالية يعيد بناء التقرير نفسه كل أسبوع. هذه مشاريع أتمتة مباشرة ومحددة النطاق.",
+        "أعلى قيمة للأتمتة في معظم الشركات تقع في الفجوات بين الأنظمة القائمة: نظام إدارة علاقات لا يتحدث مع أداة الفوترة، وصندوق دعم يعالج الأسئلة نفسها طوال اليوم، وفريق مالية يعيد بناء التقرير نفسه كل أسبوع. هذه مشاريع أتمتة مباشرة ومحددة النطاق.",
         "نموذج التنفيذ في راانزلر مبني على طريقة عمل الفرق الكندية الموزّعة: نطاق مكتوب، ومستندات مشتركة، ومكالمات ضمن منطقتكم الزمنية، وتسليم على دفعات. قرارات التعامل مع البيانات، بما فيها مكان التخزين والوصول، تُتَّخذ معكم أثناء الاكتشاف لا بالافتراض.",
       ],
       keyAdvantages: [
-        "تنفيذ عن بُعد عبر جميع المناطق الزمنية الكندية — مكالمات تُجدوَل وفق ساعات عملكم",
+        "تنفيذ عن بُعد عبر جميع المناطق الزمنية الكندية، مع مكالمات تُجدوَل وفق ساعات عملكم",
         "قرارات التعامل مع البيانات ومكان تخزينها تُتَّخذ معكم، مع ضوابط تقنية تراعي قانون PIPEDA (ليست استشارة قانونية)",
         "نطاق مكتوب وثابت لكل مشروع",
-        "وكلاء ذكاء اصطناعي وواجهات بالإنجليزية أولاً، مع الفرنسية أو العربية عند حاجة مستخدميكم — تبني راانزلر النظام ثنائي اللغة وتدمج المحتوى والمراجعة الفرنسية التي يوفّرها العميل",
-        "مصمّمة للتكامل مع الأدوات الشائعة لدى الفرق الكندية — Salesforce وHubSpot وZendesk وStripe وQuickBooks وواجهات API مخصصة",
+        "وكلاء ذكاء اصطناعي وواجهات بالإنجليزية أولاً، مع الفرنسية أو العربية عند حاجة مستخدميكم. تبني راانزلر النظام ثنائي اللغة وتدمج المحتوى والمراجعة الفرنسية التي يوفّرها العميل",
+        "مصمّمة للتكامل مع الأدوات الشائعة لدى الفرق الكندية: Salesforce وHubSpot وZendesk وStripe وQuickBooks وواجهات API مخصصة",
         "دون احتكار: تملكون الشيفرة والبنية التحتية والحسابات",
       ],
       servicesTitle: "ما تقدّمه راانزلر للشركات الكندية",
       services: [
         { title: "وكلاء ومحادثات الذكاء الاصطناعي", description: "وكلاء على موقعكم أو واتساب أو مكتب الدعم يجيبون الأسئلة ويؤهّلون العملاء المحتملين ويحجزون المواعيد وفق التوافر الفعلي، ثم يحوّلون إلى شخص عند الحاجة." },
-        { title: "أتمتة سير العمل", description: "أتمتة العمليات التي توجّه العمل وتنقل البيانات بين الأنظمة وتدير الموافقات والمهام المجدولة — على n8n أو Make أو مسارات مخصصة." },
+        { title: "أتمتة سير العمل", description: "أتمتة العمليات التي توجّه العمل وتنقل البيانات بين الأنظمة وتدير الموافقات والمهام المجدولة، على n8n أو Make أو مسارات مخصصة." },
         { title: "برمجيات مخصصة وتطبيقات ويب", description: "منصات ويب وأدوات داخلية كاملة تُبنى وفق عمليتكم بدل إجبار عمليتكم على برمجيات جاهزة." },
         { title: "لوحات البيانات وأنظمة البيانات", description: "لوحات تشغيلية وتنفيذية مع مسارات البيانات خلفها، حتى تتوقف التقارير عن كونها مهمة يدوية أسبوعية." },
         { title: "تكامل الأنظمة وواجهات API", description: "ربط نظام إدارة العلاقات والفوترة والدعم ومستودع البيانات عبر واجهاتها البرمجية حتى تبقى السجلات متزامنة دون إعادة إدخال." },
@@ -1461,10 +1461,10 @@ export const MARKET_DETAILS = [
       industriesTitle: "قطاعات كندية تبني لها راانزلر",
       industries: ["عمليات الرعاية الصحية والعيادات", "العقارات وإدارة الممتلكات", "اللوجستيات والتوزيع", "التجزئة والتجارة الإلكترونية", "الخدمات المهنية والمالية", "البرمجيات كخدمة والتقنية", "الإنشاءات والحرف", "المنظمات غير الربحية ومنظمات الأعضاء"],
       useCasesTitle: "حالات استخدام أتمتة الذكاء الاصطناعي والبرمجيات المخصصة للشركات الكندية",
-      useCasesIntro: "مشكلات تشغيلية شائعة ونوع النظام الذي يعالج كلاً منها. أنماط توضيحية لبيان ما هو ممكن — وليست مشاريع مُنفَّذة.",
+      useCasesIntro: "مشكلات تشغيلية شائعة ونوع النظام الذي يعالج كلاً منها. أنماط توضيحية لبيان ما هو ممكن، وليست مشاريع مُنفَّذة.",
       useCases: [
         { title: "توجيه العملاء المحتملين الواردين", description: "يمكن التقاط العملاء المحتملين من النماذج والمكالمات وإثراؤهم وتقييمهم وتوجيههم إلى المندوب المناسب خلال ثوانٍ، مع تذكيرات متابعة، بدل بقائهم في صندوق وارد." },
-        { title: "دعم العملاء من المستوى الأول", description: "يمكن لوكيل ذكاء اصطناعي حلّ الأسئلة المتكررة — حالة الطلب، تغييرات الحساب، أسئلة السياسات — بالإنجليزية والفرنسية على مدار الساعة، وتصعيد الباقي مع سياق كامل." },
+        { title: "دعم العملاء من المستوى الأول", description: "يمكن لوكيل ذكاء اصطناعي حلّ الأسئلة المتكررة (حالة الطلب، تغييرات الحساب، أسئلة السياسات) بالإنجليزية والفرنسية على مدار الساعة، وتصعيد الباقي مع سياق كامل." },
         { title: "الإدخال المكتبي للبيانات", description: "يمكن قراءة الفواتير والطلبات ونماذج الاستقبال والتحقق منها وكتابتها في نظام السجلات تلقائياً، مع خطوة مراجعة بشرية للاستثناءات فقط." },
         { title: "تقارير عبر الأدوات", description: "يمكن جمع البيانات من نظام إدارة العلاقات والفوترة وأدوات الدعم في لوحة واحدة بالأرقام التي تطلبها الإدارة، ويمكن للوحة أن تبيّن أين يخزّن كل نظام مصدر بياناته." },
         { title: "تدفقات الموافقات", description: "يمكن لطلبات الشراء والخصومات وتغييرات العقود والإجازات أن تمرّ عبر خطوات موافقة محددة مع سجل تدقيق كامل وتذكيرات تلقائية." },
@@ -1481,7 +1481,7 @@ export const MARKET_DETAILS = [
       ],
       faqTitle: "أسئلة شائعة عن خدمات راانزلر في كندا",
       faqs: [
-        { q: "هل لدى راانزلر مكتب في كندا؟", a: "لا. راانزلر مسجّلة في كاسبر بولاية وايومنغ الأمريكية، وليس لها مكتب أو موظفون في كندا. تُقدَّم خدماتها للشركات الكندية عن بُعد بالكامل — الاكتشاف والتطوير والإطلاق والدعم عبر مكالمات مجدولة ومستندات مشتركة وعروض دفعات. التعاقد مع الكيان الأمريكي." },
+        { q: "هل لدى راانزلر مكتب في كندا؟", a: "لا. راانزلر مسجّلة في كاسبر بولاية وايومنغ الأمريكية، وليس لها مكتب أو موظفون في كندا. تُقدَّم خدماتها للشركات الكندية عن بُعد بالكامل: الاكتشاف والتطوير والإطلاق والدعم عبر مكالمات مجدولة ومستندات مشتركة وعروض دفعات. التعاقد مع الكيان الأمريكي." },
         { q: "أين ستُخزَّن بياناتنا؟", a: "يُحدَّد ذلك معكم أثناء الاكتشاف. يمكن لراانزلر النشر في منطقة كندية لدى مزوّد سحابي كبير، وإبقاء البيانات ضمن أنظمة محددة، وبناء ضوابط وصول تراعي قانون PIPEDA. تقدّم راانزلر التنفيذ التقني؛ ومستشاروكم القانونيون أو مستشارو الخصوصية يحدّدون الامتثال." },
         { q: "كيف يعمل التنفيذ عن بُعد عبر المناطق الزمنية الكندية؟", a: "تُجدوَل المكالمات وفق ساعات عملكم، سواء كان الفريق في هاليفاكس أو فانكوفر. بين المكالمات يجري العمل في مستندات مشتركة ولوحة متابعة، مع عرض عملي في نهاية كل دفعة من أسبوع إلى أسبوعين، فيبقى التقدّم مرئياً دون اجتماع دائم." },
         { q: "كيف تُسعَّر المشاريع وتُفوتَر؟", a: "يُحدَّد نطاق كل مشروع على حدة ويُسعَّر بسعر ثابت ومراحل بعد مكالمة الاكتشاف. شروط الدفع تُبيَّن في ذلك النطاق المكتوب." },
@@ -1489,7 +1489,7 @@ export const MARKET_DETAILS = [
         { q: "من يملك الشيفرة والحسابات؟", a: "أنتم. يُسلَّم كل شيء إلى مستودعاتكم وحسابات السحابة لديكم وخدماتكم الخارجية. لا توجد منصة لراانزلر عليكم الاستمرار بالدفع لها، ويمكن لفريق آخر متابعة العمل في أي وقت." },
       ],
       ctaTitle: "ابدأ محادثة حول عملياتك في كندا",
-      ctaDescription: "أخبر راانزلر عن العملية التي تكلّف فريقك أكبر وقت. ستحصل على تقييم صريح لما إذا كانت الأتمتة أو بناء مخصص أو حل أصغر مناسباً — مع نطاق مكتوب وخطة للتعامل مع البيانات إن كان مناسباً.",
+      ctaDescription: "أخبر راانزلر عن العملية التي تكلّف فريقك أكبر وقت. ستحصل على تقييم صريح لما إذا كانت الأتمتة أو بناء مخصص أو حل أصغر مناسباً، مع نطاق مكتوب وخطة للتعامل مع البيانات إن كان مناسباً.",
     },
   },
 ];

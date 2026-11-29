@@ -27,6 +27,34 @@
   --color-destructive: hsl(var(--destructive));
   --color-destructive-foreground: hsl(var(--destructive-foreground));
   --color-brand: hsl(var(--brand-ink));
+
+  /* Signal system: the redesign's semantic palette. Components built on it
+     use only these names (bg-paper, text-ink-2, border-rule, bg-signal …),
+     never a raw colour, so both themes are decided here and nowhere else. */
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-signal-text: var(--signal-text);
+  --color-signal-soft: var(--signal-soft);
+  --color-signal-hover: var(--signal-hover);
+  --color-field-edge: var(--field-edge);
+  --color-danger: var(--danger);
+  --color-plate: var(--plate);
+  --color-canvas: var(--canvas);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+
+  --font-display: var(--app-font-display);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
   --font-sans: var(--app-font-sans);
   --font-mono: var(--app-font-mono);
   --radius-sm: calc(var(--radius) - 4px);
@@ -75,37 +103,99 @@
 
   --app-font-sans: "Manrope", sans-serif;
   --app-font-mono: "IBM Plex Mono", monospace;
+  --app-font-display: "Space Grotesk", "Manrope", sans-serif;
   --radius: 0.75rem;
+
+  /* Signal system — light. The brand book is dark-only, so these are derived:
+     the page keeps its low-glare cool grey, and the signal colour deepens so
+     it holds 4.5:1 as text and 3:1 as a fill. */
+  --paper: #dfe5ec;
+  --paper-2: #f0f4f8;
+  --paper-3: #d2d9e3;
+  --ink: #171f36;
+  --ink-2: #414c63;
+  --ink-3: #4e5a6f;
+  --rule: #c2cbd8;
+  --rule-strong: #a3afc0;
+  --field-edge: #6b7890;
+  --signal: #0a7ea0;
+  --signal-hover: #086882;
+  --signal-ink: #ffffff;
+  --signal-text: #075e78;
+  --signal-soft: #cfe1e9;
+  --ok: #086b41;
+  --warn: #7a4e00;
+  --danger: #b3261e;
+  /* The emblem is only ever shown on navy, so its plate stays navy here. */
+  --plate: #070d16;
+  /* The film and the closing band are graded for this near-black. */
+  --canvas: #050608;
+  /* The exact ground the master logo artwork is painted on. The closing
+     band uses it, so the artwork melts into the band with no visible edge. */
+  --logo-ground: #00010a;
+  --violet: #5b2be0;
+  --glow-mix: 9%;
+
+  /* Motion and rhythm, shared by both themes. */
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --section-gap: clamp(6rem, 11vw, 10.5rem);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
 }
 
 /* ── DARK THEME (original look — kept pixel-identical) ── */
 .dark {
-  --background: 0 0% 2%;
-  --foreground: 0 0% 96%;
-  --border: 0 0% 12%;
-  --input: 0 0% 12%;
+  --background: 216 52% 6%;
+  --foreground: 216 33% 97%;
+  --border: 220 42% 18%;
+  --input: 220 42% 18%;
   --ring: 186 100% 50%;
-  --card: 0 0% 4%;
-  --card-foreground: 0 0% 96%;
-  --popover: 0 0% 4%;
-  --popover-foreground: 0 0% 96%;
+  --card: 218 55% 10%;
+  --card-foreground: 216 33% 97%;
+  --popover: 218 55% 10%;
+  --popover-foreground: 216 33% 97%;
   --primary: 186 100% 50%;
-  --primary-foreground: 0 0% 2%;
-  --secondary: 0 0% 8%;
-  --secondary-foreground: 0 0% 96%;
-  --muted: 0 0% 8%;
-  --muted-foreground: 0 0% 50%;
+  --primary-foreground: 197 73% 6%;
+  --secondary: 217 52% 13%;
+  --secondary-foreground: 216 33% 97%;
+  --muted: 217 52% 13%;
+  --muted-foreground: 214 17% 66%;
   --accent: 186 100% 50%;
-  --accent-foreground: 0 0% 2%;
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 0 0% 96%;
+  --accent-foreground: 197 73% 6%;
+  --destructive: 0 100% 68%;
+  --destructive-foreground: 216 33% 97%;
 
   --brand-ink: 186 100% 62%;
   --chrome-from: 0 0% 100%;
   --chrome-to: 0 0% 100% / 0.75;
   --grid-line: 0 0% 100% / 0.04;
   --glow-strength: 0.55;
-  --scrollbar-track: 0 0% 2%;
+  --scrollbar-track: 216 52% 6%;
+
+  /* Signal system — dark. Values from Brand Identity System V3: navy ground
+     ink/900, surface ink/700, raised ink/600, one cyan signal. */
+  --paper: #070d16;
+  --paper-2: #0b1526;
+  --paper-3: #101e33;
+  --ink: #f5f7fa;
+  --ink-2: #c3cfde;
+  --ink-3: #9aa7b8;
+  --rule: #1a2740;
+  --rule-strong: #24385c;
+  --field-edge: #5a7299;
+  --signal: #00e5ff;
+  --signal-hover: #0fa9d6;
+  --signal-ink: #04121a;
+  --signal-text: #00e5ff;
+  --signal-soft: #062733;
+  --ok: #2fd98a;
+  --warn: #ffb020;
+  --danger: #ff5c5c;
+  --plate: #0b1526;
+  --canvas: #050608;
+  --violet: #5b2be0;
+  --glow-mix: 19%;
 }
 
 /* ── BASE ──────────────────────────────────────────── */
@@ -127,11 +217,17 @@
 /* Smooth, one-shot fade when the theme is toggled.
    The no-flash script in index.html applies the correct
    class before first paint, so this never animates on load. */
-@media (prefers-reduced-motion: no-preference) {
-  *, *::before, *::after {
-    transition-property: background-color, border-color, color, fill, stroke, box-shadow;
-    transition-duration: 0.35s;
-    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+/* In the base layer on purpose. Left unlayered, this rule outranked every
+   Tailwind transition utility (layered rules always lose to unlayered ones),
+   so hover and accordion transitions set with utilities were silently
+   replaced by this colour fade and snapped. */
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    *, *::before, *::after {
+      transition-property: background-color, border-color, color, fill, stroke, box-shadow;
+      transition-duration: 0.35s;
+      transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
   }
 }
 
@@ -248,10 +344,10 @@
 .light ::-webkit-scrollbar-thumb:hover { background: rgba(8,145,178,0.6); }
 
 /* ── FOCUS RING ────────────────────────────────────── */
+/* The ring follows the element's own corner radius; it no longer forces one. */
 :focus-visible {
-  outline: 2px solid rgba(0,240,255,0.7);
+  outline: 2px solid var(--signal);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 .light :focus-visible { outline-color: hsl(var(--brand-ink) / 0.8); }
 
@@ -314,4 +410,504 @@
 html:not(.js) #root[data-ssr] [style*="opacity:0"] {
   opacity: 1 !important;
   transform: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   SIGNAL SYSTEM — the redesign's layout, type and motion layer.
+
+   Everything below is additive: pages that have not been redesigned yet
+   keep the rules above and are unaffected. Colours come only from the
+   signal tokens declared in the theme blocks.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* `clip` rather than `hidden`: it stops sideways scroll without turning the
+   page into a scroll container, which would silently break position: sticky. */
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scrollbar-color: var(--rule-strong) var(--paper);
+  caret-color: var(--signal);
+}
+::selection {
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+/* Layered as components so that utilities on the same element (hidden,
+   text-[2rem], px-4 ...) still win over these recipes. */
+@layer components {
+/* ── Container ─────────────────────────────────────────────────────── */
+.shell {
+  width: 100%;
+  max-width: calc(80rem + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section-pad {
+  padding-block: var(--section-gap);
+}
+
+/* ── Type roles ────────────────────────────────────────────────────── */
+.t-display,
+.t-section,
+.t-title {
+  font-family: var(--app-font-display);
+  color: var(--ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.t-display {
+  font-weight: 700;
+  font-size: clamp(2.375rem, 1.1rem + 3.9vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
+}
+.t-section {
+  font-weight: 700;
+  font-size: clamp(2rem, 1.25rem + 2.5vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.026em;
+}
+.t-title {
+  font-weight: 600;
+  font-size: clamp(1.375rem, 1.15rem + 0.75vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.016em;
+}
+.t-lead {
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+  line-height: 1.55;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.t-body {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.t-label {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+/* One sentence set large: the answer block. */
+.t-statement {
+  font-family: var(--app-font-display);
+  font-weight: 500;
+  font-size: clamp(1.3125rem, 0.95rem + 1.45vw, 2rem);
+  line-height: 1.4;
+  letter-spacing: -0.014em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+[dir="rtl"] .t-statement {
+  font-family: "Cairo", "Tajawal", sans-serif;
+  letter-spacing: 0;
+  line-height: 1.8;
+}
+/* Mono is kept for what is genuinely code or a measurement: trace rows,
+   tool calls, latencies, timestamps. */
+.t-data {
+  font-family: var(--app-font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Arabic: Cairo carries the headings, Tajawal the text. Arabic is never
+   letterspaced, and its taller ascenders need more leading. */
+[dir="rtl"] .t-display,
+[dir="rtl"] .t-section,
+[dir="rtl"] .t-title {
+  font-family: "Cairo", "Tajawal", sans-serif;
+  letter-spacing: 0;
+}
+[dir="rtl"] .t-display {
+  font-size: clamp(2.125rem, 1rem + 3.4vw, 3.875rem);
+}
+[dir="rtl"] .t-lead,
+[dir="rtl"] .t-body {
+  line-height: 1.85;
+}
+
+/* ── Controls ──────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding-inline: 1.25rem;
+  border-radius: 0.625rem;
+  border: 1px solid transparent;
+  font-family: var(--app-font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out);
+}
+[dir="rtl"] .btn {
+  font-family: "Tajawal", "Manrope", sans-serif;
+  font-weight: 700;
+}
+.btn-signal {
+  background-color: var(--signal);
+  color: var(--signal-ink);
+}
+.btn-signal:hover {
+  background-color: var(--signal-hover);
+}
+.btn-quiet {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+  background-color: transparent;
+}
+.btn-quiet:hover {
+  border-color: var(--ink-3);
+  background-color: color-mix(in oklab, var(--ink) 6%, transparent);
+}
+.btn:active {
+  background-color: color-mix(in oklab, var(--signal-hover) 88%, var(--paper));
+}
+.btn-quiet:active {
+  background-color: color-mix(in oklab, var(--ink) 11%, transparent);
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn:focus-visible,
+.focus-ring:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 0.625rem;
+}
+
+/* A text link that draws its underline from the reading-start edge. */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  transition: background-size var(--dur-long) var(--ease-out);
+  padding-bottom: 2px;
+}
+[dir="rtl"] .link-draw {
+  background-position: 100% 100%;
+}
+.link-draw:hover,
+.link-draw:focus-visible {
+  background-size: 100% 1px;
+}
+}
+
+/* ── Reveal masks ──────────────────────────────────────────────────── */
+/* Each word of a heading sits in its own clip so it can rise out of the
+   baseline. `clip` (not `hidden`) keeps the text baseline, so masked words
+   still line up with plain ones. The padding leaves room for descenders. */
+.word-mask {
+  display: inline-block;
+  overflow: clip;
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}
+[dir="rtl"] .word-mask {
+  padding-block: 0.34em;
+  margin-block: -0.34em;
+}
+
+/* First-paint choreography for the hero. Pure CSS on purpose: the headline is
+   already in the prerendered HTML, so it starts moving at first paint instead
+   of waiting for the bundle, and it is fully visible with scripting off. */
+@keyframes rise-in {
+  from { transform: translateY(108%); }
+  to   { transform: none; }
+}
+@keyframes settle-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+/* `backwards`, not `both`: the keyframes hold the start pose during the delay
+   and then let go completely, so a later inline transform (framer-motion's
+   exit) is not overridden by a finished animation's fill. */
+.rise-in {
+  display: inline-block;
+  animation: rise-in 0.95s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 42ms + 60ms);
+}
+.settle-in {
+  animation: settle-in 0.8s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms + 380ms);
+}
+
+/* Headline rotation timer: the active segment fills over the hold time and
+   its animationend event is what advances the phrase, so pausing the
+   animation pauses the rotation too. It is a progress indicator, so it keeps
+   running under reduced motion (the phrases then swap without movement). */
+@keyframes seg-fill {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.seg-fill {
+  transform-origin: left center;
+  animation: seg-fill var(--hold, 4600ms) linear both;
+}
+[dir="rtl"] .seg-fill {
+  transform-origin: right center;
+}
+.seg-paused .seg-fill {
+  animation-play-state: paused;
+}
+
+/* Connector lines in schematics: one dash travelling along the wire. The
+   wire is normalised to length 100 with a "10 100" dash, so an offset of 10
+   parks the dash just before the start and -100 just past the end. */
+@keyframes wire-flow {
+  from { stroke-dashoffset: 10; }
+  to   { stroke-dashoffset: -100; }
+}
+
+/* Chat rows in the agent console. */
+@keyframes row-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes dot-wave {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30%           { transform: translateY(-3px); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .settle-in {
+    animation: none;
+  }
+  .link-draw {
+    transition: none;
+  }
+}
+
+/* ── Cinematic layer ───────────────────────────────────────────────── */
+
+/* The agent console frame light. A conic gradient sits on a square that is
+   as wide as the console diagonal and simply rotates; the wrapper masks it
+   down to the 1.5px border ring. Rotation is a transform, so the browser
+   animates it on the compositor and never repaints the gradient (the first
+   version animated the gradient angle itself and repainted the whole frame
+   sixty times a second). It only runs while a scenario is playing. */
+@keyframes beam-rotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.console-shell {
+  isolation: isolate;
+}
+.console-beam {
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1.5px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  container-type: size;
+  transition: opacity 0.6s var(--ease-out);
+  -webkit-mask:
+    linear-gradient(var(--ink) 0 0) content-box,
+    linear-gradient(var(--ink) 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(var(--ink) 0 0) content-box exclude,
+    linear-gradient(var(--ink) 0 0);
+}
+.console-beam::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220%;
+  width: hypot(100cqw, 100cqh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: conic-gradient(
+    transparent 0 70%,
+    color-mix(in oklab, var(--signal) 35%, transparent) 84%,
+    var(--signal) 92%,
+    transparent 98%
+  );
+}
+.console-shell.is-running .console-beam {
+  opacity: 1;
+}
+.console-shell.is-running .console-beam::before {
+  animation: beam-rotate 4.8s linear infinite;
+  will-change: transform;
+}
+
+/* One soft pool of signal light behind a hero object. If it reads as neon it
+   is too strong. */
+.signal-glow {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--signal) 20%, transparent),
+    transparent
+  );
+}
+
+/* Section backdrop: two very large, very soft pools of light that drift
+   behind the content. They are plain radial gradients moved with transforms,
+   so they cost the compositor a texture each and the main thread nothing. */
+@keyframes glow-drift-a {
+  from { transform: translate3d(-8%, -6%, 0) scale(1); }
+  to   { transform: translate3d(10%, 12%, 0) scale(1.18); }
+}
+@keyframes glow-drift-b {
+  from { transform: translate3d(8%, 6%, 0) scale(1.12); }
+  to   { transform: translate3d(-12%, -10%, 0) scale(1); }
+}
+.backdrop-glow {
+  position: absolute;
+  width: 62vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--signal) var(--glow-mix), transparent),
+    transparent
+  );
+  animation: glow-drift-a 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.backdrop-glow.is-violet {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--violet) var(--glow-mix), transparent),
+    transparent
+  );
+  animation-name: glow-drift-b;
+  animation-duration: 34s;
+}
+
+/* Kinetic type band. The track holds the list twice and slides by exactly
+   half its width, so the loop has no seam. It pauses on hover, on keyboard
+   focus and with the hero's pause control. */
+@keyframes marquee-slide {
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-slide var(--marquee-dur, 38s) linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+.marquee.is-paused .marquee-track {
+  animation-play-state: paused;
+}
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ink-3);
+}
+
+/* Image that zooms slowly while its card is on screen. */
+@keyframes slow-zoom {
+  from { transform: scale(1.02); }
+  to   { transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .console-shell.is-running .console-beam {
+    opacity: 0;
+  }
+  .console-shell.is-running .console-beam::before {
+    animation: none;
+  }
+  .backdrop-glow {
+    animation: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+@layer components {
+/* Type for the kinetic band. */
+.t-marquee {
+  font-family: var(--app-font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 5.4vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+[dir="rtl"] .t-marquee {
+  font-family: "Cairo", "Tajawal", sans-serif;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+/* Arabic letters join, so an outline would draw a seam at every join.
+   The alternate items are set in a quieter solid tone instead. */
+[dir="rtl"] .text-outline {
+  color: var(--ink-3);
+  -webkit-text-stroke: 0;
+}
+}
+
+/* Site pages */
+@layer components {
+/* RevealImage (src/components/site) hides a picture behind an inline
+   clip-path until it scrolls into view. The no-JS rule above already clears
+   its inline opacity and transform; this clears the clip as well, so a
+   reader without scripts still sees every picture. */
+html:not(.js) #root[data-ssr] .reveal-clip {
+  clip-path: none !important;
+}
+
+/* State changes that ease instead of snapping (hover, open and close, the
+   active panel of a pinned sequence).
+
+   Why these exist: the theme-fade rule near the top of this file is not in a
+   layer, and an unlayered rule outranks every layered one. It sets
+   `transition-property` on every element, so Tailwind's transition utilities
+   (`transition-transform`, `transition-opacity`, `transition-[...]`,
+   `duration-*`) have no effect while motion is allowed. These three recipes
+   are marked important for that one reason; if the theme fade is ever moved
+   into a layer, the flags can go.
+
+   - .ease-fade  opacity
+   - .ease-move  translate, scale and rotate (what Tailwind's transform
+                 utilities set), plus opacity. Never `transform` itself,
+                 which framer-motion drives, so the two cannot fight.
+   - .ease-rows  an accordion body opening and closing
+   Set the time with `--ease-ms` (default 500ms), for example the class
+   `[--ease-ms:300ms]`. All three keep the theme's colour fade, and none
+   applies under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .ease-fade,
+  .ease-move,
+  .ease-rows {
+    transition-duration: var(--ease-ms, 500ms) !important;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+  .ease-fade {
+    transition-property: opacity, color, background-color, border-color !important;
+  }
+  .ease-move {
+    transition-property: translate, scale, rotate, opacity, color, background-color, border-color !important;
+  }
+  .ease-rows {
+    transition-property: grid-template-rows, visibility !important;
+  }
+}
 }

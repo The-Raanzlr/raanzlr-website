@@ -1,49 +1,261 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowLeft, Check, X } from "lucide-react";
 import { Link, Navigate } from "../components/LocalizedLink";
 import { getServiceDetail } from "../lib/serviceDetails";
 import { getServiceFaqs } from "../data/serviceFaqs";
-import { motion } from "framer-motion";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Bot,
-  Workflow,
-  Globe2,
-  Smartphone,
-  Sparkles,
-  PlugZap,
-  LayoutDashboard,
-  PenTool,
-  ShieldCheck,
-  CheckCircle2,
-  Layers,
-  Building2,
-  Users,
-  GitCompareArrows,
-  Cpu,
-  Check,
-  X,
-} from "lucide-react";
+import { getServiceRich } from "../data/servicesRich";
 import { useLang } from "../contexts/LanguageContext";
 import { translations } from "../lib/translations";
-import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
-import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import SEO from "../components/SEO";
-import { getServiceRich } from "../data/servicesRich";
+import Words from "../components/motion/Words";
+import ScrubText from "../components/home/ScrubText";
+import PageHero from "../components/site/PageHero";
+import PageSheet from "../components/site/PageSheet";
+import SectionHead from "../components/site/SectionHead";
+import RevealImage from "../components/site/RevealImage";
+import SchematicPicture from "../components/site/SchematicPicture";
+import PinnedSequence from "../components/site/PinnedSequence";
+import PictureStage from "../components/site/PictureStage";
+import ServiceCard from "../components/site/ServiceCard";
+import AccordionRow from "../components/site/AccordionRow";
+import ClosingBand from "../components/site/ClosingBand";
+import DrawRule from "../components/site/DrawRule";
+import Drift from "../components/site/Drift";
+import Flag from "../components/site/Flag";
+import Rise from "../components/site/Rise";
+import { SERVICE_SCHEMATICS } from "../components/site/serviceSchematics";
+import { SERVICE_PICTURES } from "../components/site/serviceImages";
+import { EASE_OUT, IN_VIEW } from "../lib/motion";
 
-const icons: Record<string, React.ElementType> = {
-  "ai-chatbots": Bot,
-  "workflow-automation": Workflow,
-  "web-development": Globe2,
-  "mobile-apps": Smartphone,
-  "custom-ai": Sparkles,
-  "crm-integration": PlugZap,
-  "dashboards": LayoutDashboard,
-  "ui-ux": PenTool,
-  consulting: ShieldCheck,
-};
+/**
+ * Service detail page.
+ *
+ * Section by section:
+ *   hero          the service picture, the title, the tagline, the two actions
+ *   facts         the three capability facts, each under a line that draws in
+ *   overview      the long description filling in as it is read, then the
+ *                 "how this helps" list beside the service drawn as a schematic
+ *   capabilities  a pinned heading with the full list scrolling past it
+ *   two sides     what the company gets and what its customers get, as one
+ *                 split panel (paper on one side, a dark picture on the other)
+ *   comparison    a real table, the Raanzlr column lit
+ *   process       a pinned stage that counts the steps as they scroll by
+ *   stack         the tools, as chips
+ *   questions     the FAQ, every answer in the HTML
+ *   other         three more services
+ *   close         the closing band
+ */
+
+// ── process stage drawing ───────────────────────────────────────────────────
+
+const TRACK_W = 480;
+const TRACK_H = 340;
+const TRACK_Y = 222;
+const TRACK_X0 = 64;
+const TRACK_X1 = TRACK_W - 64;
+
+/**
+ * The delivery process as a route: one mark per step, the route lit as far as
+ * the step being read, and that step's number set large above it. It is
+ * drawn from the number of steps alone, so it says nothing the copy does not.
+ * In Arabic the route mirrors and the numeral is flipped back.
+ */
+function ProcessTrack({ count, active, flip }: { count: number; active: number; flip: boolean }) {
+  const reduce = useReducedMotion() ?? false;
+  const at = (i: number) =>
+    count < 2 ? TRACK_W / 2 : TRACK_X0 + ((TRACK_X1 - TRACK_X0) * i) / (count - 1);
+  const step = Math.max(0, Math.min(active, count - 1));
+  const from = at(Math.max(0, step - 1));
+  const to = at(step);
+
+  return (
+    <svg
+      viewBox={`0 0 ${TRACK_W} ${TRACK_H}`}
+      className="h-full w-full"
+      aria-hidden="true"
+      focusable="false"
+      style={flip ? { transform: "scaleX(-1)" } : undefined}
+    >
+      {/* the step being read; flipped back so the numeral never reads mirrored */}
+      <g transform={flip ? `translate(${TRACK_W} 0) scale(-1 1)` : undefined}>
+        <motion.g
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, ease: EASE_OUT }}
+        >
+          <text
+            x={TRACK_W / 2}
+            y={158}
+            textAnchor="middle"
+            fontFamily="var(--app-font-display)"
+            fontWeight={700}
+            fontSize={112}
+            fill="var(--ink)"
+            direction="ltr"
+          >
+            {String(step + 1).padStart(2, "0")}
+          </text>
+        </motion.g>
+      </g>
+
+      {/* the whole route */}
+      <path
+        d={`M ${TRACK_X0} ${TRACK_Y} H ${TRACK_X1}`}
+        stroke="var(--rule-strong)"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+      />
+      {/* what is already behind */}
+      {step > 1 && (
+        <path
+          d={`M ${TRACK_X0} ${TRACK_Y} H ${from}`}
+          stroke="var(--signal)"
+          strokeWidth={2}
+          strokeLinecap="round"
+        />
+      )}
+      {/* the stretch that leads to this step, drawn as it arrives */}
+      {step > 0 && (
+        <motion.path
+          d={`M ${from} ${TRACK_Y} H ${to}`}
+          fill="none"
+          stroke="var(--signal)"
+          strokeWidth={2}
+          strokeLinecap="round"
+          initial={reduce ? false : { pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.1 }}
+        />
+      )}
+
+      {Array.from({ length: count }, (_, i) => {
+        const x = at(i);
+        if (i === step) {
+          return (
+            <g key={i}>
+              {/* one ring leaves the mark, once */}
+              <motion.circle
+                cx={x}
+                cy={TRACK_Y}
+                r={9}
+                fill="none"
+                stroke="var(--signal)"
+                strokeWidth={1.5}
+                initial={reduce ? false : { scale: 1, opacity: 0.7 }}
+                animate={{ scale: 2.6, opacity: 0 }}
+                transition={{ duration: 1.2, ease: EASE_OUT, delay: 0.7 }}
+              />
+              <motion.circle
+                cx={x}
+                cy={TRACK_Y}
+                r={9}
+                fill="var(--signal)"
+                initial={reduce ? false : { scale: 0.4, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.45, ease: EASE_OUT, delay: step > 0 ? 0.55 : 0.1 }}
+              />
+            </g>
+          );
+        }
+        const done = i < step;
+        return (
+          <circle
+            key={i}
+            cx={x}
+            cy={TRACK_Y}
+            r={6}
+            fill={done ? "var(--signal)" : "var(--paper-2)"}
+            stroke={done ? "var(--signal)" : "var(--rule-strong)"}
+            strokeWidth={1.5}
+          />
+        );
+      })}
+    </svg>
+  );
+}
+
+// ── small pieces ────────────────────────────────────────────────────────────
+
+/** One "how this helps" line: it settles in and its tick draws itself. */
+function HelpRow({ children, index }: { children: React.ReactNode; index: number }) {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLLIElement>(null);
+  const seen = useInView(ref, IN_VIEW);
+  const delay = index * 0.09;
+  return (
+    <motion.li
+      ref={ref}
+      className="flex items-start gap-4 border-b border-rule py-5"
+      initial={{ opacity: 0, y: 14 }}
+      animate={seen ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+      transition={
+        reduce
+          ? { y: { duration: 0 }, opacity: { duration: 0.2 } }
+          : { duration: 0.7, ease: EASE_OUT, delay }
+      }
+    >
+      <svg viewBox="0 0 24 24" className="mt-0.5 h-6 w-6 flex-none" aria-hidden="true" focusable="false">
+        <circle cx={12} cy={12} r={10.25} fill="none" stroke="var(--rule-strong)" strokeWidth={1.5} />
+        <motion.path
+          d="M7.5 12.4l3.1 3.1 5.9-6.6"
+          fill="none"
+          stroke="var(--signal)"
+          strokeWidth={2}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: seen ? 1 : 0 }}
+          transition={reduce ? { duration: 0 } : { duration: 0.6, ease: EASE_OUT, delay: delay + 0.3 }}
+        />
+      </svg>
+      <span className="text-[1.0625rem] font-medium leading-snug text-ink">{children}</span>
+    </motion.li>
+  );
+}
+
+/** A ticked list inside one half of the split panel. */
+function TickList({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="mt-7">
+      {items.map((item, i) => (
+        <Rise as="li" key={i} delay={i * 0.07} className="flex items-start gap-3.5 border-t border-rule py-4">
+          <Check aria-hidden className="mt-1 h-4 w-4 flex-none text-signal-text" />
+          <span className="t-body text-ink">{item}</span>
+        </Rise>
+      ))}
+    </ul>
+  );
+}
+
+/** The picture behind the dark half of the split panel; it drifts with the scroll. */
+function PanelPicture({ src }: { src: string }) {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const [live, setLive] = useState(false);
+  useEffect(() => setLive(true), []);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+  return (
+    <div ref={ref} aria-hidden className="absolute inset-0 -z-10 overflow-clip">
+      <motion.img
+        src={src}
+        alt=""
+        width={1400}
+        height={781}
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-x-0 -top-[8%] h-[116%] w-full object-cover"
+        style={live && !reduce ? { y } : undefined}
+      />
+      <div className="absolute inset-0 bg-canvas/80" />
+    </div>
+  );
+}
+
+// ── page ────────────────────────────────────────────────────────────────────
 
 export default function ServiceDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -56,11 +268,19 @@ export default function ServiceDetail() {
   const enSvc = translations.en.services.items.find((s: any) => s.key === slug);
   const arSvc = translations.ar.services.items.find((s: any) => s.key === slug);
 
-  const Icon = icons[service.key] ?? Sparkles;
   const others = t.services.items.filter((s: any) => s.key !== slug).slice(0, 3);
   const rich = getServiceRich(isAr ? "ar" : "en", service.key);
+  const spec = SERVICE_SCHEMATICS[service.key];
 
-  const L = (en: string, ar: string) => (isAr ? ar : en);
+  // The hero keeps the service's main picture. Each place below it has a
+  // picture of its own, so the page never shows one picture twice; a service
+  // without extras falls back to the main picture.
+  const extra = SERVICE_PICTURES[service.key];
+  const helpsPicture = extra?.helps ?? service.image;
+  const audiencePicture = extra?.audience ?? service.image;
+  const processPicture = extra?.process ?? service.image;
+
+  const L =(en: string, ar: string) => (isAr ? ar : en);
 
   // Service structured data (per-service), provided by the Raanzlr Organization.
   const serviceSchema = {
@@ -90,8 +310,8 @@ export default function ServiceDetail() {
 
   // Per-service Q&A, rendered in the page body and mirrored as FAQPage schema.
   // web-development carries its own inside the rich detail record; the other
-  // eight services read from src/data/serviceFaqs.ts. Either source works and
-  // a service with neither simply renders no FAQ section.
+  // services read from src/data/serviceFaqs.ts. Either source works and a
+  // service with neither simply renders no FAQ section.
   const detail = getServiceDetail(service.key, isAr);
   const faq = detail?.faq?.length ? detail.faq : getServiceFaqs(service.key, isAr);
   const faqSchema = faq.length
@@ -106,488 +326,362 @@ export default function ServiceDetail() {
       }
     : null;
 
+  const high = service.tier === "high";
+  const tierLabel = high
+    ? isAr
+      ? "طلب مرتفع"
+      : t.services.highDemand
+    : isAr
+      ? "متاح"
+      : t.services.standard;
+  const requestTo = `/contact?service=${encodeURIComponent(service.title)}`;
+
   return (
-    <div className="relative">
+    <div data-testid="service-detail-page" className="relative isolate bg-canvas text-ink">
       <SEO
-        title={`${enSvc?.title ?? service.title} — Raanzlr`}
-        titleAr={`${arSvc?.title ?? service.title} — Raanzlr`}
+        title={`${enSvc?.title ?? service.title} | Raanzlr`}
+        titleAr={`${arSvc?.title ?? service.title} | Raanzlr`}
         description={enSvc?.desc ?? service.desc}
         descriptionAr={arSvc?.desc ?? service.desc}
         path={`/services/${service.key}`}
         schema={faqSchema ? [serviceSchema, faqSchema] : serviceSchema}
       />
 
-      {/* Hero */}
-      <section className="relative min-h-[65vh] flex items-center overflow-hidden pt-28 sm:pt-32">
-        <div className="absolute inset-0">
-          <img
-            src={service.image}
-            alt={service.title}
-            loading="eager"
-            fetchPriority="high"
-            className="w-full h-full object-cover opacity-50"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/45 to-background dark:from-background/60 dark:via-background/80" />
-        </div>
-        <div className="absolute inset-0 bg-grid opacity-40" />
-        <div className="absolute -top-20 right-0 h-[500px] w-[500px] rounded-full bg-blue-600/10 blur-[130px]" />
-        <div className="noise absolute inset-0" />
-
-        <div className="relative mx-auto max-w-6xl px-6 lg:px-8 w-full py-16 sm:py-20">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+      <PageHero
+        title={service.title}
+        lead={rich?.tagline ?? service.desc}
+        image={service.image}
+        above={
+          <>
             <Link
               to="/services"
-              className="inline-flex items-center gap-2 text-xs font-mono-accent uppercase tracking-[0.18em] text-foreground/50 hover:text-cyan-300 transition-colors mb-8"
+              className="focus-ring group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium text-ink-2 hover:text-ink"
             >
-              <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
-              {isAr ? "العودة إلى الخدمات" : "Back to Services"}
+              <ArrowLeft
+                aria-hidden
+                className="ease-move h-4 w-4 [--ease-ms:300ms] group-hover:-translate-x-0.5 rtl:rotate-180 rtl:group-hover:translate-x-0.5"
+              />
+              <span className="link-draw">{isAr ? "العودة إلى الخدمات" : "Back to Services"}</span>
             </Link>
-          </motion.div>
+            <Flag tone={high ? "signal" : "quiet"}>{tierLabel}</Flag>
+          </>
+        }
+      >
+        <MagneticButton to={requestTo}>{t.cta.requestService}</MagneticButton>
+        <MagneticButton to="/case-studies" variant="ghost">
+          {isAr ? "عرض الأعمال" : "View Our Work"}
+        </MagneticButton>
+      </PageHero>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="inline-flex items-center justify-center h-16 w-16 rounded-2xl border border-cyan-400/30 bg-cyan-400/10 mb-6"
-          >
-            <Icon className="h-8 w-8 text-cyan-300" />
-          </motion.div>
+      <PageSheet>
+        {/* FACTS: three capability facts, each under a line that draws in. */}
+        {rich && (
+          <section className="pt-[calc(var(--section-gap)*0.55)]">
+            <div className="shell">
+              <ul className="grid gap-x-8 gap-y-9 sm:grid-cols-3">
+                {rich.metrics.map((m, i) => (
+                  <li key={i}>
+                    <DrawRule tone="signal" delay={i * 0.12} />
+                    <Rise delay={0.1 + i * 0.12} className="pt-6">
+                      <p className="t-title text-[length:clamp(1.625rem,1.15rem_+_1.6vw,2.5rem)] leading-[1.1]">
+                        {m.value}
+                      </p>
+                      <p className="t-body mt-3 max-w-[22rem]">{m.label}</p>
+                    </Rise>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.12 }}
-            className="mb-4"
-          >
-            <span
-              className={`inline-flex items-center gap-1.5 text-[10px] font-mono-accent uppercase tracking-[0.2em] px-2.5 py-1 rounded-full border ${
-                service.tier === "high"
-                  ? "border-cyan-400/40 text-cyan-300 bg-cyan-400/10"
-                  : "border-foreground/15 text-foreground/50"
-              }`}
-            >
-              {service.tier === "high"
-                ? isAr
-                  ? "طلب مرتفع"
-                  : t.services.highDemand
-                : isAr
-                ? "متاح"
-                : t.services.standard}
-            </span>
-          </motion.div>
+        {/* OVERVIEW: the long description fills in as it is read; then what
+            it changes for you, beside the service drawn as a schematic. */}
+        <section className="section-pad">
+          <div className="shell lg:grid lg:grid-cols-12 lg:gap-x-8">
+            <Words as="h2" className="t-section lg:col-span-4" text={isAr ? "نظرة عامة" : "Overview"} />
+            <ScrubText className="t-statement mt-8 lg:col-span-8 lg:mt-1" text={service.long} />
+          </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.18 }}
-            className="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.04] tracking-tighter text-chrome max-w-3xl"
-          >
-            {service.title}
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65 leading-relaxed"
-          >
-            {rich?.tagline ?? service.desc}
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            className="mt-8 flex flex-wrap gap-4"
-          >
-            <MagneticButton to={`/contact?service=${encodeURIComponent(service.title)}`}>
-              {t.cta.requestService}
-            </MagneticButton>
-            <MagneticButton to="/case-studies" variant="ghost">
-              {isAr ? "عرض الأعمال" : "View Our Work"}
-            </MagneticButton>
-          </motion.div>
-        </div>
-      </section>
-
-      <PulseDivider />
-
-      {/* Metrics band */}
-      {rich && (
-        <section className="relative py-12 sm:py-16">
-          <div className="mx-auto max-w-6xl px-6 lg:px-8">
-            <Stagger className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-              {rich.metrics.map((m, i) => (
-                <StaggerItem key={i}>
-                  <div className="relative h-full rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-6 overflow-hidden group hover:border-cyan-400/30 transition-colors">
-                    <div className="absolute -top-12 -right-12 h-32 w-32 rounded-full bg-cyan-400/5 blur-2xl group-hover:bg-cyan-400/10 transition-colors" />
-                    <div className="relative">
-                      <div className="font-display text-3xl sm:text-4xl font-bold text-chrome">{m.value}</div>
-                      <div className="mt-2 text-sm text-foreground/55 leading-relaxed">{m.label}</div>
-                    </div>
-                  </div>
-                </StaggerItem>
-              ))}
-            </Stagger>
+          <div className="shell mt-[calc(var(--section-gap)*0.72)] lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-8">
+            {spec ? (
+              <SchematicPicture
+                src={helpsPicture}
+                spec={spec}
+                flip={isAr}
+                from="start"
+                className="aspect-[5/4] w-full lg:col-span-6"
+              />
+            ) : (
+              <RevealImage src={helpsPicture} from="start" className="aspect-[5/4] w-full lg:col-span-6" />
+            )}
+            <div className="mt-10 lg:col-span-5 lg:col-start-8 lg:mt-0">
+              <Words as="h2" className="t-section" text={isAr ? "كيف يساعدك هذا" : "How This Helps You"} />
+              <ul className="mt-8 border-t border-rule">
+                {service.helps.map((h: string, i: number) => (
+                  <HelpRow key={i} index={i}>
+                    {h}
+                  </HelpRow>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
-      )}
 
-      {/* Overview + Helps */}
-      <section className="relative py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
-          <div className="grid lg:grid-cols-5 gap-14">
-            {/* Long description */}
-            <div className="lg:col-span-3">
-              <Reveal>
-                <p className="text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300 mb-5">
-                  {isAr ? "// نظرة عامة" : "// Overview"}
-                </p>
-                <p className="text-foreground/70 text-base sm:text-lg leading-[1.85]">
-                  {service.long}
-                </p>
-              </Reveal>
-            </div>
-
-            {/* Helps list */}
-            <div className="lg:col-span-2">
-              <Reveal delay={0.1}>
-                <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-6 sm:p-8">
-                  <p className="text-xs font-mono-accent uppercase tracking-[0.22em] text-foreground/40 mb-6">
-                    {isAr ? "// كيف يساعدك هذا" : "// How This Helps You"}
-                  </p>
-                  <ul className="space-y-4">
-                    {service.helps.map((h: string, i: number) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <CheckCircle2 className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
-                        <span className="text-sm text-foreground/70 leading-relaxed">{h}</span>
-                      </li>
-                    ))}
-                  </ul>
+        {/* CAPABILITIES: the heading holds while the list scrolls. */}
+        {rich && (
+          <section className="section-pad border-t border-rule bg-paper-2/50">
+            <div className="shell lg:grid lg:grid-cols-12 lg:gap-x-8">
+              <div className="lg:col-span-4">
+                <div className="lg:sticky lg:top-28">
+                  <Words
+                    as="h2"
+                    className="t-section"
+                    text={L("Everything that powers this service", "كل ما يقف خلف هذه الخدمة")}
+                  />
                 </div>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Capabilities — what's included */}
-      {rich && (
-        <section className="relative py-12 sm:py-16">
-          <div className="mx-auto max-w-6xl px-6 lg:px-8">
-            <Reveal>
-              <div className="flex items-center gap-3 mb-3">
-                <Layers className="h-5 w-5 text-cyan-300" />
-                <p className="text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300">
-                  {L("// What's inside", "// ما الذي يشمله")}
-                </p>
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-chrome max-w-2xl">
-                {L("Everything that powers this service", "كل ما يقف خلف هذه الخدمة")}
-              </h2>
-            </Reveal>
-            <Stagger className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {rich.capabilities.map((c, i) => (
-                <StaggerItem key={i}>
-                  <div className="group relative h-full rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-6 hover:border-cyan-400/40 transition-colors overflow-hidden">
-                    <div className="shimmer-layer absolute inset-0 pointer-events-none" />
-                    <div className="relative">
-                      <span className="inline-flex items-center justify-center h-8 w-8 rounded-lg border border-cyan-400/30 bg-cyan-400/5 text-cyan-300 font-mono-accent text-xs">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <h3 className="mt-4 font-display text-base font-semibold text-foreground leading-snug">{c.title}</h3>
-                      <p className="mt-2 text-sm text-foreground/55 leading-relaxed">{c.desc}</p>
-                    </div>
-                  </div>
-                </StaggerItem>
-              ))}
-            </Stagger>
-          </div>
-        </section>
-      )}
-
-      {/* For companies / For customers */}
-      {rich && (
-        <section className="relative py-12 sm:py-16">
-          <div className="mx-auto max-w-6xl px-6 lg:px-8">
-            <div className="grid md:grid-cols-2 gap-5">
-              <Reveal>
-                <div className="h-full rounded-2xl border border-cyan-400/20 bg-gradient-to-b from-cyan-500/[0.06] to-transparent p-7 sm:p-8">
-                  <div className="flex items-center gap-3 mb-6">
-                    <span className="inline-flex items-center justify-center h-10 w-10 rounded-xl border border-cyan-400/30 bg-cyan-400/10">
-                      <Building2 className="h-5 w-5 text-cyan-300" />
-                    </span>
-                    <h3 className="font-display text-lg sm:text-xl font-semibold text-foreground">
-                      {L("For your company", "لشركتك")}
-                    </h3>
-                  </div>
-                  <ul className="space-y-3.5">
-                    {rich.forCompanies.map((h, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <Check className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
-                        <span className="text-sm text-foreground/70 leading-relaxed">{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-              <Reveal delay={0.1}>
-                <div className="h-full rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-7 sm:p-8">
-                  <div className="flex items-center gap-3 mb-6">
-                    <span className="inline-flex items-center justify-center h-10 w-10 rounded-xl border border-foreground/15 bg-foreground/[0.04]">
-                      <Users className="h-5 w-5 text-foreground/70" />
-                    </span>
-                    <h3 className="font-display text-lg sm:text-xl font-semibold text-foreground">
-                      {L("For your customers", "لعملائك")}
-                    </h3>
-                  </div>
-                  <ul className="space-y-3.5">
-                    {rich.forCustomers.map((h, i) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <Check className="h-4 w-4 text-foreground/40 shrink-0 mt-0.5" />
-                        <span className="text-sm text-foreground/70 leading-relaxed">{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Comparison table */}
-      {rich && (
-        <section className="relative py-12 sm:py-16">
-          <div className="mx-auto max-w-6xl px-6 lg:px-8">
-            <div className="mx-auto max-w-4xl">
-              {/* Comparison table */}
-              <Reveal delay={0.1}>
-                <div className="h-full rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-6 sm:p-7">
-                  <div className="flex items-center gap-3 mb-1">
-                    <GitCompareArrows className="h-5 w-5 text-cyan-300" />
-                    <p className="text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300">
-                      {L("// Compared", "// مقارنة")}
-                    </p>
-                  </div>
-                  <h3 className="font-display text-lg font-semibold text-foreground mb-5">{rich.comparison.title}</h3>
-                  <div className="overflow-hidden rounded-xl border border-foreground/10">
-                    <table className="w-full text-sm">
-                      <thead>
-                        <tr className="bg-foreground/[0.03]">
-                          <th className="py-3 px-3 text-start text-[11px] font-mono-accent uppercase tracking-[0.12em] text-foreground/35 font-medium" />
-                          <th className="py-3 px-3 text-start text-[11px] font-mono-accent uppercase tracking-[0.12em] text-foreground/45 font-medium">
-                            {rich.comparison.colA}
-                          </th>
-                          <th className="py-3 px-3 text-start text-[11px] font-mono-accent uppercase tracking-[0.12em] text-cyan-300 font-medium bg-cyan-400/[0.06]">
-                            {rich.comparison.colB}
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {rich.comparison.rows.map((r, i) => (
-                          <tr key={i} className="border-t border-foreground/[0.06]">
-                            <td className="py-3 px-3 align-top text-foreground/45 text-[12px] font-medium">{r.aspect}</td>
-                            <td className="py-3 px-3 align-top text-foreground/55 text-[12px] leading-relaxed">
-                              <span className="inline-flex items-start gap-1.5">
-                                <X className="h-3.5 w-3.5 text-foreground/25 shrink-0 mt-0.5" />
-                                {r.a}
-                              </span>
-                            </td>
-                            <td className="py-3 px-3 align-top text-foreground/80 text-[12px] leading-relaxed bg-cyan-400/[0.04]">
-                              <span className="inline-flex items-start gap-1.5">
-                                <Check className="h-3.5 w-3.5 text-cyan-400 shrink-0 mt-0.5" />
-                                {r.b}
-                              </span>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Process timeline */}
-      {rich && (
-        <section className="relative py-12 sm:py-16">
-          <div className="mx-auto max-w-6xl px-6 lg:px-8">
-            <Reveal>
-              <div className="flex items-center gap-3 mb-3">
-                <Workflow className="h-5 w-5 text-cyan-300" />
-                <p className="text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300">
-                  {L("// How we deliver", "// كيف ننفّذ")}
-                </p>
-              </div>
-              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-chrome">
-                {L("From kickoff to launch", "من الانطلاق إلى الإطلاق")}
-              </h2>
-            </Reveal>
-            <Stagger className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-              {rich.process.map((p, i) => (
-                <StaggerItem key={i}>
-                  <div className="relative h-full rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-5 hover:border-cyan-400/30 transition-colors">
-                    <div className="font-mono-accent text-2xl font-bold text-cyan-400/30">
-                      {String(i + 1).padStart(2, "0")}
-                    </div>
-                    {i < rich.process.length - 1 && (
-                      <ArrowRight className="hidden lg:block absolute top-6 -right-2 h-4 w-4 text-cyan-400/40 rtl:rotate-180 rtl:-right-auto rtl:-left-2" />
-                    )}
-                    <h3 className="mt-2 font-display text-sm font-semibold text-foreground leading-snug">{p.title}</h3>
-                    <p className="mt-1.5 text-xs text-foreground/50 leading-relaxed">{p.desc}</p>
-                  </div>
-                </StaggerItem>
-              ))}
-            </Stagger>
-          </div>
-        </section>
-      )}
-
-      {/* Tech stack */}
-      {rich && (
-        <section className="relative py-12 sm:py-16">
-          <div className="mx-auto max-w-6xl px-6 lg:px-8">
-            <Reveal>
-              <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-7 sm:p-8">
-                <div className="flex items-center gap-3 mb-6">
-                  <Cpu className="h-5 w-5 text-cyan-300" />
-                  <p className="text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300">
-                    {L("// Tools & stack", "// الأدوات والتقنيات")}
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2.5">
-                  {rich.stack.map((s, i) => (
+              <ol className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:col-span-8 lg:mt-0">
+                {rich.capabilities.map((c, i) => (
+                  <Rise
+                    as="li"
+                    key={i}
+                    delay={(i % 2) * 0.08}
+                    className="group relative border-t border-rule py-7"
+                  >
+                    {/* the top rule lights up under the pointer */}
                     <span
-                      key={i}
-                      className="inline-flex items-center rounded-lg border border-foreground/10 bg-foreground/[0.03] px-3 py-1.5 text-xs font-mono-accent text-foreground/70 hover:border-cyan-400/30 hover:text-cyan-200 transition-colors"
+                      aria-hidden
+                      className="ease-move absolute inset-x-0 -top-px h-px origin-left scale-x-0 bg-signal group-hover:scale-x-100 rtl:origin-right"
+                    />
+                    <span aria-hidden className="t-data text-signal-text">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="t-title mt-3 text-[1.25rem]">{c.title}</h3>
+                    <p className="t-body mt-2">{c.desc}</p>
+                  </Rise>
+                ))}
+              </ol>
+            </div>
+          </section>
+        )}
+
+        {/* TWO SIDES: what the company gets, what its customers get. */}
+        {rich && (
+          <section className="section-pad border-t border-rule">
+            <div className="shell">
+              <Rise className="grid overflow-clip rounded-3xl border border-rule lg:grid-cols-2">
+                <div className="bg-paper-2/80 p-7 sm:p-10 lg:p-12">
+                  <Words as="h3" className="t-title lg:text-[2rem]" text={L("For your company", "لشركتك")} />
+                  <TickList items={rich.forCompanies} />
+                </div>
+                <div className="dark relative isolate overflow-clip bg-canvas p-7 text-ink sm:p-10 lg:p-12">
+                  <PanelPicture src={audiencePicture} />
+                  <Words as="h3" className="t-title lg:text-[2rem]" text={L("For your customers", "لعملائك")} />
+                  <TickList items={rich.forCustomers} />
+                </div>
+              </Rise>
+            </div>
+          </section>
+        )}
+
+        {/* COMPARISON: a real table; it stacks into pairs on narrow screens. */}
+        {rich && (
+          <section className="section-pad border-t border-rule">
+            <div className="shell">
+              <SectionHead title={rich.comparison.title} titleClassName="max-w-[54rem]" />
+              <table
+                role="table"
+                className="mt-10 block w-full text-start sm:table sm:border-separate sm:border-spacing-0 lg:mt-14"
+              >
+                <caption className="sr-only">{rich.comparison.title}</caption>
+                <thead role="rowgroup" className="block sm:table-header-group">
+                  <tr role="row" className="grid grid-cols-2 sm:table-row">
+                    <td aria-hidden className="hidden sm:table-cell" />
+                    <th
+                      role="columnheader"
+                      scope="col"
+                      className="pb-3 pe-4 pt-4 text-start align-bottom text-[0.9375rem] font-semibold text-ink-2 sm:px-5 sm:pb-4"
+                    >
+                      {rich.comparison.colA}
+                    </th>
+                    <th
+                      role="columnheader"
+                      scope="col"
+                      className="rounded-xl bg-signal-soft/60 px-4 pb-3 pt-4 text-start align-bottom text-[0.9375rem] font-semibold text-signal-text sm:rounded-b-none sm:rounded-t-2xl sm:px-5 sm:pb-4"
+                    >
+                      {rich.comparison.colB}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody role="rowgroup" className="block sm:table-row-group">
+                  {rich.comparison.rows.map((r, i) => {
+                    const last = i === rich.comparison.rows.length - 1;
+                    return (
+                      <Rise
+                        as="tr"
+                        role="row"
+                        key={i}
+                        delay={i * 0.06}
+                        y={10}
+                        className="grid grid-cols-2 sm:table-row"
+                      >
+                        <th
+                          role="rowheader"
+                          scope="row"
+                          className="col-span-2 border-t border-rule pb-2 pt-5 text-start align-top text-[0.9375rem] font-semibold text-ink sm:w-[22%] sm:py-5 sm:pe-6"
+                        >
+                          {r.aspect}
+                        </th>
+                        <td
+                          role="cell"
+                          className="pb-4 pe-4 pt-3 align-top text-[0.9375rem] leading-relaxed text-ink-3 sm:border-t sm:border-rule sm:px-5 sm:py-5"
+                        >
+                          <span className="flex items-start gap-2.5">
+                            <X aria-hidden className="mt-1 h-4 w-4 flex-none text-ink-3" />
+                            <span>{r.a}</span>
+                          </span>
+                        </td>
+                        <td
+                          role="cell"
+                          className={`rounded-xl bg-signal-soft/60 px-4 pb-4 pt-3 align-top text-[0.9375rem] leading-relaxed text-ink sm:rounded-none sm:border-t sm:border-rule sm:px-5 sm:py-5 ${
+                            last ? "sm:rounded-b-2xl" : ""
+                          }`}
+                        >
+                          <span className="flex items-start gap-2.5">
+                            <Check aria-hidden className="mt-1 h-4 w-4 flex-none text-signal-text" />
+                            <span>{r.b}</span>
+                          </span>
+                        </td>
+                      </Rise>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {/* PROCESS: a pinned stage counts the steps as they scroll by. */}
+        {rich && (
+          <section className="border-t border-rule bg-paper-2/50 pt-[var(--section-gap)] pb-[var(--section-gap)] lg:pb-0">
+            <div className="shell">
+              <SectionHead title={L("From kickoff to launch", "من الانطلاق إلى الإطلاق")} />
+              <PinnedSequence
+                className="mt-6 lg:mt-0"
+                items={rich.process}
+                stageSide="end"
+                panelClassName="lg:min-h-[50svh]"
+                stage={(active) => (
+                  <PictureStage pictures={[processPicture]} active={active} total={0}>
+                    <ProcessTrack count={rich.process.length} active={active} flip={isAr} />
+                  </PictureStage>
+                )}
+              >
+                {(step, i) => (
+                  <>
+                    <span aria-hidden className="t-data text-signal-text">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="t-title mt-3 lg:text-[2rem]">{step.title}</h3>
+                    <p className="t-body mt-4 max-w-[30rem] text-[1.0625rem]">{step.desc}</p>
+                  </>
+                )}
+              </PinnedSequence>
+            </div>
+          </section>
+        )}
+
+        {/* STACK: the tools, as chips. */}
+        {rich && (
+          <section className="border-t border-rule py-[calc(var(--section-gap)*0.62)]">
+            <div className="shell lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-8">
+              <Words
+                as="h2"
+                className="t-section lg:col-span-4"
+                text={L("Tools & stack", "الأدوات والتقنيات")}
+              />
+              <ul className="mt-8 flex flex-wrap gap-2.5 lg:col-span-8 lg:mt-2">
+                {rich.stack.map((s, i) => (
+                  <Rise as="li" key={i} delay={i * 0.04} y={10}>
+                    <span
+                      dir="auto"
+                      className="t-data inline-flex min-h-10 items-center rounded-full border border-rule-strong bg-paper-2/70 px-4 text-[0.875rem] text-ink-2 hover:border-signal hover:text-ink"
                     >
                       {s}
                     </span>
-                  ))}
+                  </Rise>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {/* QUESTIONS. Every answer is in the HTML whether its row is open or
+            not, which is what crawlers and answer engines read and what makes
+            the FAQPage schema above legitimate. */}
+        {faq.length > 0 && (
+          <section className="section-pad border-t border-rule">
+            <div className="shell lg:grid lg:grid-cols-12 lg:gap-x-8">
+              <div className="lg:col-span-4">
+                <div className="lg:sticky lg:top-28">
+                  <Words
+                    as="h2"
+                    className="t-section"
+                    text={isAr ? "أسئلة شائعة عن هذه الخدمة" : "Frequently asked questions"}
+                  />
                 </div>
               </div>
-            </Reveal>
-          </div>
-        </section>
-      )}
+              <Rise className="mt-10 border-t border-rule lg:col-span-7 lg:col-start-6 lg:mt-0" delay={0.1}>
+                {faq.map((item, i) => (
+                  <AccordionRow key={item.q} question={item.q} answer={item.a} defaultOpen={i === 0} />
+                ))}
+              </Rise>
+            </div>
+          </section>
+        )}
 
-      {/* CTA section */}
-      <section className="relative py-12 sm:py-16">
-        <div className="mx-auto max-w-4xl px-6 lg:px-8 text-center">
-          <Reveal>
-            <div className="rounded-3xl border border-cyan-400/20 bg-cyan-400/[0.04] px-8 py-12 sm:py-16">
-              <p className="text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300 mb-4">
-                {isAr ? "// ابدأ مشروعك" : "// Start Your Project"}
-              </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground mb-4">
-                {isAr
-                  ? `هل تحتاج إلى ${service.title}?`
-                  : `Ready to build ${service.title}?`}
-              </h2>
-              <p className="text-foreground/55 mb-8 max-w-md mx-auto">
-                {isAr
-                  ? "أخبرنا عن مشروعك وسيتواصل معك مهندس أول خلال يوم عمل واحد."
-                  : "Tell us about your project and a senior engineer will be in touch within one business day."}
-              </p>
-              <div className="flex flex-wrap justify-center gap-4">
-                <MagneticButton
-                  to={`/contact?service=${encodeURIComponent(service.title)}`}
-                >
-                  {t.cta.requestService}
-                </MagneticButton>
-                <MagneticButton to="/contact" variant="ghost">
-                  {t.cta.contactUs}
-                </MagneticButton>
+        {/* OTHER SERVICES */}
+        {others.length > 0 && (
+          <section className="section-pad border-t border-rule bg-paper-2/50">
+            <div className="shell">
+              <SectionHead
+                title={isAr ? "خدمات أخرى" : "Other Services"}
+                link={{ to: "/services", label: isAr ? "كل الخدمات" : "All services" }}
+              />
+              <div className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-3 lg:mt-16">
+                {others.map((s: any, i: number) => (
+                  <Drift key={s.key} distance={i === 1 ? 30 : 0}>
+                    <ServiceCard
+                      slug={s.key}
+                      title={s.title}
+                      desc={s.desc}
+                      image={s.image}
+                      cta={isAr ? "تعرف أكثر" : "Learn more"}
+                      delay={i * 0.08}
+                      frameClassName="aspect-[4/3] w-full"
+                    />
+                  </Drift>
+                ))}
               </div>
             </div>
-          </Reveal>
-        </div>
-      </section>
+          </section>
+        )}
 
-      {/* Other services */}
-      {others.length > 0 && (
-        <section className="relative pb-24 pt-4">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
-            <Reveal>
-              <div className="flex items-center justify-between mb-8">
-                <p className="text-xs font-mono-accent uppercase tracking-[0.22em] text-foreground/40">
-                  {isAr ? "// خدمات أخرى" : "// Other Services"}
-                </p>
-                <Link
-                  to="/services"
-                  className="inline-flex items-center gap-1.5 text-xs text-cyan-300 hover:text-cyan-200 transition-colors font-mono-accent"
-                >
-                  {isAr ? "كل الخدمات" : "All services"}
-                  <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
-                </Link>
-              </div>
-            </Reveal>
-            <Stagger className="grid sm:grid-cols-3 gap-5">
-              {others.map((s: any) => {
-                const OtherIcon = icons[s.key] ?? Sparkles;
-                return (
-                  <StaggerItem key={s.key}>
-                    <Link
-                      to={`/services/${s.key}`}
-                      className="group relative overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/[0.02] hover:border-cyan-400/25 transition-colors p-6 flex flex-col h-full block"
-                    >
-                      <div className="inline-flex items-center justify-center h-10 w-10 rounded-xl border border-foreground/15 bg-foreground/[0.04] mb-4 group-hover:border-cyan-400/30 group-hover:bg-cyan-400/8 transition-colors">
-                        <OtherIcon className="h-5 w-5 text-foreground/60 group-hover:text-cyan-300 transition-colors" />
-                      </div>
-                      <h3 className="font-display text-base font-semibold text-foreground mb-2 leading-snug">
-                        {s.title}
-                      </h3>
-                      <p className="text-sm text-foreground/50 leading-relaxed flex-1">{s.desc}</p>
-                      <div className="mt-4 flex items-center gap-1.5 text-xs text-cyan-400 font-mono-accent">
-                        {isAr ? "تعرف أكثر" : "Learn more"}
-                        <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
-                      </div>
-                    </Link>
-                  </StaggerItem>
-                );
-              })}
-            </Stagger>
-          </div>
-        </section>
-      )}
-
-      {/* Q&A. Rendered as plain headings and paragraphs rather than a JS
-          accordion so the answers are in the HTML for crawlers and answer
-          engines, which is also what makes the FAQPage schema above legitimate
-          — Google requires the marked-up content to be visible on the page. */}
-      {faq.length > 0 && (
-        <section className="relative py-20 sm:py-24">
-          <div className="mx-auto max-w-4xl px-6 lg:px-8">
-            <Reveal>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-chrome">
-                {isAr ? "أسئلة شائعة عن هذه الخدمة" : "Frequently asked questions"}
-              </h2>
-            </Reveal>
-            <dl className="mt-8 space-y-6">
-              {faq.map((item) => (
-                <Reveal key={item.q}>
-                  <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-6">
-                    <dt className="font-display text-base sm:text-lg font-semibold text-foreground">
-                      {item.q}
-                    </dt>
-                    <dd className="mt-3 text-sm sm:text-base text-foreground/65 leading-relaxed">
-                      {item.a}
-                    </dd>
-                  </div>
-                </Reveal>
-              ))}
-            </dl>
-          </div>
-        </section>
-      )}
+        <ClosingBand
+          title={isAr ? `هل تحتاج إلى ${service.title}?` : `Ready to build ${service.title}?`}
+          text={
+            isAr
+              ? "أخبرنا عن مشروعك وسيتواصل معك مهندس أول خلال يوم عمل واحد."
+              : "Tell us about your project and a senior engineer will be in touch within one business day."
+          }
+        >
+          <MagneticButton to={requestTo}>{t.cta.requestService}</MagneticButton>
+          <MagneticButton to="/contact" variant="ghost">
+            {t.cta.contactUs}
+          </MagneticButton>
+        </ClosingBand>
+      </PageSheet>
     </div>
   );
 }

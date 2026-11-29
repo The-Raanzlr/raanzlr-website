@@ -1,4 +1,4 @@
-# Raanzlr — extended reference for language models
+# Raanzlr: extended reference for language models
 
 Companion to https://raanzlr.com/llms.txt. Everything here is published on the
 site itself; this file is a convenience copy, not additional claims.
@@ -27,8 +27,8 @@ mid-sentence code-switching with English.
 
 ### Workflow Automation
 https://raanzlr.com/en/services/workflow-automation
-End-to-end business process automation built on n8n, Make, and custom pipelines
-— routing, approvals, data movement between systems, and scheduled jobs.
+End-to-end business process automation built on n8n, Make, and custom pipelines:
+routing, approvals, data movement between systems, and scheduled jobs.
 
 ### Custom Software & Web Applications
 https://raanzlr.com/en/services/web-development
@@ -69,13 +69,13 @@ Saudi Arabia, United Arab Emirates, Qatar, Kuwait, Bahrain, Oman, Syria,
 Türkiye, and Europe. Each has a page at
 https://raanzlr.com/en/markets/<market>. Delivery is remote in every market.
 
-United States — https://raanzlr.com/en/markets/united-states
+United States: https://raanzlr.com/en/markets/united-states
 Remote AI automation and custom software services for US companies: AI agents,
 workflow automation, dashboards, API integrations, custom applications.
 Delivered online from the Wyoming-registered entity; no US branch office and no
 delivered US client work is claimed.
 
-Canada — https://raanzlr.com/en/markets/canada
+Canada: https://raanzlr.com/en/markets/canada
 The same services, available for Canadian companies and delivered entirely
 online. Raanzlr has no Canadian office, entity, or staff; data-handling and
 storage-location decisions are made with the client.
@@ -96,7 +96,7 @@ US companies use AI automation to remove repetitive work from operations,
 support, and back-office teams: AI agents that answer customers and qualify
 leads, workflows that move data between a CRM, billing, and support tools, and
 dashboards that replace manual reporting. Raanzlr provides these systems as a
-remote service — scoped, built, and supported online.
+remote service: scoped, built, and supported online.
 
 **How can Canadian companies use AI automation?**
 
@@ -104,8 +104,8 @@ Canadian companies use AI automation to cut manual work in operations, customer
 support, and finance: AI agents that handle routine customer questions,
 workflows that connect a CRM, billing, and support tools, and dashboards that
 replace spreadsheet reporting. Raanzlr offers these systems as a remote service
-for Canadian teams, with data-handling choices — including where data is stored
-— decided with the client.
+for Canadian teams, with data-handling choices, including where data is stored,
+decided with the client.
 
 ### Services
 
@@ -131,7 +131,7 @@ We start from where you are. Our first step is always a technical audit to under
 
 **Do you only work with large enterprises, or do you also work with SMBs?**
 
-We work across the board — from early-stage startups launching their first product to regional enterprises deploying automation at scale. What matters is that you have a real business problem you want solved. Company size doesn't change how we approach the work.
+We work across the board, from early-stage startups launching their first product to regional enterprises deploying automation at scale. What matters is that you have a real business problem you want solved. Company size doesn't change how we approach the work.
 
 **How do you price your projects?**
 
@@ -153,7 +153,7 @@ No, we believe in complete transparency. All costs (development, hosting, licens
 
 **Can I get a rough estimate before committing to a full consultation?**
 
-Sure. A basic AI chatbot typically runs $5k–$15k. A bilingual web platform usually falls between $15k–$40k. Custom AI systems with complex integrations start around $20k and scale up from there. These are honest ballparks — the actual number depends on your specific requirements, which is why the consultation matters.
+Sure. A basic AI chatbot typically runs $5k to $15k. A bilingual web platform usually falls between $15k and $40k. Custom AI systems with complex integrations start around $20k and scale up from there. These are honest ballparks. The actual number depends on your specific requirements, which is why the consultation matters.
 
 **Do you take equity instead of cash for early-stage startups?**
 
@@ -179,11 +179,11 @@ We provide a warranty period (typically 30-90 days) to fix any bugs or issues. A
 
 **How involved do I need to be during the project?**
 
-As involved as the project demands — but we don't create unnecessary overhead. In the first two weeks, we'll need your input on requirements and decisions. After that, we move independently and sync with you at meaningful milestones. You won't get 10 Slack messages a day, but you'll always know exactly where things stand.
+As involved as the project demands, but we don't create unnecessary overhead. In the first two weeks, we'll need your input on requirements and decisions. After that, we move independently and sync with you at meaningful milestones. You won't get 10 Slack messages a day, but you'll always know exactly where things stand.
 
 **What happens if the project runs over budget or timeline?**
 
-We scope carefully to avoid this, and it's rare. But when things change — because they sometimes do — we tell you immediately, explain why, and give you options. We don't present surprises at the finish line. If the scope expands, we agree in writing before we build.
+We scope carefully to avoid this, and it's rare. But when things change, because they sometimes do, we tell you immediately, explain why, and give you options. We don't present surprises at the finish line. If the scope expands, we agree in writing before we build.
 
 **How can I get in touch to start a project?**
 
@@ -205,7 +205,7 @@ We are fluent in Arabic, English, and Turkish. All our meetings, documentation, 
 
 **Do you offer ongoing retainer or support after launch?**
 
-Yes — we offer monthly maintenance and support retainers ranging from basic uptime monitoring to active development capacity. Most clients keep a small retainer running after launch for peace of mind. The exact scope depends on what you've built and how actively it needs to evolve.
+Yes, we offer monthly maintenance and support retainers ranging from basic uptime monitoring to active development capacity. Most clients keep a small retainer running after launch for peace of mind. The exact scope depends on what you've built and how actively it needs to evolve.
 
 **Can we start small and expand the project later?**
 

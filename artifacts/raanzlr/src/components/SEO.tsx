@@ -167,7 +167,7 @@ export default function SEO({
     if (segments.length >= 2) {
       items.push({
         position: 3,
-        name: resolvedTitle.replace(' — Raanzlr', '').replace(' — Market — Raanzlr', '').replace(' — سوق — Raanzlr', ''),
+        name: resolvedTitle.replace(' | Raanzlr', '').replace(' | Market | Raanzlr', '').replace(' | سوق | Raanzlr', ''),
       });
     }
 
@@ -318,7 +318,7 @@ export default function SEO({
       <meta name="twitter:image" content={resolvedImage} />
       <meta
         name="twitter:image:alt"
-        content={resolvedTitle || 'Raanzlr — AI Automation & Software Engineering'}
+        content={resolvedTitle || 'Raanzlr | AI Automation & Software Engineering'}
       />
 
       {/* Structured Data (Schema.org) */}

@@ -46,7 +46,7 @@ function clampWords(value: string, max: number): string {
   // No space in range (a single very long token, or an unspaced script) —
   // fall back to a hard cut so the tag is never longer than the limit.
   let trimmed = lastSpace > max * 0.5 ? cut.slice(0, lastSpace) : text.slice(0, max);
-  trimmed = trimmed.replace(/[\s،,;:.—–-]+$/u, "");
+  trimmed = trimmed.replace(/[\s،,;:.|\u2014\u2013-]+$/u, "");
 
   // Drop dangling connectives, one at a time — "the Gulf's Race for Chips and"
   // becomes "the Gulf's Race for Chips".
@@ -55,14 +55,14 @@ function clampWords(value: string, max: number): string {
     const last = words[words.length - 1]?.replace(/[.,،;:!?]+$/u, "").toLowerCase();
     if (words.length < 2 || !last || !TRAILING_STOPWORDS.has(last)) break;
     words.pop();
-    trimmed = words.join(" ").replace(/[\s،,;:.—–-]+$/u, "");
+    trimmed = words.join(" ").replace(/[\s،,;:.|\u2014\u2013-]+$/u, "");
   }
 
   return trimmed;
 }
 
 /**
- * Clamp a page title, keeping the " — Raanzlr" brand suffix intact.
+ * Clamp a page title, keeping the " | Raanzlr" brand suffix intact.
  *
  * An over-long title loses words from the headline, not the brand, so every
  * result still reads as a Raanzlr page.
@@ -71,7 +71,7 @@ export function clampTitle(title: string, max: number = TITLE_MAX): string {
   const text = title.trim().replace(/\s+/g, " ");
   if (text.length <= max) return text;
 
-  const match = text.match(/^(.*?)(\s+[—–-]\s+Raanzlr)$/u);
+  const match = text.match(/^(.*?)(\s+[|\u2014\u2013-]\s+Raanzlr)$/u);
   if (match) {
     const [, head, brand] = match;
 

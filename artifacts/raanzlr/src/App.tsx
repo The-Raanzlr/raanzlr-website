@@ -56,7 +56,7 @@ function AppContent() {
   }, [location.pathname, location.search]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="min-h-screen bg-background text-foreground overflow-x-clip">
       <CustomCursor />
       {!isAdmin && <Navbar />}
       <main>

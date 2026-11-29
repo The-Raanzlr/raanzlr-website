@@ -24,7 +24,7 @@ export const SERVICE_FAQS: Record<string, LocalizedFaqs> = {
     en: [
       {
         q: "What is the difference between a chatbot and an AI agent?",
-        a: "A chatbot follows a scripted decision tree and fails the moment a question falls outside it. An AI agent reads intent, keeps context across a conversation, and can act — checking availability, creating a CRM record, booking a slot. In practice that means fewer dead ends and fewer conversations handed to a person.",
+        a: "A chatbot follows a scripted decision tree and fails the moment a question falls outside it. An AI agent reads intent, keeps context across a conversation, and can act: checking availability, creating a CRM record, booking a slot. In practice that means fewer dead ends and fewer conversations handed to a person.",
       },
       {
         q: "Can it handle Gulf dialect, not just Modern Standard Arabic?",
@@ -32,7 +32,7 @@ export const SERVICE_FAQS: Record<string, LocalizedFaqs> = {
       },
       {
         q: "What happens when the agent cannot answer something?",
-        a: "It hands over. You set the rules — a topic it should never attempt, a frustrated tone, an explicit request for a person — and the conversation moves to your team with the full transcript attached. Silent guessing is the failure mode we design against.",
+        a: "It hands over. You set the rules (a topic it should never attempt, a frustrated tone, an explicit request for a person) and the conversation moves to your team with the full transcript attached. Silent guessing is the failure mode we design against.",
       },
       {
         q: "Which channels can it run on?",
@@ -40,7 +40,7 @@ export const SERVICE_FAQS: Record<string, LocalizedFaqs> = {
       },
       {
         q: "How long does a chatbot project take and what does it cost?",
-        a: "Typically 2–4 weeks for a straightforward agent. A basic AI chatbot generally ranges from $5,000 to $15,000; more advanced builds with CRM integration and custom training range from $15,000 to $50,000 and up. You get a fixed scope and quote after the discovery call.",
+        a: "Typically 2 to 4 weeks for a straightforward agent. A basic AI chatbot generally ranges from $5,000 to $15,000; more advanced builds with CRM integration and custom training range from $15,000 to $50,000 and up. You get a fixed scope and quote after the discovery call.",
       },
     ],
     ar: [
@@ -71,7 +71,7 @@ export const SERVICE_FAQS: Record<string, LocalizedFaqs> = {
     en: [
       {
         q: "Which processes are worth automating first?",
-        a: "The ones that are high volume, rule-based, and currently done by a person copying data between systems — lead routing, invoice generation, approval chains, report assembly. We start with a short audit of how your team actually works and rank candidates by hours saved against build effort.",
+        a: "The ones that are high volume, rule-based, and currently done by a person copying data between systems: lead routing, invoice generation, approval chains, report assembly. We start with a short audit of how your team actually works and rank candidates by hours saved against build effort.",
       },
       {
         q: "Do you use n8n and Make, or do you build custom?",
@@ -83,7 +83,7 @@ export const SERVICE_FAQS: Record<string, LocalizedFaqs> = {
       },
       {
         q: "Will this replace people on my team?",
-        a: "That is your decision, not a promise we make. What automation reliably removes is the repetitive part — data entry, chasing, re-keying. Most teams we speak to want that capacity back for work that needs judgement, rather than a smaller headcount.",
+        a: "That is your decision, not a promise we make. What automation reliably removes is the repetitive part: data entry, chasing, re-keying. Most teams we speak to want that capacity back for work that needs judgement, rather than a smaller headcount.",
       },
       {
         q: "Can we maintain it ourselves afterwards?",
@@ -134,7 +134,7 @@ export const SERVICE_FAQS: Record<string, LocalizedFaqs> = {
       },
       {
         q: "How long does a custom AI project take?",
-        a: "Typically 6–12 weeks depending on how clean the source data is and how many systems it has to reach. Data preparation is usually the long pole, not the model work. You get a dated plan with milestones after the technical audit.",
+        a: "Typically 6 to 12 weeks depending on how clean the source data is and how many systems it has to reach. Data preparation is usually the long pole, not the model work. You get a dated plan with milestones after the technical audit.",
       },
     ],
     ar: [
@@ -165,7 +165,7 @@ export const SERVICE_FAQS: Record<string, LocalizedFaqs> = {
     en: [
       {
         q: "Which CRMs do you work with?",
-        a: "We integrate through published APIs, which covers the mainstream platforms — HubSpot, Salesforce, Zoho — as well as ERP systems and in-house databases. If a system exposes an API or a database we can reach, it can usually be connected. We confirm feasibility during the audit, before you commit.",
+        a: "We integrate through published APIs, which covers the mainstream platforms (HubSpot, Salesforce, Zoho) as well as ERP systems and in-house databases. If a system exposes an API or a database we can reach, it can usually be connected. We confirm feasibility during the audit, before you commit.",
       },
       {
         q: "Our CRM is heavily customised. Is that a problem?",
@@ -181,7 +181,7 @@ export const SERVICE_FAQS: Record<string, LocalizedFaqs> = {
       },
       {
         q: "What happens if an integration breaks after handover?",
-        a: "Every project includes a warranty period, typically 30–90 days, covering defects in what we built. After that, optional support retainers cover monitoring and fixes. Integrations also break because a third party changes their API, which is why we build alerting rather than assume silence means success.",
+        a: "Every project includes a warranty period, typically 30 to 90 days, covering defects in what we built. After that, optional support retainers cover monitoring and fixes. Integrations also break because a third party changes their API, which is why we build alerting rather than assume silence means success.",
       },
     ],
     ar: [
@@ -224,11 +224,11 @@ export const SERVICE_FAQS: Record<string, LocalizedFaqs> = {
       },
       {
         q: "How long does a mobile app take?",
-        a: "Typically 8–16 weeks depending on feature scope and how many backend systems it touches. You get a milestone plan at kickoff, with review points where you see working software rather than status reports.",
+        a: "Typically 8 to 16 weeks depending on feature scope and how many backend systems it touches. You get a milestone plan at kickoff, with review points where you see working software rather than status reports.",
       },
       {
         q: "What happens after launch?",
-        a: "A warranty period, typically 30–90 days, covers defects. After that, apps need ongoing work regardless of who built them — OS updates, SDK deprecations and store policy changes all force revisions. Optional maintenance retainers cover that.",
+        a: "A warranty period, typically 30 to 90 days, covers defects. After that, apps need ongoing work regardless of who built them: OS updates, SDK deprecations and store policy changes all force revisions. Optional maintenance retainers cover that.",
       },
     ],
     ar: [
@@ -263,7 +263,7 @@ export const SERVICE_FAQS: Record<string, LocalizedFaqs> = {
       },
       {
         q: "Can you work with our existing brand?",
-        a: "Yes. Most engagements apply an existing brand to product interfaces rather than replacing it — brand and product design are different jobs. If the brand has gaps that block the product work, such as no defined type scale or state colours, we will flag them and propose the minimum needed.",
+        a: "Yes. Most engagements apply an existing brand to product interfaces rather than replacing it. Brand and product design are different jobs. If the brand has gaps that block the product work, such as no defined type scale or state colours, we will flag them and propose the minimum needed.",
       },
       {
         q: "How is Arabic design different from translating an English interface?",
@@ -275,7 +275,7 @@ export const SERVICE_FAQS: Record<string, LocalizedFaqs> = {
       },
       {
         q: "How do you measure whether the design worked?",
-        a: "By agreeing before the work starts what should change — task completion, drop-off at a specific step, support tickets on a specific screen — and instrumenting it so the number is observable after launch. Design quality that cannot be checked against anything is just taste.",
+        a: "By agreeing before the work starts what should change (task completion, drop-off at a specific step, support tickets on a specific screen) and instrumenting it so the number is observable after launch. Design quality that cannot be checked against anything is just taste.",
       },
     ],
     ar: [
@@ -318,7 +318,7 @@ export const SERVICE_FAQS: Record<string, LocalizedFaqs> = {
       },
       {
         q: "How accurate is it for technical or branded terms?",
-        a: "Out of the box, imperfectly — product names, acronyms and industry terms are where automated dubbing usually slips. We take a glossary from you up front and review those terms specifically, because that is the difference between usable output and something that has to be redone.",
+        a: "Out of the box, imperfectly. Product names, acronyms and industry terms are where automated dubbing usually slips. We take a glossary from you up front and review those terms specifically, because that is the difference between usable output and something that has to be redone.",
       },
       {
         q: "What is the turnaround?",
@@ -408,15 +408,15 @@ export const SERVICE_FAQS: Record<string, LocalizedFaqs> = {
       },
       {
         q: "How do you decide whether AI is the right tool?",
-        a: "By checking whether the problem needs judgement over unstructured input. Rules and automation handle deterministic work more cheaply and more predictably. AI earns its cost on language, classification, extraction and summarisation — and we will tell you when a spreadsheet and a rule would do.",
+        a: "By checking whether the problem needs judgement over unstructured input. Rules and automation handle deterministic work more cheaply and more predictably. AI earns its cost on language, classification, extraction and summarisation, and we will tell you when a spreadsheet and a rule would do.",
       },
       {
         q: "Can you work with our in-house engineering team?",
-        a: "Yes. That is common — architecture review, a second opinion on a build-versus-buy decision, or specialist input on AI and automation that a generalist team has not had reason to develop. We work alongside your team rather than around it.",
+        a: "Yes. That is common: architecture review, a second opinion on a build-versus-buy decision, or specialist input on AI and automation that a generalist team has not had reason to develop. We work alongside your team rather than around it.",
       },
       {
         q: "Is the first conversation free?",
-        a: "Yes. There is a free 30–45 minute discovery call to understand what you are trying to solve and whether we are the right people for it. No commitment, and no obligation to continue.",
+        a: "Yes. There is a free 30 to 45 minute discovery call to understand what you are trying to solve and whether we are the right people for it. No commitment, and no obligation to continue.",
       },
     ],
     ar: [

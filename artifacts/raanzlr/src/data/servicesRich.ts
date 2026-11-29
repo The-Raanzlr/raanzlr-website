@@ -64,7 +64,7 @@ type RichMap = Record<string, ServiceRich>;
 const en: RichMap = {
   "ai-chatbots": {
     tagline:
-      "Multilingual AI agents that answer, qualify, and book around the clock — on the channels your customers already live in.",
+      "Multilingual AI agents that answer, qualify, and book around the clock, on the channels your customers already live in.",
     metrics: [
       { value: "AR + EN", label: "Arabic dialects and English handled by one agent" },
       { value: "3 channels", label: "WhatsApp, website chat, and Instagram DMs" },
@@ -72,24 +72,24 @@ const en: RichMap = {
     ],
     capabilities: [
       { title: "Intent & entity engine", desc: "Reads what the customer actually wants and pulls out dates, names, and products from messy, mixed-language messages." },
-      { title: "Arabic dialect handling", desc: "Understands and replies in Modern Standard, Gulf, Levantine, and Egyptian Arabic — including English code-switching mid-sentence." },
+      { title: "Arabic dialect handling", desc: "Understands and replies in Modern Standard, Gulf, Levantine, and Egyptian Arabic, including English code-switching mid-sentence." },
       { title: "Omnichannel deployment", desc: "One agent brain across WhatsApp, your website, and Instagram DMs, carrying full context between them." },
-      { title: "Lead qualification & scoring", desc: "Asks the right questions, scores intent, and flags hot leads — replacing manual triage." },
+      { title: "Lead qualification & scoring", desc: "Asks the right questions, scores intent, and flags hot leads, replacing manual triage." },
       { title: "Live appointment booking", desc: "Reads real availability and books, reschedules, or cancels inside the conversation." },
       { title: "CRM & tool actions", desc: "Pushes contacts, transcripts, and next steps straight into your CRM and helpdesk the moment a chat ends." },
       { title: "Human escalation", desc: "Detects frustration or high-value cases and hands off to a person with the full history attached." },
-      { title: "Knowledge-grounded answers", desc: "Replies from your own catalogue, pricing, and policies (RAG) — accurate, not generic guesses." },
+      { title: "Knowledge-grounded answers", desc: "Replies from your own catalogue, pricing, and policies (RAG): accurate, not generic guesses." },
     ],
     forCompanies: [
       "Capture and qualify leads 24/7 without adding headcount",
       "Cut repetitive support volume by nearly half and lower cost per interaction",
-      "Sync every conversation into your CRM automatically — no lost leads",
+      "Sync every conversation into your CRM automatically, with no lost leads",
       "Absorb seasonal spikes without scrambling to hire and train",
       "Serve Arabic and English customers natively from a single agent",
     ],
     forCustomers: [
       "Answers in seconds instead of waiting in a queue",
-      "Service on WhatsApp and Instagram — no app to download, no hold music",
+      "Service on WhatsApp and Instagram: no app to download, no hold music",
       "Replies in their own dialect, not stilted formal Arabic",
       "A smooth handoff to a real person when the question is complex",
     ],
@@ -117,7 +117,7 @@ const en: RichMap = {
 
   "workflow-automation": {
     tagline:
-      "Connect your tools and retire the copy-paste — reliable automations that run the busywork across sales, support, finance, and ops.",
+      "Connect your tools and retire the copy-paste with reliable automations that run the busywork across sales, support, finance, and ops.",
     metrics: [
       { value: "Full logs", label: "Every automated step recorded and traceable" },
       { value: "Approvals", label: "Human sign-off points built into the flow" },
@@ -159,7 +159,7 @@ const en: RichMap = {
       ],
     },
     process: [
-      { title: "Process audit", desc: "Map the manual workflows, volumes, and bottlenecks — and quantify the hours lost." },
+      { title: "Process audit", desc: "Map the manual workflows, volumes, and bottlenecks, and quantify the hours lost." },
       { title: "Prioritize & design", desc: "Rank automations by ROI vs. effort; design the flows, mappings, and error handling." },
       { title: "Build & integrate", desc: "Implement in n8n, Zapier, or Make plus custom scripts; connect APIs securely." },
       { title: "Test & validate", desc: "Run real data, edge cases, and failure scenarios; confirm retries and accuracy." },
@@ -170,7 +170,7 @@ const en: RichMap = {
 
   "ai-video-dubbing": {
     tagline:
-      "Turn one video into many languages — AI voiceovers, accurate transcripts, and timing that keep your original music, energy, and intent.",
+      "Turn one video into many languages with AI voiceovers, accurate transcripts, and timing that keep your original music, energy, and intent.",
     metrics: [
       { value: "Multi-language", label: "One source video, many target languages" },
       { value: "Voice clone", label: "Speaker voice, pacing, and emotion carried across" },
@@ -178,9 +178,9 @@ const en: RichMap = {
     ],
     capabilities: [
       { title: "Speech-to-text (ASR)", desc: "Timestamped transcription of the original audio, robust even on noisy or fast speech." },
-      { title: "Translation & adaptation", desc: "Translates and adapts idioms so the script sounds native — not literal." },
+      { title: "Translation & adaptation", desc: "Translates and adapts idioms so the script sounds native, not literal." },
       { title: "AI voice cloning", desc: "Re-voices the content and can keep the original speaker's voice identity across languages." },
-      { title: "Emotion & pacing match", desc: "Carries tone, energy, and timing from the source delivery — not flat text-to-speech." },
+      { title: "Emotion & pacing match", desc: "Carries tone, energy, and timing from the source delivery, not flat text-to-speech." },
       { title: "Lip-sync (optional)", desc: "Aligns the new audio to on-screen lip movement for face-to-camera footage." },
       { title: "Subtitles & captions", desc: "Translated SRT/VTT captions per language, burned-in or as separate files." },
       { title: "Music & SFX preserved", desc: "Separates voice from the mix and replaces only the voice, keeping your soundtrack intact." },
@@ -195,7 +195,7 @@ const en: RichMap = {
     ],
     forCustomers: [
       "Watch in their own language and dialect, not foreign audio with subtitles",
-      "A real, expressive voice — not a robotic read",
+      "A real, expressive voice, not a robotic read",
       "Higher comprehension and completion of the content",
       "Captions for sound-off viewing and accessibility",
     ],
@@ -214,7 +214,7 @@ const en: RichMap = {
     process: [
       { title: "Ingest", desc: "Send a link (YouTube, Instagram, Facebook) or upload directly; we extract the source." },
       { title: "Transcribe & separate", desc: "ASR builds a timestamped transcript; audio is split into voice vs. music/SFX." },
-      { title: "Translate & adapt", desc: "Localize the script and pick the target dialect — MSA, Gulf, Egyptian, or Levantine." },
+      { title: "Translate & adapt", desc: "Localize the script and pick the target dialect: MSA, Gulf, Egyptian, or Levantine." },
       { title: "Voice & lip-sync", desc: "Re-voice with a cloned or matched voice; align lip-sync for on-camera footage." },
       { title: "Remix & deliver", desc: "Mix the new voice back with your original soundtrack and hand over all files." },
     ],
@@ -223,14 +223,14 @@ const en: RichMap = {
 
   "web-development": {
     tagline:
-      "Marketing sites, SaaS dashboards, portals, and storefronts — engineered end to end: frontend, backend, database, SEO, AEO, and bilingual RTL.",
+      "Marketing sites, SaaS dashboards, portals, and storefronts, engineered end to end: frontend, backend, database, SEO, AEO, and bilingual RTL.",
     metrics: [
       { value: "Full stack", label: "Frontend, backend, database, hosting, and DevOps" },
       { value: "SEO + AEO", label: "Search and answer-engine structure built in" },
       { value: "AR + EN", label: "Bilingual, RTL-ready interfaces" },
     ],
     capabilities: [
-      { title: "Frontend", desc: "React / Next.js built to Core Web Vitals — fast, responsive, accessible (WCAG), and true RTL Arabic." },
+      { title: "Frontend", desc: "React / Next.js built to Core Web Vitals: fast, responsive, accessible (WCAG), and true RTL Arabic." },
       { title: "Backend", desc: "REST/GraphQL APIs, auth and SSO, and the business logic that powers dashboards and portals." },
       { title: "Database", desc: "PostgreSQL or NoSQL chosen for your data, with caching, indexing, and clean schema design." },
       { title: "SEO", desc: "Technical SEO, JSON-LD schema, sitemaps, and hreflang so Arabic and English each rank right." },
@@ -248,7 +248,7 @@ const en: RichMap = {
     ],
     forCustomers: [
       "Pages that load in under three seconds, so visitors don't bounce",
-      "A true Arabic RTL experience — not a flipped English template",
+      "A true Arabic RTL experience, not a flipped English template",
       "Equally smooth on the phones that dominate Gulf web traffic",
       "Accessible to everyone, including screen-reader and keyboard users",
     ],
@@ -276,7 +276,7 @@ const en: RichMap = {
 
   "mobile-apps": {
     tagline:
-      "Native and cross-platform iOS and Android apps for customers, field teams, and internal ops — fast, offline-ready, and store-compliant.",
+      "Native and cross-platform iOS and Android apps for customers, field teams, and internal ops: fast, offline-ready, and store-compliant.",
     metrics: [
       { value: "iOS + Android", label: "Native or one cross-platform codebase" },
       { value: "Offline-first", label: "Apps that keep working on weak connections" },
@@ -287,7 +287,7 @@ const en: RichMap = {
       { title: "Cross-platform", desc: "One React Native or Flutter codebase to both stores, which can shorten time to launch." },
       { title: "Offline-first", desc: "Local sync, caching, and conflict resolution so the app works on weak or no connectivity." },
       { title: "Push & re-engagement", desc: "Segmented, behavior-triggered notifications via FCM and APNs that bring users back." },
-      { title: "In-app payments", desc: "Apple/Google purchases plus Gulf gateways — mada, STC Pay, Tap, HyperPay, Apple Pay." },
+      { title: "In-app payments", desc: "Apple/Google purchases plus Gulf gateways: mada, STC Pay, Tap, HyperPay, Apple Pay." },
       { title: "Security & data protection", desc: "Encryption, biometric auth, and secure storage to meet GDPR and PDPL." },
       { title: "ASO & store compliance", desc: "Listing optimization and passing Apple App Review and Google Play policy." },
       { title: "Mobile CI/CD + RTL", desc: "Automated build/test/release pipelines plus full right-to-left Arabic layouts." },
@@ -300,7 +300,7 @@ const en: RichMap = {
       "Own a persistent home-screen touchpoint the web can't match",
     ],
     forCustomers: [
-      "Native speed and offline mode — it works on the metro or in the field",
+      "Native speed and offline mode, so it works on the metro or in the field",
       "Biometric login and one-tap checkout that cut friction",
       "Relevant notifications instead of generic noise",
       "Encrypted, store-vetted apps they can trust with payments",
@@ -329,7 +329,7 @@ const en: RichMap = {
 
   "custom-ai": {
     tagline:
-      "Bespoke AI built around your private knowledge — RAG, document intelligence, extraction, and guardrails that generic tools can't match.",
+      "Bespoke AI built around your private knowledge: RAG, document intelligence, extraction, and guardrails that generic tools can't match.",
     metrics: [
       { value: "RAG", label: "Answers grounded in your own documents" },
       { value: "Guardrails", label: "Safety and access rules around every model call" },
@@ -338,11 +338,11 @@ const en: RichMap = {
     capabilities: [
       { title: "RAG pipeline", desc: "Grounds answers in your own documents so the AI stops hallucinating and starts citing." },
       { title: "Document intelligence", desc: "OCR and layout parsing turn PDFs, contracts, and forms into structured data." },
-      { title: "Classification & extraction", desc: "Auto-tags documents and pulls named fields — invoice totals, clauses, IDs — cleanly." },
+      { title: "Classification & extraction", desc: "Auto-tags documents and pulls named fields (invoice totals, clauses, IDs) cleanly." },
       { title: "Embeddings & vector search", desc: "Converts knowledge into embeddings for fast, semantic retrieval." },
       { title: "Guardrails & safety", desc: "Enforces business rules and blocks prompt injection and PII leakage." },
       { title: "Data pipelines", desc: "Automated ingestion and sync keep the knowledge base current as your data changes." },
-      { title: "Domain adaptation", desc: "Tunes models — including Arabic-native — to your terminology and tone." },
+      { title: "Domain adaptation", desc: "Tunes models, including Arabic-native, to your terminology and tone." },
       { title: "Evaluation & observability", desc: "Tracks retrieval accuracy and answer faithfulness with eval harnesses and logging." },
     ],
     forCompanies: [
@@ -353,7 +353,7 @@ const en: RichMap = {
       "Deploy privately and in-region for finance, healthcare, legal, and government",
     ],
     forCustomers: [
-      "Faster outcomes — claims, approvals, and cases resolved in minutes",
+      "Faster outcomes: claims, approvals, and cases resolved in minutes",
       "Answers grounded in real policy, not generic AI guesses",
       "Sensitive data kept protected and on-policy",
       "Staff with instant context, so questions aren't repeated",
@@ -382,7 +382,7 @@ const en: RichMap = {
 
   "crm-integration": {
     tagline:
-      "Connect CRMs, ERPs, databases, and legacy tools into one observable source of truth — clean APIs, logs, retries, and documentation.",
+      "Connect CRMs, ERPs, databases, and legacy tools into one observable source of truth, with clean APIs, logs, retries, and documentation.",
     metrics: [
       { value: "Two-way sync", label: "Systems kept consistent in both directions" },
       { value: "Legacy-ready", label: "Connectors for older systems without replacing them" },
@@ -391,7 +391,7 @@ const en: RichMap = {
     capabilities: [
       { title: "REST / GraphQL APIs", desc: "Clean, documented endpoints that expose and connect your system data securely." },
       { title: "Bidirectional sync", desc: "Two-way, conflict-aware syncing keeps CRM, ERP, and database records aligned." },
-      { title: "Legacy connectors", desc: "Adapters for older or in-house systems with no modern API — file-based, SOAP, direct DB." },
+      { title: "Legacy connectors", desc: "Adapters for older or in-house systems with no modern API: file-based, SOAP, direct DB." },
       { title: "ETL / ELT pipelines", desc: "Extract, transform, and load data into warehouses and dashboards." },
       { title: "Single source of truth", desc: "A canonical data model and dedupe so one trusted record exists everywhere." },
       { title: "Observability", desc: "Pipeline logging, automatic retries, dead-letter handling, and failure alerts." },
@@ -406,7 +406,7 @@ const en: RichMap = {
       "Lay the clean-data foundation that analytics and AI require",
     ],
     forCustomers: [
-      "Staff see one complete, current record — no repeated questions",
+      "Staff see one complete, current record, with no repeated questions",
       "Orders, payments, and tickets don't silently fail between systems",
       "Faster quoting, shipping, and resolution with no manual lookups",
       "Consistent numbers because data flows from one verified source",
@@ -435,7 +435,7 @@ const en: RichMap = {
 
   "ui-ux": {
     tagline:
-      "Research-led product design — flows, wireframes, design systems, and interfaces that make complex software feel effortless.",
+      "Research-led product design: flows, wireframes, design systems, and interfaces that make complex software feel effortless.",
     metrics: [
       { value: "RTL-first", label: "Arabic layouts designed, not mirrored" },
       { value: "WCAG", label: "Accessibility checked against WCAG" },
@@ -541,7 +541,7 @@ const en: RichMap = {
 
   consulting: {
     tagline:
-      "A clear, evidence-based read on your stack — architecture, security, performance, and cost — turned into a prioritized roadmap.",
+      "A clear, evidence-based read on your stack (architecture, security, performance, and cost), turned into a prioritized roadmap.",
     metrics: [
       { value: "Audit-first", label: "Architecture, security, performance, and cloud cost reviewed" },
       { value: "Roadmap", label: "Prioritized findings you can act on" },

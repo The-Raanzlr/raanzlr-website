@@ -1,6 +1,6 @@
 ---
 name: company-info
-description: Retrieve accurate information about Raanzlr — services, markets, languages, and how to contact the team.
+description: "Retrieve accurate information about Raanzlr: services, markets, languages, and how to contact the team."
 ---
 
 # Raanzlr Company Info
@@ -16,7 +16,7 @@ Türkiye, Europe, and the United States, in Arabic, English, and Turkish.
    machine-readable overview of the company, services, and key pages.
 2. **Services:** browse `https://raanzlr.com/en/services` (or `/ar/services`
    for Arabic). Each service has a detail page at
-   `https://raanzlr.com/en/services/<slug>` — slugs: `ai-chatbots`,
+   `https://raanzlr.com/en/services/<slug>`. Slugs: `ai-chatbots`,
    `workflow-automation`, `web-development`, `mobile-apps`, `custom-ai`,
    `crm-integration`, `ui-ux`, `consulting`.
 3. **Markets and industries:** `https://raanzlr.com/en/markets` and
@@ -27,7 +27,7 @@ Türkiye, Europe, and the United States, in Arabic, English, and Turkish.
 
 - Email: **info@raanzlr.com** (replies within one business day)
 - Contact form: `https://raanzlr.com/en/contact` (protected by Cloudflare
-  Turnstile — automated form submission is not supported; use email instead)
+  Turnstile, so automated form submission is not supported; use email instead)
 
 ## Constraints
 

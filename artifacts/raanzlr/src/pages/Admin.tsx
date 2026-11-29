@@ -1345,7 +1345,7 @@ function PostCard({
                   alert(`Newsletter sent.\nRecipients: ${data.total ?? 0}\nDelivered: ${data.sent ?? 0}\nFailed: ${data.failed ?? 0}${data.message ? "\n" + data.message : ""}`);
                 } else if (res.status === 401) {
                   localStorage.removeItem("raanzlr_newsletter_token");
-                  alert("Unauthorized — wrong newsletter token. It has been cleared; click Send again to re-enter it.");
+                  alert("Unauthorized: wrong newsletter token. It has been cleared; click Send again to re-enter it.");
                 } else {
                   alert(`Could not send: ${data.error || res.status}`);
                 }
@@ -1662,9 +1662,9 @@ function SubscribersTab() {
             <tbody>
               {subscribers.map((s, i) => (
                 <tr key={s.email + i} className="border-b border-foreground/5 hover:bg-foreground/[0.02] transition-colors">
-                  <td className="px-4 py-3 text-foreground/80">{s.name || "—"}</td>
+                  <td className="px-4 py-3 text-foreground/80">{s.name || "-"}</td>
                   <td className="px-4 py-3 text-foreground/60">{s.email}</td>
-                  <td className="px-4 py-3 text-foreground/50">{s.country || "—"}</td>
+                  <td className="px-4 py-3 text-foreground/50">{s.country || "-"}</td>
                   <td className="px-4 py-3">
                     <span className={`text-[10px] rounded-full px-2 py-0.5 border ${s.status === "active" || !s.status ? "text-emerald-300 bg-emerald-400/10 border-emerald-400/20" : "text-foreground/40 bg-foreground/5 border-foreground/10"}`}>
                       {s.status || "active"}
@@ -1697,7 +1697,7 @@ export default function Admin() {
   if (!authed) {
     return (
       <>
-        <SEO title="Admin — Raanzlr" path="/admin" noIndex />
+        <SEO title="Admin | Raanzlr" path="/admin" noIndex />
         <LoginScreen onLogin={() => setAuthed(true)} />
       </>
     );
@@ -1705,7 +1705,7 @@ export default function Admin() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SEO title="Admin — Raanzlr" path="/admin" noIndex />
+      <SEO title="Admin | Raanzlr" path="/admin" noIndex />
       {/* Top bar */}
       <div className="border-b border-foreground/8 bg-background sticky top-0 z-40">
         <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">

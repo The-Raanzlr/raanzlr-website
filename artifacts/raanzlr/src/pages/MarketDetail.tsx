@@ -1,54 +1,122 @@
 import React from "react";
 import { useParams } from "react-router-dom";
-import { Navigate, Link } from "../components/LocalizedLink";
-import { motion } from "framer-motion";
-import { 
-  Globe2, TrendingUp, Building2, Zap, ArrowRight, 
-  CheckCircle2, MapPin, Phone, Mail, ArrowLeft, ChevronDown 
-} from "lucide-react";
+import { Headphones, LayoutDashboard, MapPin, MessageCircle, Receipt } from "lucide-react";
+import { Navigate } from "../components/LocalizedLink";
 import { useLang } from "../contexts/LanguageContext";
-import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
-import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
-import Heartbeat from "../components/Heartbeat";
 import SEO from "../components/SEO";
-import AnswerBlock from "../components/AnswerBlock";
+import MarketFlag from "../components/site/MarketFlag";
+import Words from "../components/motion/Words";
+import ScrubText from "../components/home/ScrubText";
+import type { SchematicSpec } from "../components/home/Schematic";
+import PageHero from "../components/site/PageHero";
+import PageSheet from "../components/site/PageSheet";
+import SectionHead from "../components/site/SectionHead";
+import RevealImage from "../components/site/RevealImage";
+import SchematicPicture from "../components/site/SchematicPicture";
+import PinnedSequence from "../components/site/PinnedSequence";
+import PictureStage from "../components/site/PictureStage";
+import ClosingBand from "../components/site/ClosingBand";
+import Drift from "../components/site/Drift";
+import Rise from "../components/site/Rise";
+import {
+  ArrowLink,
+  BackLink,
+  FaqSection,
+  NumberedCell,
+  PicturePanel,
+  Pill,
+  StepDial,
+  TickList,
+} from "../components/site/IndustryParts";
 import { marketServiceSchema, faqPageSchema, MARKET_COUNTRY_CODES } from "../lib/pageSchema";
-import FlagImage from "../components/FlagImage";
 import { MARKET_DETAILS } from "../data/markets";
+
+/**
+ * Market detail page.
+ *
+ * Section by section:
+ *   hero        the market picture, the flag and region, the title, the
+ *               description, the actions, and the cities at the foot
+ *   answer      (markets that define one) the answer-first block: a real
+ *               heading and a plain paragraph, beside a drawing of the answer
+ *   why         the market picture holds, with the flag on it, while the
+ *               reasons and the advantages scroll past
+ *   services    numbered panels, the middle column drifting against the scroll
+ *   industries  the sectors, as chips
+ *   use cases   a pinned stage: a ring fills by one share per use case
+ *   why us      a dark panel, the picture drifting behind the reasons
+ *   questions   the FAQ, every answer in the HTML
+ *   close       the closing band
+ */
+
+/**
+ * What the answer block names: customer and support messages go in; the CRM,
+ * billing and a dashboard are kept up to date.
+ */
+const ANSWER_SPEC: SchematicSpec = {
+  width: 320,
+  height: 200,
+  nodes: [
+    { id: "customer", x: 44, y: 52, icon: MessageCircle },
+    { id: "support", x: 44, y: 148, icon: Headphones },
+    { id: "core", x: 160, y: 100, kind: "emblem" },
+    { id: "crm", x: 276, y: 38, text: "CRM", w: 60, h: 38 },
+    { id: "billing", x: 276, y: 100, icon: Receipt, w: 60, h: 38 },
+    { id: "board", x: 276, y: 162, icon: LayoutDashboard, w: 60, h: 38, kind: "signal" },
+  ],
+  wires: [
+    { from: "customer", to: "core" },
+    { from: "support", to: "core" },
+    { from: "core", to: "crm" },
+    { from: "core", to: "billing" },
+    { from: "core", to: "board" },
+  ],
+};
 
 export default function MarketDetail() {
   const { slug } = useParams<{ slug: string }>();
-  const { isAr, localizedPath } = useLang();
-  
-  const market = MARKET_DETAILS.find(m => m.slug === slug);
-  
+  const { isAr } = useLang();
+
+  const market = MARKET_DETAILS.find((m) => m.slug === slug);
+
   if (!market) {
     return <Navigate to="/markets" replace />;
   }
 
   const content = isAr ? market.ar : market.en;
 
-  // Answer-first block for AEO — only the markets that define one (currently the
+  // Answer-first block for AEO: only the markets that define one (currently the
   // North America pages). `in` narrows the union so no shared type is needed.
   const answerBlock =
     "answerBlock" in content
       ? (content.answerBlock as { q: string; a: string })
       : null;
 
-  // Most markets take the generic "<name> — Market — Raanzlr" title; the North
+  // Most markets take the generic "<name> | Market | Raanzlr" title; the North
   // America records ship a purpose-written `seoTitle` for commercial intent.
   const enTitle =
     "seoTitle" in market.en
       ? (market.en.seoTitle as string)
-      : `${market.en.name} — Market — Raanzlr`;
+      : `${market.en.name} | Market | Raanzlr`;
   const arTitle =
     "seoTitle" in market.ar
       ? (market.ar.seoTitle as string)
-      : `${market.ar.name} — سوق — Raanzlr`;
+      : `${market.ar.name} | سوق | Raanzlr`;
+
+  // Some markets ship without a picture of their own (their work is remote
+  // only); those take the world picture instead of requesting a missing file.
+  const picture = market.heroImage
+    ? { src: market.heroImage, width: 1600, height: 893 }
+    : { src: "/about-hero-global.webp", width: 2000, height: 848 };
+
+  const flagAlt = `${content.name} flag`;
+  const primaryLabel = isAr ? "تواصل معنا" : "Get Started";
+  const secondaryLabel = isAr ? "تواصل معنا" : "Get in Touch";
+  const [whyLead, ...whyRest] = content.whyParagraphs;
 
   return (
-    <div className="relative">
+    <div data-testid="market-detail-page" className="relative isolate bg-canvas text-ink">
       <SEO
         title={enTitle}
         titleAr={arTitle}
@@ -64,8 +132,8 @@ export default function MarketDetail() {
             locale: isAr ? "ar" : "en",
             path: `/markets/${slug}`,
             serviceName: isAr
-              ? `الذكاء الاصطناعي والأتمتة وتطوير البرمجيات — ${market.ar.name}`
-              : `AI automation & custom software development — ${market.en.name}`,
+              ? `الذكاء الاصطناعي والأتمتة وتطوير البرمجيات (${market.ar.name})`
+              : `AI automation & custom software development (${market.en.name})`,
             description: isAr ? market.ar.metaDescription : market.en.metaDescription,
             countryCode: MARKET_COUNTRY_CODES[slug ?? ""] ?? null,
             areaName: isAr ? market.ar.name : market.en.name,
@@ -78,376 +146,214 @@ export default function MarketDetail() {
         ]}
       />
 
-      {/* Hero Section */}
-      <section className="relative min-h-[70vh] flex items-center overflow-hidden pt-28 sm:pt-32">
-        <div className="absolute inset-0">
-          {/* Some markets ship without a hero photo — the grid + noise + glow
-              layers below still read as a designed hero, so guard the <img>
-              rather than request a missing file. */}
-          {market.heroImage && (
-            <img
-              src={market.heroImage}
-              alt={content.name}
-              loading="eager"
-              fetchPriority="high"
-              className="w-full h-full object-cover opacity-40"
-            />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-b from-background/25 via-background/50 to-background dark:from-background/70 dark:via-background/85" />
-        </div>
-        <div className="absolute inset-0 bg-grid opacity-30" />
-        <div className="noise absolute inset-0" />
-        <div className="absolute -top-20 right-1/4 h-[500px] w-[500px] rounded-full bg-cyan-400/10 blur-[120px]" />
+      <PageHero
+        title={content.heroTitle}
+        lead={content.heroDescription}
+        image={picture.src}
+        imageWidth={picture.width}
+        imageHeight={picture.height}
+        above={
+          <>
+            <BackLink to="/markets">{isAr ? "العودة إلى الأسواق" : "Back to Markets"}</BackLink>
+            <span className="inline-flex items-center gap-3">
+              <MarketFlag
+                code={market.code}
+                alt={flagAlt}
+                eager
+                className="h-10 w-[3.75rem] flex-none rounded-md border border-rule-strong"
+              />
+              <Pill>{content.region}</Pill>
+            </span>
+          </>
+        }
+        foot={
+          <p className="flex items-start gap-2.5 border-t border-rule pt-4 text-[0.9375rem] text-ink-2">
+            <MapPin aria-hidden className="mt-0.5 h-4 w-4 flex-none text-signal-text" />
+            <span>{content.cities}</span>
+          </p>
+        }
+      >
+        <MagneticButton to="/contact" ctaLocation="market_hero">
+          {primaryLabel}
+        </MagneticButton>
+        {/* In Arabic both labels are the same words, so one button is enough. */}
+        {secondaryLabel !== primaryLabel ? (
+          <MagneticButton to="/contact" variant="ghost">
+            {secondaryLabel}
+          </MagneticButton>
+        ) : null}
+      </PageHero>
 
-        <div className="relative mx-auto max-w-7xl px-6 lg:px-8 w-full py-16 sm:py-20">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Link
-              to={localizedPath("/markets")}
-              className="inline-flex items-center gap-2 text-xs font-mono-accent uppercase tracking-[0.18em] text-foreground/50 hover:text-cyan-300 transition-colors mb-6"
-            >
-              <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
-              {isAr ? "العودة إلى الأسواق" : "Back to Markets"}
-            </Link>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300"
-          >
-            <Globe2 className="h-3.5 w-3.5" /> 
-            {content.region}
-          </motion.div>
-
-          <div className="mt-6 flex items-center gap-5">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.85, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative shrink-0 self-center"
-            >
-              <div className="absolute -inset-3 rounded-2xl bg-cyan-400/15 blur-xl" aria-hidden />
-              <div className="relative h-14 w-[5.25rem] sm:h-[4.5rem] sm:w-[6.75rem] rounded-xl overflow-hidden border border-foreground/15 ring-1 ring-cyan-400/30 shadow-[0_10px_35px_rgba(0,240,255,0.18)]">
-                <FlagImage code={market.code} alt={`${content.name} flag`} className="h-full w-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/25 via-transparent to-white/10 pointer-events-none" aria-hidden />
+      <PageSheet>
+        {/* ANSWER: a real heading and a standalone answer paragraph in the
+            prerendered DOM (ScrubText writes an ordinary paragraph and only
+            starts filling it word by word after mount), beside its drawing. */}
+        {answerBlock ? (
+          <section className="pt-[calc(var(--section-gap)*0.62)]">
+            <div className="shell lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-8">
+              <div className="lg:col-span-6">
+                <Words as="h2" className="t-section" text={answerBlock.q} />
+                <ScrubText className="t-lead mt-6 max-w-[38rem] text-ink" text={answerBlock.a} />
               </div>
-            </motion.div>
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.25 }}
-              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-tighter text-chrome"
-            >
-              {content.heroTitle}
-            </motion.h1>
-          </div>
+              <SchematicPicture
+                src="/services/workflow-automation.webp"
+                spec={ANSWER_SPEC}
+                flip={isAr}
+                from="end"
+                className="mt-10 aspect-[5/4] w-full lg:col-span-5 lg:col-start-8 lg:mt-0"
+              />
+            </div>
+          </section>
+        ) : null}
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            className="mt-6 flex items-center gap-2 text-foreground/50"
-          >
-            <MapPin className="h-4 w-4 text-cyan-400" />
-            <span className="text-sm">{content.cities}</span>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.45 }}
-            className="mt-6 max-w-3xl text-base md:text-lg text-foreground/65 leading-relaxed"
-          >
-            {content.heroDescription}
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.55 }}
-            className="mt-10 flex flex-wrap gap-4"
-          >
-            <MagneticButton to="/contact" ctaLocation="market_hero">
-              {isAr ? "تواصل معنا" : "Get Started"}
-            </MagneticButton>
-            <MagneticButton to="/contact" variant="ghost">
-              {isAr ? "تواصل معنا" : "Get in Touch"}
-            </MagneticButton>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.7 }}
-            className="mt-10"
-          >
-            <Heartbeat className="w-48 h-8" />
-          </motion.div>
-        </div>
-      </section>
-
-      <PulseDivider />
-
-      {answerBlock && (
-        <section className="relative py-14 sm:py-16">
-          <div className="mx-auto max-w-7xl px-6 lg:px-8">
-            <AnswerBlock question={answerBlock.q} answer={answerBlock.a} />
+        {/* WHY THIS MARKET: the picture holds while the reasons scroll. */}
+        <section
+          className={`pb-[var(--section-gap)] ${
+            answerBlock ? "pt-[var(--section-gap)]" : "pt-[calc(var(--section-gap)*0.62)]"
+          }`}
+        >
+          <div className="shell lg:grid lg:grid-cols-12 lg:gap-x-8">
+            <div className="lg:col-span-5">
+              <div className="lg:sticky lg:top-28">
+                <RevealImage
+                  src={picture.src}
+                  width={picture.width}
+                  height={picture.height}
+                  dark
+                  from="start"
+                  className="aspect-[4/3] w-full lg:aspect-[4/5] lg:max-h-[74svh]"
+                >
+                  <div
+                    aria-hidden
+                    className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-canvas via-canvas/75 to-transparent p-6 pt-24"
+                  >
+                    <MarketFlag
+                      code={market.code}
+                      alt=""
+                      className="h-11 w-[4.125rem] rounded-md border border-rule-strong object-cover"
+                    />
+                    <p className="t-title mt-4">{content.name}</p>
+                    <p className="mt-1.5 text-[0.9375rem] text-ink-2">{content.cities}</p>
+                  </div>
+                </RevealImage>
+              </div>
+            </div>
+            <div className="mt-10 lg:col-span-6 lg:col-start-7 lg:mt-0">
+              <Words as="h2" className="t-section" text={content.whyTitle} />
+              {whyLead ? <ScrubText className="t-statement mt-8" text={whyLead} /> : null}
+              {whyRest.map((para, i) => (
+                <Rise as="p" key={i} className="t-body mt-6 text-[1.0625rem]">
+                  {para}
+                </Rise>
+              ))}
+              <Words
+                as="h3"
+                className="t-title mt-14 lg:text-[2rem]"
+                text={isAr ? "مزايا رئيسية" : "Key Advantages"}
+              />
+              <TickList className="mt-6" items={content.keyAdvantages} />
+            </div>
           </div>
         </section>
-      )}
 
-      {/* Why This Market */}
-      <section className="relative py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal>
-            <div className="grid lg:grid-cols-12 gap-12">
-              <div className="lg:col-span-7">
-                <div className="text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300/90 mb-4">
-                  {isAr ? "// لماذا هذا السوق" : "// Why This Market"}
-                </div>
-                <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-chrome mb-6">
-                  {content.whyTitle}
-                </h2>
-                <div className="space-y-4 text-foreground/70 leading-relaxed">
-                  {content.whyParagraphs.map((para, i) => (
-                    <p key={i}>{para}</p>
-                  ))}
-                </div>
-              </div>
+        {/* SERVICES: numbered panels; the middle column drifts against the scroll. */}
+        <section className="section-pad border-t border-rule bg-paper-2/50">
+          <div className="shell">
+            <SectionHead
+              title={content.servicesTitle}
+              link={{ to: "/services", label: isAr ? "عرض جميع الخدمات" : "View All Services" }}
+            />
+            <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+              {content.services.map((service, i) => (
+                <li key={i}>
+                  <Drift distance={i % 3 === 1 ? 28 : 0} className="h-full">
+                    <NumberedCell as="div" variant="panel" index={i} title={service.title} delay={(i % 3) * 0.08}>
+                      {service.description}
+                    </NumberedCell>
+                  </Drift>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
-              <div className="lg:col-span-5">
-                <div className="relative overflow-hidden rounded-2xl border border-cyan-400/20 bg-gradient-to-b from-cyan-500/[0.06] to-transparent p-8">
-                  <div className="absolute inset-0 bg-grid opacity-20" />
-                  <div className="relative">
-                    <div className="text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300 mb-6">
-                      {isAr ? "// مزايا رئيسية" : "// Key Advantages"}
-                    </div>
-                    <ul className="space-y-4">
-                      {content.keyAdvantages.map((adv, i) => (
-                        <li key={i} className="flex items-start gap-3">
-                          <CheckCircle2 className="h-5 w-5 text-cyan-400 shrink-0 mt-0.5" />
-                          <span className="text-sm text-foreground/80">{adv}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
+        {/* INDUSTRIES: the sectors, as chips. */}
+        <section className="border-t border-rule py-[calc(var(--section-gap)*0.62)]">
+          <div className="shell lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-8">
+            <div className="lg:col-span-4">
+              <Words as="h2" className="t-section" text={content.industriesTitle} />
+              <Rise className="mt-6" delay={0.2}>
+                <ArrowLink to="/industries">{isAr ? "عرض جميع القطاعات" : "Explore All Industries"}</ArrowLink>
+              </Rise>
             </div>
-          </Reveal>
-        </div>
-      </section>
+            <ul className="mt-8 flex flex-wrap gap-2.5 lg:col-span-8 lg:mt-2">
+              {content.industries.map((industry, i) => (
+                <Rise as="li" key={i} delay={i * 0.04} y={10}>
+                  <span className="inline-flex min-h-11 items-center rounded-full border border-rule-strong bg-paper-2/70 px-5 text-[0.9375rem] font-medium text-ink-2 hover:border-signal hover:text-ink">
+                    {industry}
+                  </span>
+                </Rise>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-      {/* Services for This Market */}
-      <section className="relative py-20 sm:py-24 bg-foreground/[0.01]">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal>
-            <div className="text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300/90 mb-4">
-              {isAr ? "// الخدمات" : "// Services"}
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-chrome mb-12">
-              {content.servicesTitle}
-            </h2>
-          </Reveal>
+        {/* USE CASES: a pinned stage counts them as they scroll by. */}
+        <section className="border-t border-rule bg-paper-2/50 pb-[var(--section-gap)] pt-[var(--section-gap)] lg:pb-0">
+          <div className="shell">
+            <SectionHead title={content.useCasesTitle} lead={content.useCasesIntro || undefined} />
+            <PinnedSequence
+              className="mt-6 lg:mt-0"
+              items={content.useCases}
+              panelClassName="lg:min-h-[50svh]"
+              stage={(active) => (
+                <PictureStage pictures={[picture.src]} active={active} total={0}>
+                  <StepDial count={content.useCases.length} active={active} flip={isAr} />
+                  <MarketFlag
+                    code={market.code}
+                    alt=""
+                    className="absolute start-6 top-6 h-9 w-[3.375rem] rounded-[5px] border border-rule-strong object-cover"
+                  />
+                </PictureStage>
+              )}
+            >
+              {(useCase, i) => (
+                <>
+                  <span aria-hidden className="t-data text-signal-text">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="t-title mt-3 lg:text-[2rem]">{useCase.title}</h3>
+                  <p className="t-body mt-4 max-w-[30rem] text-[1.0625rem]">{useCase.description}</p>
+                </>
+              )}
+            </PinnedSequence>
+          </div>
+        </section>
 
-          <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {content.services.map((service, i) => (
-              <StaggerItem key={i}>
-                <div className="group relative overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/[0.02] hover:border-cyan-400/30 transition-colors p-6 h-full">
-                  <div className="shimmer-layer absolute inset-0 pointer-events-none" />
-                  <div className="h-10 w-10 rounded-xl border border-cyan-400/30 bg-cyan-400/5 flex items-center justify-center mb-4">
-                    <Zap className="h-5 w-5 text-cyan-300" />
-                  </div>
-                  <h3 className="font-display text-lg font-semibold text-foreground mb-2">
-                    {service.title}
-                  </h3>
-                  <p className="text-sm text-foreground/60 leading-relaxed">
-                    {service.description}
-                  </p>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-
-          <Reveal delay={0.3}>
-            <div className="mt-10 text-center">
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-2 text-sm font-mono-accent uppercase tracking-[0.18em] text-cyan-300 hover:text-foreground transition-colors"
+        {/* WHY RAANZLR: a dark panel, the picture drifting behind the reasons. */}
+        <section className="section-pad border-t border-rule">
+          <div className="shell">
+            <Rise>
+              <PicturePanel
+                src={picture.src}
+                width={picture.width}
+                height={picture.height}
+                className="p-7 sm:p-10 lg:p-14"
               >
-                {isAr ? "عرض جميع الخدمات" : "View All Services"}
-                <ArrowRight className="h-4 w-4 rtl:rotate-180" />
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+                <Words as="h2" className="t-section max-w-[46rem]" text={content.whyRaanzlrTitle} />
+                <TickList className="mt-10" columns={3} items={content.whyRaanzlr} />
+              </PicturePanel>
+            </Rise>
+          </div>
+        </section>
 
-      {/* Industries We Serve */}
-      <section className="relative py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal>
-            <div className="text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300/90 mb-4">
-              {isAr ? "// القطاعات" : "// Industries"}
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-chrome mb-12">
-              {content.industriesTitle}
-            </h2>
-          </Reveal>
+        {/* QUESTIONS */}
+        <FaqSection title={content.faqTitle} faqs={content.faqs} className="bg-paper-2/50" />
 
-          <Stagger className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {content.industries.map((industry, i) => (
-              <StaggerItem key={i}>
-                <div className="group relative overflow-hidden rounded-xl border border-foreground/10 bg-foreground/[0.02] hover:border-cyan-400/25 transition-colors p-5 text-center">
-                  <div className="shimmer-layer absolute inset-0 pointer-events-none" />
-                  <Building2 className="h-6 w-6 text-cyan-400/70 mx-auto mb-3" />
-                  <div className="text-sm font-medium text-foreground/90">{industry}</div>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-
-          <Reveal delay={0.3}>
-            <div className="mt-10 text-center">
-              <Link
-                to="/industries"
-                className="inline-flex items-center gap-2 text-sm font-mono-accent uppercase tracking-[0.18em] text-cyan-300 hover:text-foreground transition-colors"
-              >
-                {isAr ? "عرض جميع القطاعات" : "Explore All Industries"}
-                <ArrowRight className="h-4 w-4 rtl:rotate-180" />
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Use Cases */}
-      <section className="relative py-20 sm:py-24 bg-foreground/[0.01]">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal>
-            <div className="text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300/90 mb-4">
-              {isAr ? "// حالات استخدام" : "// Use Cases"}
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-chrome mb-6">
-              {content.useCasesTitle}
-            </h2>
-            <p className="text-foreground/60 max-w-3xl mb-12">{content.useCasesIntro}</p>
-          </Reveal>
-
-          <Stagger className="grid md:grid-cols-2 gap-6">
-            {content.useCases.map((useCase, i) => (
-              <StaggerItem key={i}>
-                <div className="relative overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-6 h-full">
-                  <div className="shimmer-layer absolute inset-0 pointer-events-none" />
-                  <div className="flex items-start gap-4">
-                    <div className="h-10 w-10 rounded-xl border border-cyan-400/30 bg-cyan-400/5 flex items-center justify-center shrink-0">
-                      <span className="text-cyan-300 font-mono-accent text-sm">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="font-display text-lg font-semibold text-foreground mb-2">
-                        {useCase.title}
-                      </h3>
-                      <p className="text-sm text-foreground/60 leading-relaxed">
-                        {useCase.description}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
-      </section>
-
-      {/* Why Raanzlr */}
-      <section className="relative py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <Reveal>
-            <div className="relative overflow-hidden rounded-3xl border border-cyan-400/20 bg-gradient-to-b from-cyan-500/[0.06] to-transparent p-10 sm:p-14">
-              <div className="absolute inset-0 bg-grid opacity-20" />
-              <div className="relative">
-                <div className="text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300 mb-4">
-                  {isAr ? "// لماذا Raanzlr" : "// Why Raanzlr"}
-                </div>
-                <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-6">
-                  {content.whyRaanzlrTitle}
-                </h2>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
-                  {content.whyRaanzlr.map((reason, i) => (
-                    <div key={i} className="flex items-start gap-3">
-                      <CheckCircle2 className="h-5 w-5 text-cyan-400 shrink-0 mt-0.5" />
-                      <span className="text-sm text-foreground/80">{reason}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section className="relative py-20 sm:py-24 bg-foreground/[0.01]">
-        <div className="mx-auto max-w-4xl px-6 lg:px-8">
-          <Reveal>
-            <div className="text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300/90 mb-4">
-              {isAr ? "// أسئلة شائعة" : "// FAQ"}
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-chrome mb-12">
-              {content.faqTitle}
-            </h2>
-          </Reveal>
-
-          <Stagger className="space-y-4">
-            {content.faqs.map((faq, i) => (
-              <StaggerItem key={i}>
-                <details className="group relative overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/[0.02] hover:border-cyan-400/30 transition-colors">
-                  <summary className="relative px-6 py-5 cursor-pointer list-none flex items-start justify-between gap-4">
-                    <span className="font-display text-base sm:text-lg font-semibold text-foreground pr-4">
-                      {faq.q}
-                    </span>
-                    <ChevronDown className="h-5 w-5 text-cyan-300 shrink-0 transition-transform duration-200 group-open:rotate-180" />
-                  </summary>
-                  <div className="px-6 pb-5 text-foreground/70 leading-relaxed text-sm">
-                    {faq.a}
-                  </div>
-                </details>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="relative py-20 sm:py-28">
-        <div className="mx-auto max-w-5xl px-6 lg:px-8">
-          <Reveal>
-            <div className="relative overflow-hidden rounded-3xl border border-cyan-400/20 bg-gradient-to-b from-cyan-500/[0.06] to-transparent p-8 sm:p-12 text-center">
-              <div className="absolute inset-0 bg-grid opacity-30" />
-              <div className="relative">
-                <Heartbeat className="w-40 h-8 mx-auto mb-6" />
-                <h3 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-chrome">
-                  {content.ctaTitle}
-                </h3>
-                <p className="mt-4 text-foreground/60 max-w-xl mx-auto">
-                  {content.ctaDescription}
-                </p>
-                <div className="mt-8 flex justify-center gap-4 flex-wrap">
-                  <MagneticButton to="/contact">
-                    {isAr ? "تواصل معنا الآن" : "Contact Us Now"}
-                  </MagneticButton>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+        <ClosingBand title={content.ctaTitle} text={content.ctaDescription}>
+          <MagneticButton to="/contact">{isAr ? "تواصل معنا الآن" : "Contact Us Now"}</MagneticButton>
+        </ClosingBand>
+      </PageSheet>
     </div>
   );
 }

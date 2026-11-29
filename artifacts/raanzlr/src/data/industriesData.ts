@@ -42,7 +42,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
       overviewTitle: "Banking on Intelligence",
       overviewParagraphs: [
         "The GCC financial sector is moving quickly on digital service. Banks and finance teams are looking at generative AI for customer service, onboarding checks, and internal operations, and the open question is how to deploy it safely under local regulation.",
-        "From SAMA's Open Banking Framework to CBUAE's AI guidelines, regulators across the region are not just permitting AI adoption—they're actively encouraging it. Banks that master AI-driven compliance monitoring, fraud detection, and customer engagement will define the next era of financial services in the Middle East.",
+        "From SAMA's Open Banking Framework to CBUAE's AI guidelines, regulators across the region are not just permitting AI adoption. They're actively encouraging it. Banks that master AI-driven compliance monitoring, fraud detection, and customer engagement will define the next era of financial services in the Middle East.",
         "Our solutions are purpose-built for GCC banks: Arabic-first chatbots that understand Gulf dialects, KYC automation compliant with PDPL and UAE data laws, and fraud detection systems tuned to regional transaction patterns."
       ],
       keyAdvantages: [
@@ -73,7 +73,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "AI Credit Scoring",
-          description: "Alternative data-driven lending decisions using transaction patterns, utility payments, and behavioral signals—critical for financial inclusion in expat-heavy markets."
+          description: "Alternative data-driven lending decisions using transaction patterns, utility payments, and behavioral signals. Critical for financial inclusion in expat-heavy markets."
         },
         {
           title: "Legacy System Integration",
@@ -101,7 +101,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "SME Lending Automation",
-          description: "Alternative credit scoring for small businesses using transaction data, invoice patterns, and digital footprint—enabling instant loan decisions for underserved segments."
+          description: "Alternative credit scoring for small businesses using transaction data, invoice patterns, and digital footprint, enabling instant loan decisions for underserved segments."
         }
       ],
       whyRaanzlrTitle: "Why GCC Banks Choose Raanzlr",
@@ -124,7 +124,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
           a: "Yes. We use an API-first middleware approach that layers AI capabilities on top of legacy platforms like Temenos, Oracle FLEXCUBE, and Finacle without requiring core system replacement. Timelines depend on scope, the state of the source systems, and approval cycles; we give a dated estimate after a technical audit."
         },
         {
-          q: "How does your AI handle Arabic dialects—Gulf Arabic vs. Modern Standard Arabic?",
+          q: "How does your AI handle Arabic dialects: Gulf Arabic vs. Modern Standard Arabic?",
           a: "Our models are fine-tuned on GCC-specific datasets including Saudi, Emirati, and Kuwaiti dialects. They are tuned for colloquial banking vocabulary rather than relying on a generic Arabic NLP model."
         },
         {
@@ -274,7 +274,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "WhatsApp Shopping Assistant",
-          description: "Conversational AI on WhatsApp handling product inquiries, order placement, tracking, and returns in Arabic and English—the dominant channel for GCC online shopping."
+          description: "Conversational AI on WhatsApp handling product inquiries, order placement, tracking, and returns in Arabic and English, the dominant channel for GCC online shopping."
         },
         {
           title: "Automated Order Tracking",
@@ -282,7 +282,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "Dynamic Pricing Optimization",
-          description: "AI algorithms adjusting prices based on demand, competition, inventory levels, and customer segments—maximizing revenue while maintaining competitiveness."
+          description: "AI algorithms adjusting prices based on demand, competition, inventory levels, and customer segments, maximizing revenue while maintaining competitiveness."
         },
         {
           title: "Visual Search & Product Discovery",
@@ -298,7 +298,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "Ramadan Demand Forecasting",
-          description: "AI models predicting category-specific demand spikes during Ramadan, Eid, and other cultural events—ensuring optimal inventory positioning across dates, sweets, clothing, and electronics categories."
+          description: "AI models predicting category-specific demand spikes during Ramadan, Eid, and other cultural events, ensuring optimal inventory positioning across dates, sweets, clothing, and electronics categories."
         },
         {
           title: "Personalized Email & Push Campaigns",
@@ -306,7 +306,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "Returns & Exchange Automation",
-          description: "Intelligent returns processing with automated eligibility checking, refund calculation, and reverse logistics coordination—critical for high return rates in fashion and electronics."
+          description: "Intelligent returns processing with automated eligibility checking, refund calculation, and reverse logistics coordination. Critical for high return rates in fashion and electronics."
         },
         {
           title: "Delivery Route Optimization",
@@ -546,7 +546,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
           a: "Absolutely. We implement data residency within Saudi Arabia and UAE, encrypt all PHI, maintain comprehensive audit trails, and follow consent management protocols aligned with PDPL and UAE Federal Data Law requirements."
         },
         {
-          q: "How does AI handle sensitive clinical decisions—what if it makes a mistake?",
+          q: "How does AI handle sensitive clinical decisions? What if it makes a mistake?",
           a: "Our AI operates in advisory mode with human-in-the-loop design. Clinical decisions always require physician review. The system flags confidence levels and escalates edge cases automatically, maintaining full audit logs for accountability."
         }
       ],
@@ -670,7 +670,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
       overviewParagraphs: [
         "The GCC education sector is going through rapid digital transformation. Governments and institutions are investing in AI for teaching, assessment, and student support, and the need for Arabic-first educational technology is clear.",
         "From Saudi Vision 2030's Human Capital Development Program targeting education quality improvements to UAE's mandatory AI curriculum across all K-12 grades, governments are investing billions in education digitization. Institutions that master adaptive learning, AI tutoring, and automated grading will deliver better outcomes at scale.",
-        "Our solutions are designed for GCC education providers: Arabic-English bilingual AI tutors, adaptive learning platforms tuned to regional curricula, and automated grading systems handling both languages—addressing the critical need for Arabic-first educational technology."
+        "Our solutions are designed for GCC education providers: Arabic-English bilingual AI tutors, adaptive learning platforms tuned to regional curricula, and automated grading systems handling both languages, addressing the critical need for Arabic-first educational technology."
       ],
       keyAdvantages: [
         "Automated first-pass grading of routine assignments, with teacher review",
@@ -684,7 +684,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
       services: [
         {
           title: "Adaptive Learning Platforms",
-          description: "AI systems that adjust difficulty and topic sequence based on each student's real-time performance—used by Saudi Aramco training centers and leading GCC universities for technical upskilling."
+          description: "AI systems that adjust difficulty and topic sequence based on each student's real-time performance, used by Saudi Aramco training centers and leading GCC universities for technical upskilling."
         },
         {
           title: "AI Arabic Tutoring Bot",
@@ -696,15 +696,15 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "Early Warning Systems",
-          description: "LMS analytics flagging students who stop logging in, miss deadlines, or show declining performance—triggering automated outreach and advisor alerts to prevent dropouts."
+          description: "LMS analytics flagging students who stop logging in, miss deadlines, or show declining performance, triggering automated outreach and advisor alerts to prevent dropouts."
         },
         {
           title: "Multilingual Content Generator",
-          description: "AI generating Arabic-English bilingual lesson modules, quizzes, and explainer videos from curriculum PDFs—accelerating content localization for regional institutions."
+          description: "AI generating Arabic-English bilingual lesson modules, quizzes, and explainer videos from curriculum PDFs, accelerating content localization for regional institutions."
         },
         {
           title: "Academic Integrity Monitoring",
-          description: "AI plagiarism detection and exam proctoring tools adapted for Arabic content—addressing widespread use of AI writing tools while maintaining academic standards."
+          description: "AI plagiarism detection and exam proctoring tools adapted for Arabic content, addressing widespread use of AI writing tools while maintaining academic standards."
         }
       ],
       useCasesTitle: "Real-World Applications",
@@ -716,11 +716,11 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "WhatsApp Homework Helper",
-          description: "AI tutor bot answering student questions in Arabic about assignments, explaining concepts, and providing step-by-step problem solving—available 24/7 when human tutors aren't accessible."
+          description: "AI tutor bot answering student questions in Arabic about assignments, explaining concepts, and providing step-by-step problem solving, available 24/7 when human tutors aren't accessible."
         },
         {
           title: "Automated Arabic Essay Grading",
-          description: "NLP system scoring Arabic compositions and providing feedback on grammar, structure, and argument quality—freeing teachers to focus on complex assessments and student interaction."
+          description: "NLP system scoring Arabic compositions and providing feedback on grammar, structure, and argument quality, freeing teachers to focus on complex assessments and student interaction."
         },
         {
           title: "Student Retention Analytics",
@@ -728,7 +728,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "Bilingual Content Generation",
-          description: "AI automatically translating and culturally adapting educational content between Arabic and English—solving the chronic shortage of high-quality Arabic learning materials."
+          description: "AI automatically translating and culturally adapting educational content between Arabic and English, solving the chronic shortage of high-quality Arabic learning materials."
         }
       ],
       whyRaanzlrTitle: "Why GCC Education Institutions Choose Raanzlr",
@@ -743,11 +743,11 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
       faqTitle: "What do GCC schools and universities ask before adopting AI?",
       faqs: [
         {
-          q: "Can the AI tutor understand and respond accurately in Arabic—including Gulf dialect?",
+          q: "Can the AI tutor understand and respond accurately in Arabic, including Gulf dialect?",
           a: "Raanzlr builds on general-purpose language models and tunes prompts, retrieval, and test sets for Modern Standard Arabic and Gulf dialects as students actually phrase questions. Accuracy is measured on your own conversations during a pilot rather than assumed."
         },
         {
-          q: "How does the system handle academic integrity—will students use it to cheat?",
+          q: "How does the system handle academic integrity? Will students use it to cheat?",
           a: "Our tutoring AI is designed for learning support, not answer provision. It explains concepts, guides problem-solving, and asks Socratic questions rather than giving direct answers. We also provide plagiarism detection tools adapted for Arabic content."
         },
         {
@@ -879,7 +879,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
       overviewParagraphs: [
         "The GCC logistics sector is critical to regional trade, with the UAE and Saudi Arabia serving as major hubs connecting Asia, Europe, and Africa. As e-commerce grows and Saudi Vision 2030's National Industrial Development and Logistics Program (NIDLP) invests in infrastructure, AI-driven optimization becomes more important for competitiveness.",
         "Dubai's role as a re-export hub and Saudi Arabia's goal of becoming a global logistics gateway are driving modernization of ports, airports, and inland infrastructure. Companies that adopt AI-powered route optimization, predictive maintenance, and demand forecasting are better placed to use that growth.",
-        "Our solutions are built for GCC logistics realities: real-time shipment tracking bots on WhatsApp, AI models tuned to regional traffic patterns including prayer times, and supplier communication automation in Arabic and English—addressing the operational complexities of Middle Eastern supply chains."
+        "Our solutions are built for GCC logistics realities: real-time shipment tracking bots on WhatsApp, AI models tuned to regional traffic patterns including prayer times, and supplier communication automation in Arabic and English, addressing the operational complexities of Middle Eastern supply chains."
       ],
       keyAdvantages: [
         "AI route optimization that plans deliveries around traffic, time windows, and local conditions",
@@ -897,7 +897,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "Predictive Maintenance AI",
-          description: "IoT sensors on trucks, forklifts, and warehouse equipment feeding ML models that predict failures 2-4 weeks ahead—enabling proactive maintenance scheduling and reducing costly breakdowns."
+          description: "IoT sensors on trucks, forklifts, and warehouse equipment feeding ML models that predict failures 2-4 weeks ahead, enabling proactive maintenance scheduling and reducing costly breakdowns."
         },
         {
           title: "Route Optimization Algorithms",
@@ -913,7 +913,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "Customs & Documentation Automation",
-          description: "AI-powered document processing for bills of lading, commercial invoices, and customs declarations—accelerating clearance times and reducing errors at GCC ports and borders."
+          description: "AI-powered document processing for bills of lading, commercial invoices, and customs declarations, accelerating clearance times and reducing errors at GCC ports and borders."
         }
       ],
       useCasesTitle: "Real-World Applications",
@@ -933,7 +933,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "Supplier Lead Time Prediction",
-          description: "ML models monitoring global supplier performance, port congestion, and commodity prices to predict delays—triggering proactive alerts to procurement teams and suggesting alternative sourcing before shortages impact production."
+          description: "ML models monitoring global supplier performance, port congestion, and commodity prices to predict delays, triggering proactive alerts to procurement teams and suggesting alternative sourcing before shortages impact production."
         },
         {
           title: "Warehouse Inventory Automation",
@@ -956,12 +956,12 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
           a: "Yes. Route planning can be configured around GCC conditions, including prayer-time effects on traffic, weekend patterns (Friday-Saturday in the UAE vs Thursday-Friday in Saudi Arabia), and events like Ramadan that change traffic flows. Parameters are set with your operations team and checked against your own data."
         },
         {
-          q: "How does predictive maintenance work—do we need new sensors on our fleet?",
+          q: "How does predictive maintenance work? Do we need new sensors on our fleet?",
           a: "We can work with existing telematics systems or recommend cost-effective IoT sensor kits. The AI analyzes engine diagnostics, vibration patterns, oil quality, and historical maintenance data to flag likely failures weeks ahead, with the confidence threshold tuned to your tolerance for false alarms."
         },
         {
           q: "Does the WhatsApp bot support multiple languages for our diverse customer base?",
-          a: "Yes. Our bots handle Arabic (MSA and Gulf dialects), English, Urdu, and Tagalog—the four most common languages across GCC customer bases. Customers can switch languages mid-conversation seamlessly."
+          a: "Yes. Our bots handle Arabic (MSA and Gulf dialects), English, Urdu, and Tagalog, the four most common languages across GCC customer bases. Customers can switch languages mid-conversation seamlessly."
         },
         {
           q: "Can AI help us handle Ramadan demand spikes?",
@@ -1089,7 +1089,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
       overviewParagraphs: [
         "The GCC hospitality sector is growing fast. Saudi Vision 2030 tourism megaprojects such as NEOM, Red Sea Global, and Diriyah, and Dubai's visitor-growth targets, are raising expectations for digital, personalized guest experiences.",
         "Guests increasingly expect digital check-in and check-out and personalized service, so AI-powered hospitality is becoming a practical need. Hotels that adopt AI concierge services, dynamic pricing, and sentiment analysis can serve the premium segment of the GCC tourism market better.",
-        "Our solutions are built for regional hospitality realities: multilingual AI concierges fluent in Arabic, English, Urdu, and Chinese; dynamic pricing configured around Hajj/Umrah seasonality and regional events; and review sentiment analysis across Arabic and English—addressing the operational complexities of Middle Eastern hotels and resorts."
+        "Our solutions are built for regional hospitality realities: multilingual AI concierges fluent in Arabic, English, Urdu, and Chinese; dynamic pricing configured around Hajj/Umrah seasonality and regional events; and review sentiment analysis across Arabic and English, addressing the operational complexities of Middle Eastern hotels and resorts."
       ],
       keyAdvantages: [
         "AI concierge that handles routine guest requests and eases front-desk workload",
@@ -1103,7 +1103,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
       services: [
         {
           title: "Multilingual AI Concierge",
-          description: "WhatsApp, web, and in-room tablet bot handling guest queries in Arabic, English, Urdu, and Chinese—recommending halal restaurants, prayer times, local attractions, and handling service requests 24/7."
+          description: "WhatsApp, web, and in-room tablet bot handling guest queries in Arabic, English, Urdu, and Chinese, recommending halal restaurants, prayer times, local attractions, and handling service requests 24/7."
         },
         {
           title: "Dynamic Revenue Management",
@@ -1111,11 +1111,11 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "Review Sentiment Dashboard",
-          description: "Aggregating Arabic and English reviews from Google, Tripadvisor, Booking.com—flagging negative trends, auto-drafting manager response templates, and triggering service recovery workflows."
+          description: "Aggregating Arabic and English reviews from Google, Tripadvisor, Booking.com, flagging negative trends, auto-drafting manager response templates, and triggering service recovery workflows."
         },
         {
           title: "Smart Reservation Assistant",
-          description: "AI chatbot handling group bookings, corporate RFPs, and upselling (room upgrades, spa packages, dining) via hotel website and WhatsApp—converting inquiries to bookings without human handoff."
+          description: "AI chatbot handling group bookings, corporate RFPs, and upselling (room upgrades, spa packages, dining) via hotel website and WhatsApp, converting inquiries to bookings without human handoff."
         },
         {
           title: "Predictive Housekeeping Scheduler",
@@ -1123,7 +1123,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "Guest Preference AI",
-          description: "Building unified profiles across stays capturing room preferences, dietary restrictions, and service patterns—enabling hyper-personalized experiences that drive loyalty and direct bookings."
+          description: "Building unified profiles across stays capturing room preferences, dietary restrictions, and service patterns, enabling hyper-personalized experiences that drive loyalty and direct bookings."
         }
       ],
       useCasesTitle: "Real-World Applications",
@@ -1135,19 +1135,19 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "Hajj/Umrah Dynamic Pricing",
-          description: "AI automatically adjusting room rates for hotels in Mecca and Medina based on Hajj/Umrah calendar, pilgrim visa issuance rates, and competitor pricing—maximizing revenue during peak religious tourism seasons while remaining competitive."
+          description: "AI automatically adjusting room rates for hotels in Mecca and Medina based on Hajj/Umrah calendar, pilgrim visa issuance rates, and competitor pricing, maximizing revenue during peak religious tourism seasons while remaining competitive."
         },
         {
           title: "Arabic Review Sentiment Analysis",
-          description: "Monitoring Arabic-language reviews on Google Maps, Tripadvisor, and Booking.com—detecting complaint patterns about cleanliness, service, or prayer facilities and alerting management for immediate intervention before ratings drop."
+          description: "Monitoring Arabic-language reviews on Google Maps, Tripadvisor, and Booking.com, detecting complaint patterns about cleanliness, service, or prayer facilities and alerting management for immediate intervention before ratings drop."
         },
         {
           title: "Group Booking Automation",
-          description: "AI chatbot handling wedding party inquiries, corporate event RFPs, and tour group bookings—collecting requirements, checking availability, generating quotes, and processing reservations with minimal human involvement."
+          description: "AI chatbot handling wedding party inquiries, corporate event RFPs, and tour group bookings, collecting requirements, checking availability, generating quotes, and processing reservations with minimal human involvement."
         },
         {
           title: "Predictive Room Readiness",
-          description: "ML models predicting exact checkout times and cleaning duration per room type—optimizing housekeeping schedules to have rooms ready for early check-ins without excess labor costs. Critical for high-turnover properties during peak seasons."
+          description: "ML models predicting exact checkout times and cleaning duration per room type, optimizing housekeeping schedules to have rooms ready for early check-ins without excess labor costs. Critical for high-turnover properties during peak seasons."
         }
       ],
       whyRaanzlrTitle: "Why GCC Hotels Choose Raanzlr",
@@ -1174,7 +1174,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
           a: "Yes. Our sentiment analysis monitors review velocity and sentiment shifts in real-time. If we detect 3+ negative reviews within 24 hours mentioning the same issue (e.g., 'slow check-in' or 'unclean rooms'), the system triggers immediate management alerts and suggests response templates."
         },
         {
-          q: "What's the ROI timeline—when will reduced front-desk calls and upsell revenue cover the implementation cost?",
+          q: "What's the ROI timeline? When will reduced front-desk calls and upsell revenue cover the implementation cost?",
           a: "Payback depends on property size, current front-desk volume, and how much of it can be automated, so we do not quote a fixed period. During discovery we baseline your current call volume, upsell conversion, and RevPAR, agree on the metrics that matter, and measure against them after launch."
         }
       ],
@@ -1316,15 +1316,15 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "Legal Research Assistant",
-          description: "Searches and summarizes Saudi Royal Decrees, UAE Federal Laws, DIFC Court precedents in response to natural language queries in Arabic or English—providing answers in seconds vs. hours of manual research."
+          description: "Searches and summarizes Saudi Royal Decrees, UAE Federal Laws, DIFC Court precedents in response to natural language queries in Arabic or English, providing answers in seconds vs. hours of manual research."
         },
         {
           title: "Client Intake Chatbot",
-          description: "WhatsApp and web bot collecting client details, nature of dispute, relevant documents, and scheduling initial consultations—routing to appropriate practice groups (corporate, litigation, IP) automatically."
+          description: "WhatsApp and web bot collecting client details, nature of dispute, relevant documents, and scheduling initial consultations, routing to appropriate practice groups (corporate, litigation, IP) automatically."
         },
         {
           title: "Regulatory Change Alert System",
-          description: "Monitors Official Gazettes of KSA, UAE, Bahrain—auto-generating client bulletins when relevant laws change including new PDPL updates, corporate governance rules, or commercial regulations."
+          description: "Monitors Official Gazettes of KSA, UAE, Bahrain, auto-generating client bulletins when relevant laws change including new PDPL updates, corporate governance rules, or commercial regulations."
         },
         {
           title: "Automated Billing & Time Tracker",
@@ -1340,11 +1340,11 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
       useCases: [
         {
           title: "M&A Due Diligence Acceleration",
-          description: "AI reviews 10,000+ pages of Arabic/English contracts, financial statements, and regulatory filings during Saudi real estate M&A—identifying material risks, unusual terms, and missing documents in 3 days vs. 3 weeks of manual review."
+          description: "AI reviews 10,000+ pages of Arabic/English contracts, financial statements, and regulatory filings during Saudi real estate M&A, identifying material risks, unusual terms, and missing documents in 3 days vs. 3 weeks of manual review."
         },
         {
           title: "GCC Legal Research Engine",
-          description: "Lawyer asks in Arabic or English: 'What are recent DIFC court rulings on force majeure in construction contracts?'—AI searches case database, extracts relevant precedents, and provides citations with key holdings summarized."
+          description: "Lawyer asks in Arabic or English: 'What are recent DIFC court rulings on force majeure in construction contracts?' AI searches case database, extracts relevant precedents, and provides citations with key holdings summarized."
         },
         {
           title: "Client Intake & Routing Bot",
@@ -1356,7 +1356,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "Arabic Contract Drafting Assistant",
-          description: "Lawyer provides parameters (Saudi commercial lease, 3-year term, retail space, variable rent)—AI generates first-draft Arabic contract following Saudi law templates, reducing drafting time from 4 hours to 30 minutes."
+          description: "Lawyer provides parameters (Saudi commercial lease, 3-year term, retail space, variable rent). AI generates first-draft Arabic contract following Saudi law templates, reducing drafting time from 4 hours to 30 minutes."
         }
       ],
       whyRaanzlrTitle: "Why GCC Law Firms Choose Raanzlr",
@@ -1371,7 +1371,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
       faqTitle: "What do GCC law firms ask before adopting AI?",
       faqs: [
         {
-          q: "How accurately does the AI read and interpret Arabic legal language—can it handle Quranic or archaic legal phrasing?",
+          q: "How accurately does the AI read and interpret Arabic legal language? Can it handle Quranic or archaic legal phrasing?",
           a: "Raanzlr builds on general-purpose language models and grounds them in the legal documents you approve, such as Royal Decrees, Federal Laws, and court judgments, using retrieval so answers show their source. Formal Arabic legal terminology is tested during a pilot. For highly specialized Quranic interpretation, we recommend human review."
         },
         {
@@ -1379,7 +1379,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
           a: "Absolutely. We implement data residency within Saudi Arabia and UAE, encrypt all client matter files, maintain comprehensive audit trails, and enforce role-based access controls aligned with attorney-client privilege requirements and PDPL/UAE data protection regulations."
         },
         {
-          q: "Can it draft contracts under Saudi law specifically—not just adapt English-law templates?",
+          q: "Can it draft contracts under Saudi law specifically, not just adapt English-law templates?",
           a: "Yes. The system can draft contracts from templates you provide, following Saudi legal frameworks including Sharia-compliant provisions, Arabic-first formatting, and references to applicable Saudi regulations. A lawyer reviews every draft."
         },
         {
@@ -1529,19 +1529,19 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "AI Production Scheduling",
-          description: "Intelligent scheduling engines analyzing order backlogs, machine availability, raw material stock, and shift patterns to generate optimal daily production plans—minimizing changeover waste and maximizing throughput."
+          description: "Intelligent scheduling engines analyzing order backlogs, machine availability, raw material stock, and shift patterns to generate optimal daily production plans, minimizing changeover waste and maximizing throughput."
         },
         {
           title: "Energy Consumption Optimizer",
-          description: "Real-time monitoring and AI control of industrial chillers, furnaces, compressors, and HVAC systems—automatically adjusting setpoints to minimize kWh per unit of output while maintaining quality standards."
+          description: "Real-time monitoring and AI control of industrial chillers, furnaces, compressors, and HVAC systems, automatically adjusting setpoints to minimize kWh per unit of output while maintaining quality standards."
         },
         {
           title: "Supply Chain Risk Analytics",
-          description: "AI monitoring of global supplier lead times, port delays, commodity prices, and geopolitical risks—alerting procurement teams and suggesting alternative sourcing strategies before shortages impact production."
+          description: "AI monitoring of global supplier lead times, port delays, commodity prices, and geopolitical risks, alerting procurement teams and suggesting alternative sourcing strategies before shortages impact production."
         },
         {
           title: "Digital Twin Simulation",
-          description: "Virtual replicas of production lines enabling manufacturers to test process changes, equipment upgrades, and new product introductions without disrupting live operations—reducing costly trial-and-error."
+          description: "Virtual replicas of production lines enabling manufacturers to test process changes, equipment upgrades, and new product introductions without disrupting live operations, reducing costly trial-and-error."
         }
       ],
       useCasesTitle: "Real-World Applications",
@@ -1565,7 +1565,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         },
         {
           title: "Supply Chain Disruption Prevention",
-          description: "AI tracks 200+ critical component suppliers across Asia, Europe, and North America—monitoring factory closures, port congestion, shipping delays, and commodity price spikes. System flagged Ukraine conflict risk 3 weeks before disruption, allowing procurement to secure alternative European suppliers."
+          description: "AI tracks 200+ critical component suppliers across Asia, Europe, and North America, monitoring factory closures, port congestion, shipping delays, and commodity price spikes. System flagged Ukraine conflict risk 3 weeks before disruption, allowing procurement to secure alternative European suppliers."
         }
       ],
       whyRaanzlrTitle: "Why GCC Manufacturers Choose Raanzlr",
@@ -1584,7 +1584,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
           a: "In most cases, we can integrate with existing industrial cameras (2MP+ resolution). For high-speed lines (>100 units/min) or microscopic defect detection, we may recommend camera upgrades. We review your current setup before proposing any hardware changes."
         },
         {
-          q: "How long does it take to train the AI model on our specific products and defect types—and who does that work?",
+          q: "How long does it take to train the AI model on our specific products and defect types, and who does that work?",
           a: "Initial model training typically requires 2-4 weeks with 500-1,000 labeled images per defect category. Our data science team handles the training process working closely with your quality team to define acceptable vs. defective criteria. Once deployed, the model continuously improves through active learning."
         },
         {
@@ -1592,7 +1592,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
           a: "Yes. All operator interfaces, maintenance alerts, production dashboards, and mobile notifications are fully bilingual (Arabic/English). Supervisors can switch language preference in settings. Technical documentation and training materials are also provided in both languages."
         },
         {
-          q: "How do we prove ROI to leadership—what's a realistic timeline to see measurable downtime reduction?",
+          q: "How do we prove ROI to leadership? What's a realistic timeline to see measurable downtime reduction?",
           a: "Payback depends on your current downtime and maintenance costs, so we do not quote a fixed timeline. Before deployment we establish baseline metrics (Mean Time Between Failures, unplanned downtime hours, emergency repair costs), then track them monthly so you can see what changes as models learn equipment-specific failure patterns."
         }
       ],

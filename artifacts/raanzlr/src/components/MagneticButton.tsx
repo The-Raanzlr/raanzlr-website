@@ -1,6 +1,7 @@
 import React, { useRef, ReactNode } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { Link } from "./LocalizedLink";
+import { SPRING_FOLLOW } from "../lib/motion";
 import { trackCta, trackEmailClick, trackWhatsAppClick } from "../lib/analytics";
 
 interface MagneticButtonProps {
@@ -34,16 +35,19 @@ export default function MagneticButton({
   track = true,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 200, damping: 20 });
-  const sy = useSpring(y, { stiffness: 200, damping: 20 });
+  // Over-damped on purpose: the button leans toward the pointer and settles
+  // without overshooting.
+  const sx = useSpring(x, SPRING_FOLLOW);
+  const sy = useSpring(y, SPRING_FOLLOW);
 
   const handleMove = (e: React.MouseEvent) => {
-    if (!ref.current) return;
+    if (!ref.current || reduce) return;
     const r = ref.current.getBoundingClientRect();
-    x.set((e.clientX - (r.left + r.width / 2)) * 0.3);
-    y.set((e.clientY - (r.top + r.height / 2)) * 0.3);
+    x.set((e.clientX - (r.left + r.width / 2)) * 0.22);
+    y.set((e.clientY - (r.top + r.height / 2)) * 0.22);
   };
   const handleLeave = () => { x.set(0); y.set(0); };
 
@@ -72,9 +76,9 @@ export default function MagneticButton({
 
   const isGhost = variant === "ghost";
 
-  const baseClass = isGhost
-    ? `inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-transparent px-5 py-2.5 text-sm font-semibold text-foreground hover:border-foreground/40 transition-colors ${className}`
-    : `inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2.5 text-sm font-bold text-[#050505] shadow-[0_0_24px_rgba(0,240,255,0.35)] hover:shadow-[0_0_36px_rgba(0,240,255,0.55)] transition-shadow ${className}`;
+  // One filled control (the signal colour, solid) and one quiet one (a
+  // hairline). The recipes live in index.css as .btn-signal / .btn-quiet.
+  const baseClass = `btn ${isGhost ? "btn-quiet" : "btn-signal"} ${className}`;
 
   const MotionSpan = motion.span as any;
 

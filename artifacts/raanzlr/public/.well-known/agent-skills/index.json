@@ -4,9 +4,9 @@
     {
       "name": "company-info",
       "type": "skill",
-      "description": "Retrieve accurate information about Raanzlr — services, markets, languages, and how to contact the team.",
+      "description": "Retrieve accurate information about Raanzlr: services, markets, languages, and how to contact the team.",
       "url": "https://raanzlr.com/.well-known/agent-skills/company-info/SKILL.md",
-      "sha256": "5971f056927b86b3ed7e176c354dff8ccf617a49f1309dcff6139930b072f847"
+      "sha256": "4865e9dfd84fd11ce8dd0f52c54d1acca664d7c88d5feb6950623f83daf0bd08"
     }
   ]
 }

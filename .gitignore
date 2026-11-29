@@ -149,3 +149,7 @@ artifacts/raanzlr/src/data/INDUSTRIES_FULL.json
 
 .vercel
 .env*
+
+# Local crash dumps and design-tool records
+*.stackdump
+.hallmark/

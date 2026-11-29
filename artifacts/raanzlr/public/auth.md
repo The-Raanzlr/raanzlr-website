@@ -1,6 +1,6 @@
 # Auth.md
 
-Agent access policy for Raanzlr (https://raanzlr.com) — a public marketing
+Agent access policy for Raanzlr (https://raanzlr.com), a public marketing
 and content website for an AI automation and software engineering agency.
 
 ## Registration
@@ -10,8 +10,8 @@ issuance, or identity claim process on this domain.
 
 ## Authentication
 
-**No registration or authentication is required.** All published content —
-pages, the blog, sitemaps, `llms.txt`, and the agent-skills index — is public
+**No registration or authentication is required.** All published content
+(pages, the blog, sitemaps, `llms.txt`, and the agent-skills index) is public
 and read-only.
 
 There are currently **no agent-accessible protected APIs** on this domain.
@@ -23,7 +23,7 @@ no token issuance is available today.
 
 The `agent_auth` metadata below mirrors the block published under
 `/.well-known/oauth-authorization-server`. **No registration or authentication
-is required** — there are no identity types, credentials, claim flows, or
+is required**: there are no identity types, credentials, claim flows, or
 token revocation on this domain. All content is public and read-only.
 
 ```json
