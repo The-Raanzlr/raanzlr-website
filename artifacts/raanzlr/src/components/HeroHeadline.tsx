@@ -194,7 +194,7 @@ export default function HeroHeadline({
 
       {/* Rotation progress, phrase picker and pause control. */}
       <div
-        className={`settle-in mt-6 flex items-center gap-1 ${paused ? "seg-paused" : ""}`}
+        className={`settle-in mt-fib-21 flex items-center gap-fib-5 ${paused ? "seg-paused" : ""}`}
         style={{ "--i": 0, "--hold": `${HOLD_MS}ms` } as React.CSSProperties}
       >
         {phrases.map((_, i) => {
@@ -237,7 +237,7 @@ export default function HeroHeadline({
                 ? "إيقاف الحركة مؤقتاً"
                 : "Pause motion"
           }
-          className="focus-ring ms-1 flex h-11 w-11 items-center justify-center rounded-[0.625rem] text-ink-3 transition-colors duration-200 hover:text-ink"
+          className="focus-ring ms-fib-5 flex h-11 w-11 items-center justify-center rounded-md text-ink-3 transition-colors duration-200 hover:text-ink"
         >
           {userPaused ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
         </button>

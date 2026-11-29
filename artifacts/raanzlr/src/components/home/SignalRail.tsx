@@ -86,7 +86,7 @@ export default function SignalRail({ items, label }: { items: RailItem[]; label:
                     )}
                   </span>
                   <span
-                    className={`pointer-events-none whitespace-nowrap rounded-md bg-paper px-2 py-1 text-[0.8125rem] font-medium opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 ${
+                    className={`pointer-events-none whitespace-nowrap rounded-md bg-paper px-fib-8 py-fib-5 text-xs font-medium opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 ${
                       current ? "text-ink 2xl:opacity-100" : "text-ink-2"
                     }`}
                   >

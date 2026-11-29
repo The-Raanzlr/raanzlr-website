@@ -102,17 +102,17 @@ function StageMark({ item, index, total }: { item: MarketAtlasItem; index: numbe
             className="h-14 w-[5.25rem] rounded-md border border-rule-strong object-cover"
           />
         </motion.div>
-        <motion.p className="t-title mt-5 text-[2rem] leading-[1.1]" {...enter(0.24)}>
+        <motion.p className="t-title mt-fib-21 text-3xl leading-[1.128]" {...enter(0.24)}>
           {item.name}
         </motion.p>
         {/* the line under the name draws from the reading-start edge */}
         <motion.span
-          className="mt-4 block h-px origin-left bg-signal rtl:origin-right"
+          className="mt-fib-13 block h-px origin-left bg-signal rtl:origin-right"
           initial={reduce ? false : { scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.3 }}
         />
-        <motion.p className="mt-4 flex items-center gap-2 text-[0.9375rem] text-ink-2" {...enter(0.36)}>
+        <motion.p className="mt-fib-13 flex items-center gap-fib-8 text-base text-ink-2" {...enter(0.36)}>
           <MapPin aria-hidden className="h-4 w-4 flex-none text-signal-text" />
           {item.sub}
         </motion.p>
@@ -169,14 +169,14 @@ function Row({
           if (e.currentTarget.matches(":focus-visible")) onPoint(index);
         }}
         onBlur={() => onPoint(null)}
-        className="group block rounded-2xl py-9 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal lg:py-10"
+        className="group block rounded-2xl py-fib-34 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal lg:py-fib-34"
       >
         <RevealImage
           src={item.picture}
           width={item.pictureWidth}
           height={item.pictureHeight}
           dark
-          className="mb-6 aspect-[16/9] w-full lg:hidden"
+          className="mb-fib-21 aspect-[1.618/1] w-full lg:hidden"
           imgClassName="ease-move [--ease-ms:700ms] group-hover:scale-105"
         >
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-canvas/85 to-transparent" />
@@ -187,33 +187,33 @@ function Row({
           />
         </RevealImage>
 
-        <div className="lg:grid lg:grid-cols-7 lg:gap-x-8">
+        <div className="lg:grid lg:grid-cols-8 lg:gap-x-fib-34">
           <div className="lg:col-span-3">
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-fib-13">
               <MarketFlag
                 code={item.code}
                 alt={flagAlt(item.name)}
-                className="hidden h-7 w-[2.625rem] flex-none rounded-[4px] border border-rule-strong object-cover lg:block"
+                className="hidden h-7 w-[2.625rem] flex-none rounded-[5px] border border-rule-strong object-cover lg:block"
               />
               <Pill>{item.region}</Pill>
             </div>
-            <h2 className="t-title mt-4 lg:text-[1.875rem]">{item.name}</h2>
-            <p className="mt-2 flex items-center gap-2 text-[0.9375rem] text-ink-3">
+            <h2 className="t-title mt-fib-13 lg:text-[1.825rem]">{item.name}</h2>
+            <p className="mt-fib-8 flex items-center gap-fib-8 text-base text-ink-3">
               <MapPin aria-hidden className="h-4 w-4 flex-none text-signal-text" />
               {item.sub}
             </p>
           </div>
-          <div className="mt-4 lg:col-span-4 lg:mt-0">
+          <div className="mt-fib-13 lg:col-span-5 lg:mt-0">
             <p className="t-body">{item.desc}</p>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-fib-13 space-y-fib-8">
               {item.highlights.map((h, i) => (
-                <li key={i} className="flex items-start gap-3 text-[0.9375rem] font-medium leading-snug text-ink">
+                <li key={i} className="flex items-start gap-fib-13 text-base font-medium leading-snug text-ink">
                   <span aria-hidden className="mt-[0.5em] h-1.5 w-1.5 flex-none rounded-full bg-signal" />
                   {h}
                 </li>
               ))}
             </ul>
-            <span className="mt-3 inline-flex min-h-11 items-center gap-2 text-[0.875rem] font-semibold text-ink-2 group-hover:text-ink">
+            <span className="mt-fib-13 inline-flex min-h-11 items-center gap-fib-8 text-sm font-semibold text-ink-2 group-hover:text-ink">
               {cta}
               <ArrowUpRight className={arrow} aria-hidden />
             </span>
@@ -234,16 +234,16 @@ export default function MarketAtlas({ items, cta, flagAlt }: MarketAtlasProps) {
   const current = items[active];
 
   return (
-    <div className="lg:grid lg:grid-cols-12 lg:gap-x-10">
+    <div className="lg:grid lg:grid-cols-13 lg:gap-x-fib-34">
       {/* The pin: a full-screen-tall column that sticks, with the stage
           centred in it, so the stage sits mid-screen at any viewport. */}
       <div aria-hidden className="hidden lg:col-span-5 lg:block">
-        <div className="sticky top-0 flex h-[100svh] items-center pt-10">
+        <div className="sticky top-0 flex h-[100svh] items-center pt-fib-34">
           <PictureStage
             pictures={items.map((m) => m.picture)}
             active={active}
             total={0}
-            className="aspect-[4/5] max-h-[74svh] w-full"
+            className="aspect-[1/1.272] max-h-[76.4svh] w-full"
           >
             {current ? <StageMark item={current} index={active} total={items.length} /> : null}
           </PictureStage>
@@ -251,7 +251,7 @@ export default function MarketAtlas({ items, cta, flagAlt }: MarketAtlasProps) {
       </div>
 
       <ul
-        className="border-b border-rule lg:col-span-7 lg:border-b-0 lg:py-[20svh]"
+        className="border-b border-rule lg:col-span-8 lg:border-b-0 lg:py-[23.6svh]"
         onPointerLeave={() => setPointed(null)}
       >
         {items.map((item, i) => (

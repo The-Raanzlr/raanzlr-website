@@ -35,7 +35,7 @@ export function BackLink({ to, children }: { to: string; children: React.ReactNo
   return (
     <Link
       to={to}
-      className="focus-ring group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium text-ink-2 hover:text-ink"
+      className="focus-ring group inline-flex min-h-11 items-center gap-fib-8 text-base font-medium text-ink-2 hover:text-ink"
     >
       <ArrowLeft
         aria-hidden
@@ -59,7 +59,7 @@ export function ArrowLink({
   return (
     <Link
       to={to}
-      className={`focus-ring group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold text-ink ${className}`}
+      className={`focus-ring group inline-flex min-h-11 items-center gap-fib-8 text-base font-semibold text-ink ${className}`}
     >
       <span className="link-draw">{children}</span>
       <ArrowUpRight className={arrowUp} aria-hidden />
@@ -93,7 +93,7 @@ function TickRow({
   return (
     <motion.li
       ref={ref}
-      className={`flex items-start gap-4 border-rule py-5 ${ruled === "top" ? "border-t" : "border-b"}`}
+      className={`flex items-start gap-fib-13 border-rule py-fib-21 ${ruled === "top" ? "border-t" : "border-b"}`}
       initial={{ opacity: 0, y: 14 }}
       animate={seen ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
       transition={
@@ -102,7 +102,7 @@ function TickRow({
           : { duration: 0.7, ease: EASE_OUT, delay }
       }
     >
-      <svg viewBox="0 0 24 24" className="mt-0.5 h-6 w-6 flex-none" aria-hidden="true" focusable="false">
+      <svg viewBox="0 0 24 24" className="mt-fib-2 h-6 w-6 flex-none" aria-hidden="true" focusable="false">
         <circle cx={12} cy={12} r={10.25} fill="none" stroke="var(--rule-strong)" strokeWidth={1.5} />
         <motion.path
           d="M7.5 12.4l3.1 3.1 5.9-6.6"
@@ -116,7 +116,7 @@ function TickRow({
           transition={reduce ? { duration: 0 } : { duration: 0.6, ease: EASE_OUT, delay: delay + 0.3 }}
         />
       </svg>
-      <span className="text-[1.0625rem] font-medium leading-snug text-ink">{children}</span>
+      <span className="text-lg font-medium leading-snug text-ink">{children}</span>
     </motion.li>
   );
 }
@@ -141,9 +141,9 @@ export function TickList({
 }) {
   const grid =
     columns === 3
-      ? "grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3"
+      ? "grid gap-x-fib-34 sm:grid-cols-2 lg:grid-cols-3"
       : columns === 2
-        ? "grid gap-x-10 sm:grid-cols-2"
+        ? "grid gap-x-fib-34 sm:grid-cols-2"
         : "border-t border-rule";
   return (
     <ul className={`${grid} ${className}`}>
@@ -191,8 +191,8 @@ export function NumberedCell({
       delay={delay}
       className={
         panel
-          ? "group relative h-full overflow-clip rounded-2xl border border-rule bg-paper p-6 hover:border-rule-strong sm:p-7"
-          : "group relative border-t border-rule py-7"
+          ? "group relative h-full overflow-clip rounded-2xl border border-rule bg-paper p-fib-21 hover:border-rule-strong sm:p-fib-34"
+          : "group relative border-t border-rule py-fib-34"
       }
     >
       <span
@@ -204,8 +204,8 @@ export function NumberedCell({
       <span aria-hidden className="t-data text-signal-text">
         {String(index + 1).padStart(2, "0")}
       </span>
-      <h3 className="t-title mt-3 text-[1.25rem]">{title}</h3>
-      <p className="t-body mt-2">{children}</p>
+      <h3 className="t-title mt-fib-13 text-xl">{title}</h3>
+      <p className="t-body mt-fib-8">{children}</p>
     </Rise>
   );
 }
@@ -407,13 +407,13 @@ export function FaqSection({
   if (!faqs.length) return null;
   return (
     <section className={`section-pad border-t border-rule ${className}`}>
-      <div className="shell lg:grid lg:grid-cols-12 lg:gap-x-8">
-        <div className="lg:col-span-4">
+      <div className="shell lg:grid lg:grid-cols-13 lg:gap-x-fib-34">
+        <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <Words as="h2" className="t-section" text={title} />
           </div>
         </div>
-        <Rise className="mt-10 border-t border-rule lg:col-span-7 lg:col-start-6 lg:mt-0" delay={0.1}>
+        <Rise className="mt-fib-34 border-t border-rule lg:col-span-8 lg:col-start-6 lg:mt-0" delay={0.1}>
           {faqs.map((item, i) => (
             <AccordionRow key={item.q} question={item.q} answer={item.a} defaultOpen={i === 0} />
           ))}

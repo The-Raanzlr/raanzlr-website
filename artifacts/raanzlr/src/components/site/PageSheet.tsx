@@ -36,9 +36,9 @@ export interface PageSheetProps {
 export default function PageSheet({ children, className = "", backdrop = true }: PageSheetProps) {
   return (
     <div
-      className={`relative z-10 -mt-7 rounded-t-[1.75rem] border-t border-rule bg-paper ${className}`}
+      className={`relative z-10 -mt-fib-34 rounded-t-4xl border-t border-rule bg-paper ${className}`}
     >
-      {backdrop && <PageBackdrop className="rounded-t-[1.75rem]" />}
+      {backdrop && <PageBackdrop className="rounded-t-4xl" />}
       <div className="relative">{children}</div>
     </div>
   );

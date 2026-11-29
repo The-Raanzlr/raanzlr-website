@@ -148,18 +148,18 @@ export default function Navbar() {
       >
         <div
           className={`mx-auto max-w-[calc(80rem+2*var(--gutter))] transition-[padding,margin] duration-500 ease-out ${
-            scrolled ? "mt-2.5 px-3 sm:px-5" : "mt-0 px-0"
+            scrolled ? "mt-fib-8 px-fib-13 sm:px-fib-21" : "mt-0 px-0"
           }`}
         >
           <div
-            className={`relative flex h-16 items-center justify-between gap-4 overflow-clip border transition-[background-color,border-color,border-radius,padding] duration-500 ease-out ${
+            className={`relative flex h-16 items-center justify-between gap-fib-13 overflow-clip border transition-[background-color,border-color,border-radius,padding] duration-500 ease-out ${
               scrolled
-                ? "rounded-2xl border-rule bg-paper/85 px-4 backdrop-blur-md sm:px-5"
+                ? "rounded-2xl border-rule bg-paper/85 px-fib-13 backdrop-blur-md sm:px-fib-21"
                 : "rounded-none border-transparent bg-transparent px-[var(--gutter)]"
             }`}
           >
             {/* Logo */}
-            <Link to={localizedPath("/")} className="focus-ring flex shrink-0 items-center gap-2.5" aria-label="Raanzlr Home">
+            <Link to={localizedPath("/")} className="focus-ring flex shrink-0 items-center gap-fib-8" aria-label="Raanzlr Home">
               <img src="/logo-raanzlr-80.webp" srcSet="/logo-raanzlr-80.webp 80w, /logo-raanzlr.webp 160w" sizes="(min-width: 640px) 62px, 41px" alt="Raanzlr logo" width="48" height="28" className={`h-6 w-auto sm:h-8 ${isAr ? "order-last" : "order-first"}`} />
               {/* Dark wordmark for light theme, light wordmark for dark theme */}
               <img src="/Raanzlr-280-dark.webp" srcSet="/Raanzlr-280-dark.webp 280w, /Raanzlr-dark.webp 560w" sizes="(min-width: 640px) 189px, 108px" alt="Raanzlr" width="189" height="28" className="h-4 w-auto sm:h-6 dark:hidden" />
@@ -167,7 +167,7 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop nav */}
-            <nav className="hidden items-center gap-0.5 lg:flex">
+            <nav className="hidden items-center gap-fib-2 lg:flex">
               {NAV_LINKS.map((l) => {
                 const isActive = currentPath === l.href;
                 const label = isAr ? NAV_LABELS[l.key].ar : NAV_LABELS[l.key].en;
@@ -176,7 +176,7 @@ export default function Navbar() {
                     key={l.key}
                     to={localizedPath(l.href)}
                     aria-current={isActive ? "page" : undefined}
-                    className={`focus-ring relative whitespace-nowrap rounded-lg px-3 py-2 text-[0.9375rem] font-medium transition-colors duration-200 ${
+                    className={`focus-ring relative whitespace-nowrap rounded-lg px-fib-13 py-fib-8 text-sm font-medium transition-colors duration-200 ${
                       isActive ? "text-ink" : "text-ink-2 hover:text-ink"
                     }`}
                   >
@@ -194,13 +194,13 @@ export default function Navbar() {
             </nav>
 
             {/* Actions */}
-            <div className="flex items-center gap-2 sm:gap-2.5">
+            <div className="flex items-center gap-fib-8 sm:gap-fib-8">
               <ThemeToggle />
               <LanguageToggle className="hidden sm:flex" />
               <Link
                 to={localizedPath("/contact")}
                 onClick={() => trackCta(contactLabel, "navbar")}
-                className="btn btn-signal hidden min-h-10 px-4 sm:inline-flex"
+                className="btn btn-signal hidden min-h-10 px-fib-13 sm:inline-flex"
               >
                 {contactLabel}
               </Link>
@@ -237,7 +237,7 @@ export default function Navbar() {
             transition={{ duration: 0.25 }}
             className="fixed inset-0 z-40 overflow-y-auto bg-paper lg:hidden"
           >
-            <div className="flex min-h-full flex-col px-[var(--gutter)] pb-10 pt-24">
+            <div className="flex min-h-full flex-col px-[var(--gutter)] pb-fib-34 pt-fib-89">
               <nav className="flex flex-col">
                 {NAV_LINKS.map((l, i) => {
                   const label = isAr ? NAV_LABELS[l.key].ar : NAV_LABELS[l.key].en;
@@ -253,7 +253,7 @@ export default function Navbar() {
                       <Link
                         to={localizedPath(l.href)}
                         aria-current={isActive ? "page" : undefined}
-                        className={`t-title block py-4 text-[1.625rem] ${isActive ? "text-signal-text" : "text-ink"}`}
+                        className={`t-title block py-fib-13 text-2xl ${isActive ? "text-signal-text" : "text-ink"}`}
                       >
                         {label}
                       </Link>
@@ -261,7 +261,7 @@ export default function Navbar() {
                   );
                 })}
               </nav>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-fib-34 flex flex-wrap items-center gap-fib-13">
                 <ThemeToggle />
                 <LanguageToggle />
                 <Link

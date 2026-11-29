@@ -93,7 +93,7 @@ export default function ArticleContents({ items, label, target, className = "" }
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-controls={listId}
-          className="focus-ring flex min-h-[3.25rem] w-full items-center justify-between gap-4 px-5 text-start text-[0.9375rem] font-semibold text-ink lg:hidden"
+          className="focus-ring flex min-h-[3.25rem] w-full items-center justify-between gap-fib-13 px-fib-21 text-start text-base font-semibold text-ink lg:hidden"
         >
           {label}
           <Plus
@@ -101,18 +101,18 @@ export default function ArticleContents({ items, label, target, className = "" }
             className={`ease-move h-4 w-4 flex-none text-ink-3 [--ease-ms:300ms] ${open ? "rotate-45" : ""}`}
           />
         </button>
-        <p aria-hidden className="hidden text-[0.9375rem] font-semibold text-ink lg:block">
+        <p aria-hidden className="hidden text-base font-semibold text-ink lg:block">
           {label}
         </p>
 
         <div
           id={listId}
-          className={`ease-rows grid [--ease-ms:300ms] lg:visible lg:mt-4 lg:grid-rows-[1fr] ${
+          className={`ease-rows grid [--ease-ms:300ms] lg:visible lg:mt-fib-13 lg:grid-rows-[1fr] ${
             open ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
           }`}
         >
           <div className="overflow-hidden">
-            <div className="relative mx-5 mb-4 lg:mx-0 lg:mb-0">
+            <div className="relative mx-fib-21 mb-fib-13 lg:mx-0 lg:mb-0">
               <span aria-hidden className="absolute inset-y-0 start-0 w-px bg-rule" />
               <motion.span
                 aria-hidden
@@ -135,7 +135,7 @@ export default function ArticleContents({ items, label, target, className = "" }
                       <a
                         href={`#${item.id}`}
                         aria-current={current ? "location" : undefined}
-                        className={`focus-ring flex min-h-11 items-center py-2 ps-4 text-[0.9375rem] leading-snug ${
+                        className={`focus-ring flex min-h-11 items-center py-fib-8 ps-fib-13 text-base leading-snug ${
                           current ? "text-ink" : "text-ink-3 hover:text-ink"
                         }`}
                       >

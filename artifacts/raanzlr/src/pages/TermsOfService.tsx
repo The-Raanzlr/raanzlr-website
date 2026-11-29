@@ -61,7 +61,7 @@ export default function TermsOfService() {
             : "These terms govern your use of the Raanzlr website and the services we provide. By using the website or requesting any of our services, you agree to comply with these terms."
         }
         updated={
-          <p className="text-[0.9375rem] font-medium text-ink-2">
+          <p className="text-base font-medium text-ink-2">
             {isAr ? "آخر تحديث:" : "Last updated:"}{" "}
             <time dateTime="2026-05-09" dir="ltr" className="inline-block text-ink">
               {lastUpdated}

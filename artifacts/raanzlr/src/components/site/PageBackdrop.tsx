@@ -33,7 +33,7 @@ import SignalBackdrop from "../home/SignalBackdrop";
  *
  * Props
  * - className  extra classes for the pinned layer, for example the same
- *              corner radius as the container (`rounded-t-[1.75rem]`)
+ *              corner radius as the container (`rounded-t-4xl`)
  */
 export default function PageBackdrop({ className = "" }: { className?: string }) {
   return (

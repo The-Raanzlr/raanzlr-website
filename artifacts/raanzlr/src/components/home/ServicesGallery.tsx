@@ -195,22 +195,22 @@ export default function ServicesGallery() {
     <section
       id="services"
       ref={sectionRef}
-      className="relative scroll-mt-24 border-y border-rule bg-paper-2/50"
+      className="relative scroll-mt-fib-89 border-y border-rule bg-paper-2/50"
       style={pinned ? { height: `calc(100svh + ${travel}px)` } : undefined}
     >
       <div
         className={
           pinned
-            ? "sticky top-0 flex h-[100svh] flex-col justify-center overflow-clip pb-8 pt-24"
+            ? "sticky top-0 flex h-[100svh] flex-col justify-center overflow-clip pb-fib-34 pt-fib-89"
             : "section-pad"
         }
       >
         <div className="shell">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-fib-21 md:flex-row md:items-end md:justify-between">
             <div>
-              <Words as="h2" text={t.home.servicesPreview} className="t-section max-w-[60rem]" />
+              <Words as="h2" text={t.home.servicesPreview} className="t-section max-w-[55rem]" />
               <motion.p
-                className="t-lead mt-4 max-w-[40rem]"
+                className="t-lead mt-fib-13 max-w-[43.2rem]"
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={IN_VIEW}
@@ -221,7 +221,7 @@ export default function ServicesGallery() {
             </div>
             <Link
               to="/services"
-              className="focus-ring group inline-flex min-h-11 flex-none items-center gap-2 self-start text-[0.9375rem] font-semibold text-ink md:self-end"
+              className="focus-ring group inline-flex min-h-11 flex-none items-center gap-fib-8 self-start text-base font-semibold text-ink md:self-end"
             >
               <span className="link-draw">{t.cta.viewAll}</span>
               <ArrowUpRight className={arrow} aria-hidden />
@@ -231,11 +231,11 @@ export default function ServicesGallery() {
 
         <div
           ref={viewRef}
-          className={`mt-9 ${pinned ? "" : "snap-x snap-mandatory scroll-px-[var(--gutter)] overflow-x-auto overscroll-x-contain pb-4"}`}
+          className={`mt-fib-34 ${pinned ? "" : "snap-x snap-mandatory scroll-px-[var(--gutter)] overflow-x-auto overscroll-x-contain pb-fib-13"}`}
         >
           <motion.div
             ref={trackRef}
-            className="flex w-max gap-5 px-[max(var(--gutter),calc((100vw-80rem)/2))] lg:gap-7"
+            className="flex w-max gap-fib-21 px-[max(var(--gutter),calc((100vw-80rem)/2))] lg:gap-fib-34"
             style={{ x }}
           >
             {items.map((s) => {
@@ -267,14 +267,14 @@ export default function ServicesGallery() {
                     />
                     {/* how it works, drawn over the dimmed picture */}
                     {hovered === s.key && spec && (
-                      <div className="absolute inset-0 flex items-center justify-center p-4">
+                      <div className="absolute inset-0 flex items-center justify-center p-fib-13">
                         <Schematic spec={spec} flip={isAr} className="h-full max-h-[13rem] w-full" />
                       </div>
                     )}
                   </div>
-                  <h3 className="t-title mt-5">{s.title}</h3>
-                  <p className="t-body mt-2 line-clamp-3">{s.desc}</p>
-                  <span className="mt-4 inline-flex min-h-11 items-center gap-2 text-[0.875rem] font-semibold text-ink-2 transition-colors duration-300 group-hover:text-ink">
+                  <h3 className="t-title mt-fib-21">{s.title}</h3>
+                  <p className="t-body mt-fib-8 line-clamp-3">{s.desc}</p>
+                  <span className="mt-fib-13 inline-flex min-h-11 items-center gap-fib-8 text-sm font-semibold text-ink-2 transition-colors duration-300 group-hover:text-ink">
                     {t.cta.viewDetails}
                     <ArrowUpRight className={arrow} aria-hidden />
                   </span>
@@ -286,7 +286,7 @@ export default function ServicesGallery() {
 
         {/* how far along the row */}
         {pinned && (
-          <div className="shell mt-6">
+          <div className="shell mt-fib-21">
             <div className="h-px bg-rule-strong" aria-hidden>
               <motion.div
                 className="h-px origin-left bg-signal rtl:origin-right"

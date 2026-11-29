@@ -147,30 +147,30 @@ export default function IndustryReel<T>({
     <section
       id={id}
       ref={sectionRef}
-      className={`relative scroll-mt-24 ${className}`}
+      className={`relative scroll-mt-fib-89 ${className}`}
       style={pinned ? { height: `calc(100svh + ${travel}px)` } : undefined}
     >
       <div
         className={
           pinned
-            ? "sticky top-0 flex h-[100svh] flex-col justify-center overflow-clip pb-8 pt-24"
-            : "py-[calc(var(--section-gap)*0.7)]"
+            ? "sticky top-0 flex h-[100svh] flex-col justify-center overflow-clip pb-fib-34 pt-fib-89"
+            : "py-[calc(var(--section-gap)*0.786)]"
         }
       >
-        {head ? <div className="shell mb-9">{head}</div> : null}
+        {head ? <div className="shell mb-fib-34">{head}</div> : null}
 
         <div
           ref={viewRef}
           className={
             pinned
               ? ""
-              : "snap-x snap-mandatory scroll-px-[var(--gutter)] overflow-x-auto overscroll-x-contain pb-4"
+              : "snap-x snap-mandatory scroll-px-[var(--gutter)] overflow-x-auto overscroll-x-contain pb-fib-13"
           }
         >
           <motion.ul
             ref={trackRef}
             aria-label={label}
-            className="flex w-max gap-5 px-[max(var(--gutter),calc((100vw-80rem)/2))] lg:gap-7"
+            className="flex w-max gap-fib-21 px-[max(var(--gutter),calc((100vw-80rem)/2))] lg:gap-fib-34"
             style={{ x, skewX: lean }}
           >
             {items.map((item, i) => (
@@ -195,7 +195,7 @@ export default function IndustryReel<T>({
 
         {/* how far along the row */}
         {pinned ? (
-          <div aria-hidden className="shell mt-7 flex items-center gap-5">
+          <div aria-hidden className="shell mt-fib-34 flex items-center gap-fib-21">
             <span dir="ltr" className="t-data flex-none text-ink-3">
               <span className="text-signal-text">{two(current + 1)}</span>
               {` / ${two(items.length)}`}

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useLite } from "../../lib/perf";
 import { SPRING_SCROLL } from "../../lib/motion";
 
 /**
@@ -27,7 +28,10 @@ export interface DriftProps {
 }
 
 export default function Drift({ children, distance = 36, className }: DriftProps) {
-  const reduce = useReducedMotion();
+  const prefersReduced = useReducedMotion();
+  // Lite mode (src/lib/perf.ts) stills the same things reduced motion does.
+  const lite = useLite();
+  const reduce = prefersReduced || lite;
   const ref = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState(false);
 

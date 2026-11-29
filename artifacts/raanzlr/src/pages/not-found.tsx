@@ -44,7 +44,7 @@ function LostSignal() {
   const reduce = useReducedMotion();
   const still = { duration: 0 };
   return (
-    <div className="flex w-full items-center gap-4 sm:gap-6">
+    <div className="flex w-full items-center gap-fib-13 sm:gap-fib-21">
       {/* Hollow in both languages: these are digits, so the outline has no
           letter joins to cut across. */}
       <p
@@ -61,7 +61,7 @@ function LostSignal() {
       <svg
         viewBox="0 0 520 64"
         preserveAspectRatio="xMinYMid meet"
-        className="h-10 min-w-0 max-w-[32rem] flex-1 sm:h-14 rtl:-scale-x-100"
+        className="h-10 min-w-0 max-w-[34rem] flex-1 sm:h-14 rtl:-scale-x-100"
         aria-hidden="true"
         focusable="false"
         fill="none"
@@ -146,10 +146,10 @@ export default function NotFound() {
       <PageSheet>
         {/* WAYS BACK: six picture links; the middle column drifts against
             the scroll. */}
-        <section className="pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.62)]">
+        <section className="pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.618)]">
           <div className="shell">
             <SectionHead title={isAr ? "روابط مفيدة" : "Helpful links"} />
-            <ul className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+            <ul className="mt-fib-55 grid gap-x-fib-34 gap-y-fib-55 sm:grid-cols-2 lg:mt-fib-55 lg:grid-cols-3">
               {HELPFUL_LINKS.map((l, i) => (
                 <li key={l.to}>
                   <Drift distance={i % 3 === 1 ? 26 : 0}>
@@ -164,14 +164,14 @@ export default function NotFound() {
                         dark
                         from={i % 2 ? "end" : "start"}
                         delay={(i % 3) * 0.08}
-                        className="aspect-[16/10] w-full"
+                        className="aspect-[1.618/1] w-full"
                         imgClassName="ease-move [--ease-ms:700ms] group-hover:scale-105 group-focus-visible:scale-105"
                       >
                         <div className="absolute inset-0 bg-gradient-to-t from-canvas/70 via-transparent to-transparent" />
                       </RevealImage>
                       <Rise
                         delay={(i % 3) * 0.08 + 0.1}
-                        className="flex min-h-14 items-center justify-between gap-4 border-b border-rule pt-3 group-hover:border-signal"
+                        className="flex min-h-14 items-center justify-between gap-fib-13 border-b border-rule pt-fib-13 group-hover:border-signal"
                       >
                         <span className="t-title">{isAr ? l.ar : l.en}</span>
                         <ArrowUpRight className={arrow} aria-hidden />

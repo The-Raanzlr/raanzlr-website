@@ -92,7 +92,7 @@ function toBlocks(lines: readonly string[]): Block[] {
   return blocks;
 }
 
-const bodyText = "t-body text-[1.0625rem]";
+const bodyText = "t-body text-lg";
 
 function Line({ text, rtl }: { text: string; rtl: boolean }) {
   if (EMAIL.test(text)) {
@@ -100,7 +100,7 @@ function Line({ text, rtl }: { text: string; rtl: boolean }) {
       <p>
         <a
           href={`mailto:${text}`}
-          className="focus-ring inline-flex min-h-11 items-center text-[1.0625rem] font-semibold text-signal-text"
+          className="focus-ring inline-flex min-h-11 items-center text-lg font-semibold text-signal-text"
         >
           <span dir="ltr" className="link-draw">
             {text}
@@ -150,9 +150,9 @@ function Clause({
   const titleId = `${id}-title`;
 
   return (
-    <section ref={ref} id={id} aria-labelledby={titleId} className="scroll-mt-28 pb-12 lg:pb-16">
+    <section ref={ref} id={id} aria-labelledby={titleId} className="scroll-mt-fib-89 pb-fib-55 lg:pb-fib-55">
       <DrawRule />
-      <div className="flex items-start gap-4 pt-8">
+      <div className="flex items-start gap-fib-13 pt-fib-34">
         <span
           aria-hidden
           className={`ease-fade flex h-11 w-11 flex-none items-center justify-center rounded-xl border ${
@@ -167,15 +167,15 @@ function Clause({
           <span aria-hidden className="t-data block text-signal-text">
             {String(index + 1).padStart(2, "0")}
           </span>
-          <Words as="h2" id={titleId} className="t-title mt-1" text={section.title} />
+          <Words as="h2" id={titleId} className="t-title mt-fib-5" text={section.title} />
         </div>
       </div>
-      <Rise className="mt-6 max-w-[36rem] space-y-4 sm:ms-[3.75rem]" delay={0.1}>
+      <Rise className="mt-fib-21 max-w-[34rem] space-y-fib-13 sm:ms-fib-55" delay={0.1}>
         {toBlocks(section.content).map((block, i) =>
           block.kind === "list" ? (
-            <ul key={i} className="space-y-2.5">
+            <ul key={i} className="space-y-fib-8">
               {block.items.map((item, j) => (
-                <li key={j} className={`relative ps-6 ${bodyText}`}>
+                <li key={j} className={`relative ps-fib-21 ${bodyText}`}>
                   <span
                     aria-hidden
                     className="absolute start-1 top-[0.75em] h-1.5 w-1.5 rounded-full bg-signal"
@@ -233,13 +233,13 @@ export default function LegalDocument({
       />
 
       <PageSheet>
-        <section className="pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.62)]">
-          <div className="shell lg:grid lg:grid-cols-12 lg:gap-x-8">
+        <section className="pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.618)]">
+          <div className="shell lg:grid lg:grid-cols-13 lg:gap-x-fib-34">
             {/* CONTENTS: above the text on narrow screens, pinned beside it
                 on wide ones. */}
-            <nav aria-label={navLabel} className="mb-14 lg:col-span-4 lg:mb-0">
+            <nav aria-label={navLabel} className="mb-fib-55 lg:col-span-5 lg:mb-0">
               <div className="lg:sticky lg:top-28">
-                <span aria-hidden className="mb-5 hidden h-px bg-rule lg:block">
+                <span aria-hidden className="mb-fib-21 hidden h-px bg-rule lg:block">
                   <motion.span
                     className="block h-px origin-left bg-signal rtl:origin-right"
                     style={{ scaleX: read }}
@@ -259,7 +259,7 @@ export default function LegalDocument({
                         <a
                           href={`#${ids[i]}`}
                           aria-current={current ? "location" : undefined}
-                          className={`focus-ring group flex min-h-11 items-center gap-3 ps-5 text-[0.9375rem] font-medium ${
+                          className={`focus-ring group flex min-h-11 items-center gap-fib-13 ps-fib-21 text-base font-medium ${
                             current ? "text-ink" : "text-ink-2 hover:text-ink"
                           }`}
                         >
@@ -294,7 +294,7 @@ export default function LegalDocument({
               {children ? (
                 <>
                   <DrawRule tone="signal" />
-                  <Rise className="flex flex-wrap gap-3 pt-10 sm:ms-[3.75rem]">{children}</Rise>
+                  <Rise className="flex flex-wrap gap-fib-13 pt-fib-34 sm:ms-fib-55">{children}</Rise>
                 </>
               ) : null}
             </div>

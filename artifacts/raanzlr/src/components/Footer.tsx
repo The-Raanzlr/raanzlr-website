@@ -57,13 +57,13 @@ function Column({ title, links }: { title: string; links: { href: string; en: st
   const { isAr, localizedPath } = useLang();
   return (
     <div>
-      <h2 className="t-label mb-4 font-semibold">{title}</h2>
-      <ul className="space-y-1">
+      <h2 className="t-label mb-fib-13 font-semibold">{title}</h2>
+      <ul className="space-y-fib-5">
         {links.map((l) => (
           <li key={l.href}>
             <Link
               to={localizedPath(l.href)}
-              className="focus-ring inline-flex min-h-9 items-center text-[0.9375rem] text-ink-2 transition-colors duration-200 hover:text-ink"
+              className="focus-ring inline-flex min-h-9 items-center text-base text-ink-2 transition-colors duration-200 hover:text-ink"
             >
               <span className="link-draw">{isAr ? l.ar : l.en}</span>
             </Link>
@@ -79,37 +79,37 @@ export default function Footer() {
 
   return (
     <footer className="relative border-t border-rule bg-paper text-ink">
-      <div className="shell py-14 lg:py-16">
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4 lg:grid-cols-12">
+      <div className="shell py-fib-55 lg:py-fib-55">
+        <div className="grid grid-cols-2 gap-x-fib-34 gap-y-fib-34 md:grid-cols-4 lg:grid-cols-13">
           {/* The brand sits inside the footer, as its first column: no
               separate band above it. */}
           <motion.div
-            className="col-span-2 space-y-3 md:col-span-4 lg:col-span-5"
+            className="col-span-2 space-y-fib-13 md:col-span-4 lg:col-span-5"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={IN_VIEW}
             transition={{ duration: 0.7, ease: EASE_OUT }}
           >
-            <Link to={localizedPath("/")} className="focus-ring group flex w-fit items-center gap-3">
+            <Link to={localizedPath("/")} className="focus-ring group flex w-fit items-center gap-fib-13">
               <img src="/logo-raanzlr.webp" alt={isAr ? "شعار راانزلر" : "Raanzlr logo"} width="160" height="92" loading="lazy" className="h-9 w-auto transition-transform duration-500 ease-out group-hover:translate-x-1 rtl:order-last" />
               {/* Dark wordmark for light theme, light wordmark for dark theme */}
               <img src="/Raanzlr-280-dark.webp" srcSet="/Raanzlr-280-dark.webp 280w, /Raanzlr-dark.webp 560w" sizes="190px" alt={isAr ? "راانزلر Raanzlr" : "Raanzlr"} width="280" height="42" loading="lazy" className="h-7 w-auto dark:hidden" />
               <img src="/Raanzlr-280.webp" srcSet="/Raanzlr-280.webp 280w, /Raanzlr.webp 560w" sizes="190px" alt={isAr ? "راانزلر Raanzlr" : "Raanzlr"} width="280" height="42" loading="lazy" className="hidden h-7 w-auto dark:block" />
             </Link>
-            <p className="t-body max-w-[24rem] pb-2 pt-2">{t.footer.tagline}</p>
+            <p className="t-body max-w-[26.7rem] pb-fib-8 pt-fib-8">{t.footer.tagline}</p>
             <a
               href="mailto:info@raanzlr.com"
               onClick={() => trackEmailClick("footer", lang)}
-              className="focus-ring flex min-h-9 w-fit items-center gap-2.5 text-[0.9375rem] text-ink-2 transition-colors duration-200 hover:text-ink"
+              className="focus-ring flex min-h-9 w-fit items-center gap-fib-8 text-base text-ink-2 transition-colors duration-200 hover:text-ink"
             >
               <Mail aria-hidden className="h-4 w-4 flex-none text-signal-text" />
               <span className="link-draw">info@raanzlr.com</span>
             </a>
-            <div className="flex items-start gap-2.5 text-[0.9375rem] text-ink-2">
-              <MapPin aria-hidden className="mt-0.5 h-4 w-4 flex-none text-signal-text" />
+            <div className="flex items-start gap-fib-8 text-base text-ink-2">
+              <MapPin aria-hidden className="mt-fib-2 h-4 w-4 flex-none text-signal-text" />
               <span>{t.about.address}</span>
             </div>
-            <div className="flex items-center gap-2 pt-3">
+            <div className="flex items-center gap-fib-8 pt-fib-13">
               {SOCIAL.map((s) => (
                 <a
                   key={s.key}
@@ -118,7 +118,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="focus-ring flex h-11 w-11 items-center justify-center rounded-[0.625rem] border border-rule text-ink-3 transition-colors duration-200 hover:border-ink-3 hover:text-ink"
+                  className="focus-ring flex h-11 w-11 items-center justify-center rounded-md border border-rule text-ink-3 transition-colors duration-200 hover:border-ink-3 hover:text-ink"
                 >
                   <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
                     <path d={s.path} />
@@ -128,10 +128,10 @@ export default function Footer() {
             </div>
           </motion.div>
 
-          <div className="lg:col-span-2 lg:col-start-7">
+          <div className="lg:col-span-3 lg:col-start-6">
             <Column title={isAr ? "الشركة" : "Company"} links={LINKS.company} />
           </div>
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3">
             <Column title={isAr ? "الموارد" : "Resources"} links={LINKS.resources} />
           </div>
           <div className="lg:col-span-2">
@@ -139,7 +139,7 @@ export default function Footer() {
             <Link
               to={localizedPath("/contact")}
               onClick={() => trackCta(isAr ? "تواصل معنا" : "Contact Us", "footer_cta")}
-              className="btn btn-signal mt-6"
+              className="btn btn-signal mt-fib-21"
             >
               {isAr ? "تواصل معنا" : "Contact Us"}
               <ArrowUpRight aria-hidden className="h-4 w-4 rtl:-scale-x-100" />
@@ -147,7 +147,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-rule pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-fib-55 flex flex-col gap-fib-13 border-t border-rule pt-fib-21 sm:flex-row sm:items-center sm:justify-between">
           <p className="t-label">
             © {new Date().getFullYear()} {isAr ? "راانزلر Raanzlr" : "Raanzlr"}. {t.footer.rights}
           </p>

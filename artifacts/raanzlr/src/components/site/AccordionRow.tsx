@@ -53,9 +53,9 @@ export default function AccordionRow({
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-controls={answerId}
-          className="focus-ring group flex min-h-[4.5rem] w-full items-center justify-between gap-6 py-5 text-start"
+          className="focus-ring group flex min-h-[4.5rem] w-full items-center justify-between gap-fib-21 py-fib-21 text-start"
         >
-          <span className="text-[1.0625rem] font-semibold leading-snug text-ink sm:text-[1.1875rem]">
+          <span className="text-lg font-semibold leading-snug text-ink sm:text-lg">
             {question}
           </span>
           <span
@@ -81,7 +81,7 @@ export default function AccordionRow({
         }}
       >
         <div className="overflow-hidden">
-          {children ?? <p className="t-body max-w-[40rem] pb-7">{answer}</p>}
+          {children ?? <p className="t-body max-w-[43.2rem] pb-fib-34">{answer}</p>}
         </div>
       </div>
     </div>

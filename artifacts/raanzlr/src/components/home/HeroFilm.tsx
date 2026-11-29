@@ -8,6 +8,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
+import { useLite } from "../../lib/perf";
 
 /**
  * Hero film: the 15-second brand loop ("Signal") as the hero's full-bleed
@@ -35,6 +36,7 @@ const FOCUS = "object-[50%_58%] lg:ltr:object-[72%_34%] lg:rtl:object-[28%_34%]"
 
 export default function HeroFilm({ isAr, paused }: { isAr: boolean; paused: boolean }) {
   const reduce = useReducedMotion();
+  const lite = useLite();
   const videoRef = useRef<HTMLVideoElement>(null);
   const viewport = useRef({ w: 1440, h: 900 });
 
@@ -127,7 +129,11 @@ export default function HeroFilm({ isAr, paused }: { isAr: boolean; paused: bool
     >
       <motion.div
         className="absolute -inset-7"
-        style={reduce ? undefined : { scale, opacity: dim, x: shiftX, y: shiftY }}
+        // will-change keeps the film on its own GPU layer, so the scroll push-in
+        // and dim move a texture. Without it every scroll frame rebuilt the
+        // page's layer tree, the largest single cost on a slow phone.
+        // In lite mode the film stays put while the next section covers it.
+        style={reduce || lite ? undefined : { scale, opacity: dim, x: shiftX, y: shiftY, willChange: "transform, opacity" }}
       >
         {/* First frame, in the HTML from the start. */}
         <picture>

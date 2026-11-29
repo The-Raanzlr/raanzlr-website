@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { isLite, onLite } from "../../lib/perf";
 
 /**
  * The living background behind the page sections.
@@ -13,7 +14,9 @@ import React, { useEffect, useRef } from "react";
  * - one canvas, a dozen or so polylines, drawn at 30 frames a second
  * - device pixel ratio capped at 1.5
  * - stops when the layer is off screen or the tab is hidden
- * - one still frame, no loop, under prefers-reduced-motion
+ * - one still frame, no loop, under prefers-reduced-motion or lite mode
+ * - it times its own drawing and steps down if the device is slow: first to
+ *   coarser lines at 20 frames a second, then to a still frame
  *
  * Decorative: aria-hidden, and it never takes pointer events.
  */
@@ -32,8 +35,12 @@ interface Pulse {
 }
 
 const TAU = Math.PI * 2;
-const FRAME_MS = 1000 / 30;
 const PAD = 60;
+// Quality steps: 0 full, 1 coarser and slower, 2 a still frame.
+const FRAME_MS = [1000 / 30, 1000 / 20];
+const DPR_CAP = [1.5, 1];
+// Script time one frame of drawing may take before the next step down.
+const BUDGET_MS = 5;
 
 function hexToRgb(value: string, fallback: RGB): RGB {
   const hex = value.trim().replace("#", "");
@@ -67,6 +74,9 @@ export default function SignalBackdrop({ className = "" }: { className?: string 
     let seeds: Seed[] = [];
     let pulses: Pulse[] = [];
     let lastSpawn = 0;
+    let quality = 0;
+    let cost = 0; // running average of the script time of one draw
+    let timed = 0;
     const pointer = { x: 0, y: 0, k: 0, target: 0 };
 
     let seed = 29;
@@ -88,7 +98,11 @@ export default function SignalBackdrop({ className = "" }: { className?: string 
       const r = wrap.getBoundingClientRect();
       w = r.width;
       h = r.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      // Phones have dense screens and weaker graphics chips: soft hairlines do
+      // not need the extra pixels there, and drawing 2.25 times fewer is a
+      // real saving on every frame.
+      const coarse = window.matchMedia("(pointer: coarse)").matches;
+      dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1 : DPR_CAP[Math.min(quality, 1)]);
       canvas.width = Math.max(1, Math.round(w * dpr));
       canvas.height = Math.max(1, Math.round(h * dpr));
 
@@ -142,7 +156,7 @@ export default function SignalBackdrop({ className = "" }: { className?: string 
       fade.addColorStop(1, rgba(ink, 0));
       ctx.strokeStyle = fade;
       ctx.lineWidth = 1;
-      const step = Math.max(16, w / 80);
+      const step = quality === 0 ? Math.max(16, w / 80) : Math.max(28, w / 44);
       for (const s of seeds) {
         ctx.beginPath();
         ctx.moveTo(0, lineY(s, 0, t, scroll));
@@ -187,14 +201,26 @@ export default function SignalBackdrop({ className = "" }: { className?: string 
     let raf = 0;
     let last = 0;
     let inView = true;
-    const shouldRun = () => !reduce && inView && document.visibilityState === "visible";
+    const shouldRun = () =>
+      !reduce && quality < 2 && !isLite() && inView && document.visibilityState === "visible";
     const frame = (now: number) => {
       raf = 0;
       const elapsed = now - last;
-      if (elapsed >= FRAME_MS - 1) {
+      if (elapsed >= FRAME_MS[Math.min(quality, 1)] - 1) {
         last = now;
         pointer.k += (pointer.target - pointer.k) * 0.14;
+        const began = performance.now();
         draw(now, Math.min(elapsed / 1000, 0.08));
+        // Time the drawing; a device that cannot afford it gets a lighter one.
+        const took = performance.now() - began;
+        cost = timed ? cost * 0.9 + took * 0.1 : took;
+        timed += 1;
+        if (timed > 45 && cost > BUDGET_MS) {
+          quality += 1;
+          timed = 0;
+          measure();
+          draw(now, 0);
+        }
       }
       if (shouldRun()) raf = requestAnimationFrame(frame);
     };
@@ -238,6 +264,13 @@ export default function SignalBackdrop({ className = "" }: { className?: string 
     still();
     kick();
 
+    // Lite mode can switch on while the page is open: stop where we are.
+    const offLite = onLite(() => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      still();
+    });
+
     const resizeObserver = new ResizeObserver(onResize);
     resizeObserver.observe(wrap);
     const viewObserver = new IntersectionObserver((entries) => {
@@ -255,6 +288,7 @@ export default function SignalBackdrop({ className = "" }: { className?: string 
 
     return () => {
       cancelAnimationFrame(raf);
+      offLite();
       resizeObserver.disconnect();
       viewObserver.disconnect();
       themeObserver.disconnect();

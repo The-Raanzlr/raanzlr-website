@@ -31,7 +31,7 @@ import { scenarioArt } from "./ScenarioArt";
  * - cta             text of the "view details" line
  * - heading         heading level of the title: "h2" (default) or "h3"
  * - frameClassName  classes that size the picture frame
- *                   (default "aspect-[16/10] w-full")
+ *                   (default "aspect-[1.618/1] w-full")
  * - from            edge the picture wipes in from (see RevealImage)
  * - delay           seconds to wait before the card reveals
  * - className       classes for the link, for example a column span
@@ -65,7 +65,7 @@ export default function ScenarioCard({
   figuresLabel,
   cta,
   heading: Heading = "h2",
-  frameClassName = "aspect-[16/10] w-full",
+  frameClassName = "aspect-[1.618/1] w-full",
   from = "bottom",
   delay = 0,
   className = "",
@@ -99,27 +99,27 @@ export default function ScenarioCard({
       >
         {/* the system the scenario describes, drawn over the dimmed picture */}
         {hovered && art.spec ? (
-          <div className="absolute inset-0 flex items-center justify-center p-5">
+          <div className="absolute inset-0 flex items-center justify-center p-fib-21">
             <Schematic spec={art.spec} flip={isAr} className="h-full max-h-[15rem] w-full" />
           </div>
         ) : null}
       </RevealImage>
 
-      <Rise delay={delay + 0.1} className="pt-5">
-        <div className="mb-3 flex flex-wrap gap-2">
+      <Rise delay={delay + 0.1} className="pt-fib-21">
+        <div className="mb-fib-13 flex flex-wrap gap-fib-8">
           <Pill tone="signal">{tag}</Pill>
           {industry ? <Pill>{industry}</Pill> : null}
         </div>
         <Heading className="t-title">{title}</Heading>
-        {desc ? <p className="t-body mt-2 max-w-[38rem]">{desc}</p> : null}
+        {desc ? <p className="t-body mt-fib-8 max-w-[34rem]">{desc}</p> : null}
 
-        <DrawRule className="mt-5" delay={delay + 0.2} />
-        <p className="pt-4 text-[0.8125rem] font-medium text-ink-3">{figuresLabel}</p>
-        <dl className="mt-2 grid grid-cols-3 gap-x-5">
+        <DrawRule className="mt-fib-21" delay={delay + 0.2} />
+        <p className="pt-fib-13 text-xs font-medium text-ink-3">{figuresLabel}</p>
+        <dl className="mt-fib-8 grid grid-cols-3 gap-x-fib-21">
           {figures.map((f, i) => (
             <div key={i} className="flex flex-col-reverse justify-end">
-              <dt className="mt-1.5 text-[0.8125rem] leading-snug text-ink-2">{f.label}</dt>
-              <dd className="font-display text-[1.625rem] font-bold leading-none text-signal-text">
+              <dt className="mt-fib-5 text-xs leading-snug text-ink-2">{f.label}</dt>
+              <dd className="font-display text-2xl font-bold leading-none text-signal-text">
                 <span dir="ltr" className="inline-block">
                   {f.value}
                 </span>
@@ -128,7 +128,7 @@ export default function ScenarioCard({
           ))}
         </dl>
 
-        <span className="mt-4 inline-flex min-h-11 items-center gap-2 text-[0.875rem] font-semibold text-ink-2 group-hover:text-ink">
+        <span className="mt-fib-13 inline-flex min-h-11 items-center gap-fib-8 text-sm font-semibold text-ink-2 group-hover:text-ink">
           {cta}
           <ArrowUpRight className={arrow} aria-hidden />
         </span>

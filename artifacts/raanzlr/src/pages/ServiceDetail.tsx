@@ -188,7 +188,7 @@ function HelpRow({ children, index }: { children: React.ReactNode; index: number
   return (
     <motion.li
       ref={ref}
-      className="flex items-start gap-4 border-b border-rule py-5"
+      className="flex items-start gap-fib-13 border-b border-rule py-fib-21"
       initial={{ opacity: 0, y: 14 }}
       animate={seen ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
       transition={
@@ -197,7 +197,7 @@ function HelpRow({ children, index }: { children: React.ReactNode; index: number
           : { duration: 0.7, ease: EASE_OUT, delay }
       }
     >
-      <svg viewBox="0 0 24 24" className="mt-0.5 h-6 w-6 flex-none" aria-hidden="true" focusable="false">
+      <svg viewBox="0 0 24 24" className="mt-fib-2 h-6 w-6 flex-none" aria-hidden="true" focusable="false">
         <circle cx={12} cy={12} r={10.25} fill="none" stroke="var(--rule-strong)" strokeWidth={1.5} />
         <motion.path
           d="M7.5 12.4l3.1 3.1 5.9-6.6"
@@ -211,7 +211,7 @@ function HelpRow({ children, index }: { children: React.ReactNode; index: number
           transition={reduce ? { duration: 0 } : { duration: 0.6, ease: EASE_OUT, delay: delay + 0.3 }}
         />
       </svg>
-      <span className="text-[1.0625rem] font-medium leading-snug text-ink">{children}</span>
+      <span className="text-lg font-medium leading-snug text-ink">{children}</span>
     </motion.li>
   );
 }
@@ -219,10 +219,10 @@ function HelpRow({ children, index }: { children: React.ReactNode; index: number
 /** A ticked list inside one half of the split panel. */
 function TickList({ items }: { items: readonly string[] }) {
   return (
-    <ul className="mt-7">
+    <ul className="mt-fib-34">
       {items.map((item, i) => (
-        <Rise as="li" key={i} delay={i * 0.07} className="flex items-start gap-3.5 border-t border-rule py-4">
-          <Check aria-hidden className="mt-1 h-4 w-4 flex-none text-signal-text" />
+        <Rise as="li" key={i} delay={i * 0.07} className="flex items-start gap-fib-13 border-t border-rule py-fib-13">
+          <Check aria-hidden className="mt-fib-5 h-4 w-4 flex-none text-signal-text" />
           <span className="t-body text-ink">{item}</span>
         </Rise>
       ))}
@@ -355,7 +355,7 @@ export default function ServiceDetail() {
           <>
             <Link
               to="/services"
-              className="focus-ring group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium text-ink-2 hover:text-ink"
+              className="focus-ring group inline-flex min-h-11 items-center gap-fib-8 text-base font-medium text-ink-2 hover:text-ink"
             >
               <ArrowLeft
                 aria-hidden
@@ -376,17 +376,17 @@ export default function ServiceDetail() {
       <PageSheet>
         {/* FACTS: three capability facts, each under a line that draws in. */}
         {rich && (
-          <section className="pt-[calc(var(--section-gap)*0.55)]">
+          <section className="pt-[calc(var(--section-gap)*0.618)]">
             <div className="shell">
-              <ul className="grid gap-x-8 gap-y-9 sm:grid-cols-3">
+              <ul className="grid gap-x-fib-34 gap-y-fib-34 sm:grid-cols-3">
                 {rich.metrics.map((m, i) => (
                   <li key={i}>
                     <DrawRule tone="signal" delay={i * 0.12} />
-                    <Rise delay={0.1 + i * 0.12} className="pt-6">
-                      <p className="t-title text-[length:clamp(1.625rem,1.15rem_+_1.6vw,2.5rem)] leading-[1.1]">
+                    <Rise delay={0.1 + i * 0.12} className="pt-fib-21">
+                      <p className="t-title text-[length:clamp(1.625rem,1.15rem_+_1.6vw,2.5rem)] leading-[1.128]">
                         {m.value}
                       </p>
-                      <p className="t-body mt-3 max-w-[22rem]">{m.label}</p>
+                      <p className="t-body mt-fib-13 max-w-[21rem]">{m.label}</p>
                     </Rise>
                   </li>
                 ))}
@@ -398,26 +398,26 @@ export default function ServiceDetail() {
         {/* OVERVIEW: the long description fills in as it is read; then what
             it changes for you, beside the service drawn as a schematic. */}
         <section className="section-pad">
-          <div className="shell lg:grid lg:grid-cols-12 lg:gap-x-8">
-            <Words as="h2" className="t-section lg:col-span-4" text={isAr ? "نظرة عامة" : "Overview"} />
-            <ScrubText className="t-statement mt-8 lg:col-span-8 lg:mt-1" text={service.long} />
+          <div className="shell lg:grid lg:grid-cols-13 lg:gap-x-fib-34">
+            <Words as="h2" className="t-section lg:col-span-5" text={isAr ? "نظرة عامة" : "Overview"} />
+            <ScrubText className="t-statement mt-fib-34 lg:col-span-8 lg:mt-fib-5" text={service.long} />
           </div>
 
-          <div className="shell mt-[calc(var(--section-gap)*0.72)] lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-8">
+          <div className="shell mt-[calc(var(--section-gap)*0.786)] lg:grid lg:grid-cols-13 lg:items-center lg:gap-x-fib-34">
             {spec ? (
               <SchematicPicture
                 src={helpsPicture}
                 spec={spec}
                 flip={isAr}
                 from="start"
-                className="aspect-[5/4] w-full lg:col-span-6"
+                className="aspect-[1.272/1] w-full lg:col-span-8"
               />
             ) : (
-              <RevealImage src={helpsPicture} from="start" className="aspect-[5/4] w-full lg:col-span-6" />
+              <RevealImage src={helpsPicture} from="start" className="aspect-[1.272/1] w-full lg:col-span-8" />
             )}
-            <div className="mt-10 lg:col-span-5 lg:col-start-8 lg:mt-0">
+            <div className="mt-fib-34 lg:col-span-5 lg:col-start-9 lg:mt-0">
               <Words as="h2" className="t-section" text={isAr ? "كيف يساعدك هذا" : "How This Helps You"} />
-              <ul className="mt-8 border-t border-rule">
+              <ul className="mt-fib-34 border-t border-rule">
                 {service.helps.map((h: string, i: number) => (
                   <HelpRow key={i} index={i}>
                     {h}
@@ -431,8 +431,8 @@ export default function ServiceDetail() {
         {/* CAPABILITIES: the heading holds while the list scrolls. */}
         {rich && (
           <section className="section-pad border-t border-rule bg-paper-2/50">
-            <div className="shell lg:grid lg:grid-cols-12 lg:gap-x-8">
-              <div className="lg:col-span-4">
+            <div className="shell lg:grid lg:grid-cols-13 lg:gap-x-fib-34">
+              <div className="lg:col-span-5">
                 <div className="lg:sticky lg:top-28">
                   <Words
                     as="h2"
@@ -441,13 +441,13 @@ export default function ServiceDetail() {
                   />
                 </div>
               </div>
-              <ol className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:col-span-8 lg:mt-0">
+              <ol className="mt-fib-34 grid gap-x-fib-34 sm:grid-cols-2 lg:col-span-8 lg:mt-0">
                 {rich.capabilities.map((c, i) => (
                   <Rise
                     as="li"
                     key={i}
                     delay={(i % 2) * 0.08}
-                    className="group relative border-t border-rule py-7"
+                    className="group relative border-t border-rule py-fib-34"
                   >
                     {/* the top rule lights up under the pointer */}
                     <span
@@ -457,8 +457,8 @@ export default function ServiceDetail() {
                     <span aria-hidden className="t-data text-signal-text">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="t-title mt-3 text-[1.25rem]">{c.title}</h3>
-                    <p className="t-body mt-2">{c.desc}</p>
+                    <h3 className="t-title mt-fib-13 text-xl">{c.title}</h3>
+                    <p className="t-body mt-fib-8">{c.desc}</p>
                   </Rise>
                 ))}
               </ol>
@@ -471,13 +471,13 @@ export default function ServiceDetail() {
           <section className="section-pad border-t border-rule">
             <div className="shell">
               <Rise className="grid overflow-clip rounded-3xl border border-rule lg:grid-cols-2">
-                <div className="bg-paper-2/80 p-7 sm:p-10 lg:p-12">
-                  <Words as="h3" className="t-title lg:text-[2rem]" text={L("For your company", "لشركتك")} />
+                <div className="bg-paper-2/80 p-fib-34 sm:p-fib-34 lg:p-fib-55">
+                  <Words as="h3" className="t-title lg:text-3xl" text={L("For your company", "لشركتك")} />
                   <TickList items={rich.forCompanies} />
                 </div>
-                <div className="dark relative isolate overflow-clip bg-canvas p-7 text-ink sm:p-10 lg:p-12">
+                <div className="dark relative isolate overflow-clip bg-canvas p-fib-34 text-ink sm:p-fib-34 lg:p-fib-55">
                   <PanelPicture src={audiencePicture} />
-                  <Words as="h3" className="t-title lg:text-[2rem]" text={L("For your customers", "لعملائك")} />
+                  <Words as="h3" className="t-title lg:text-3xl" text={L("For your customers", "لعملائك")} />
                   <TickList items={rich.forCustomers} />
                 </div>
               </Rise>
@@ -489,10 +489,10 @@ export default function ServiceDetail() {
         {rich && (
           <section className="section-pad border-t border-rule">
             <div className="shell">
-              <SectionHead title={rich.comparison.title} titleClassName="max-w-[54rem]" />
+              <SectionHead title={rich.comparison.title} titleClassName="max-w-[55rem]" />
               <table
                 role="table"
-                className="mt-10 block w-full text-start sm:table sm:border-separate sm:border-spacing-0 lg:mt-14"
+                className="mt-fib-34 block w-full text-start sm:table sm:border-separate sm:border-spacing-0 lg:mt-fib-55"
               >
                 <caption className="sr-only">{rich.comparison.title}</caption>
                 <thead role="rowgroup" className="block sm:table-header-group">
@@ -501,14 +501,14 @@ export default function ServiceDetail() {
                     <th
                       role="columnheader"
                       scope="col"
-                      className="pb-3 pe-4 pt-4 text-start align-bottom text-[0.9375rem] font-semibold text-ink-2 sm:px-5 sm:pb-4"
+                      className="pb-fib-13 pe-fib-13 pt-fib-13 text-start align-bottom text-base font-semibold text-ink-2 sm:px-fib-21 sm:pb-fib-13"
                     >
                       {rich.comparison.colA}
                     </th>
                     <th
                       role="columnheader"
                       scope="col"
-                      className="rounded-xl bg-signal-soft/60 px-4 pb-3 pt-4 text-start align-bottom text-[0.9375rem] font-semibold text-signal-text sm:rounded-b-none sm:rounded-t-2xl sm:px-5 sm:pb-4"
+                      className="rounded-xl bg-signal-soft/60 px-fib-13 pb-fib-13 pt-fib-13 text-start align-bottom text-base font-semibold text-signal-text sm:rounded-b-none sm:rounded-t-2xl sm:px-fib-21 sm:pb-fib-13"
                     >
                       {rich.comparison.colB}
                     </th>
@@ -529,27 +529,27 @@ export default function ServiceDetail() {
                         <th
                           role="rowheader"
                           scope="row"
-                          className="col-span-2 border-t border-rule pb-2 pt-5 text-start align-top text-[0.9375rem] font-semibold text-ink sm:w-[22%] sm:py-5 sm:pe-6"
+                          className="col-span-2 border-t border-rule pb-fib-8 pt-fib-21 text-start align-top text-base font-semibold text-ink sm:w-[23.6%] sm:py-fib-21 sm:pe-fib-21"
                         >
                           {r.aspect}
                         </th>
                         <td
                           role="cell"
-                          className="pb-4 pe-4 pt-3 align-top text-[0.9375rem] leading-relaxed text-ink-3 sm:border-t sm:border-rule sm:px-5 sm:py-5"
+                          className="pb-fib-13 pe-fib-13 pt-fib-13 align-top text-base leading-relaxed text-ink-3 sm:border-t sm:border-rule sm:px-fib-21 sm:py-fib-21"
                         >
-                          <span className="flex items-start gap-2.5">
-                            <X aria-hidden className="mt-1 h-4 w-4 flex-none text-ink-3" />
+                          <span className="flex items-start gap-fib-8">
+                            <X aria-hidden className="mt-fib-5 h-4 w-4 flex-none text-ink-3" />
                             <span>{r.a}</span>
                           </span>
                         </td>
                         <td
                           role="cell"
-                          className={`rounded-xl bg-signal-soft/60 px-4 pb-4 pt-3 align-top text-[0.9375rem] leading-relaxed text-ink sm:rounded-none sm:border-t sm:border-rule sm:px-5 sm:py-5 ${
+                          className={`rounded-xl bg-signal-soft/60 px-fib-13 pb-fib-13 pt-fib-13 align-top text-base leading-relaxed text-ink sm:rounded-none sm:border-t sm:border-rule sm:px-fib-21 sm:py-fib-21 ${
                             last ? "sm:rounded-b-2xl" : ""
                           }`}
                         >
-                          <span className="flex items-start gap-2.5">
-                            <Check aria-hidden className="mt-1 h-4 w-4 flex-none text-signal-text" />
+                          <span className="flex items-start gap-fib-8">
+                            <Check aria-hidden className="mt-fib-5 h-4 w-4 flex-none text-signal-text" />
                             <span>{r.b}</span>
                           </span>
                         </td>
@@ -568,10 +568,10 @@ export default function ServiceDetail() {
             <div className="shell">
               <SectionHead title={L("From kickoff to launch", "من الانطلاق إلى الإطلاق")} />
               <PinnedSequence
-                className="mt-6 lg:mt-0"
+                className="mt-fib-21 lg:mt-0"
                 items={rich.process}
                 stageSide="end"
-                panelClassName="lg:min-h-[50svh]"
+                panelClassName="lg:min-h-[61.8svh]"
                 stage={(active) => (
                   <PictureStage pictures={[processPicture]} active={active} total={0}>
                     <ProcessTrack count={rich.process.length} active={active} flip={isAr} />
@@ -583,8 +583,8 @@ export default function ServiceDetail() {
                     <span aria-hidden className="t-data text-signal-text">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="t-title mt-3 lg:text-[2rem]">{step.title}</h3>
-                    <p className="t-body mt-4 max-w-[30rem] text-[1.0625rem]">{step.desc}</p>
+                    <h3 className="t-title mt-fib-13 lg:text-3xl">{step.title}</h3>
+                    <p className="t-body mt-fib-13 max-w-[26.7rem] text-lg">{step.desc}</p>
                   </>
                 )}
               </PinnedSequence>
@@ -594,19 +594,19 @@ export default function ServiceDetail() {
 
         {/* STACK: the tools, as chips. */}
         {rich && (
-          <section className="border-t border-rule py-[calc(var(--section-gap)*0.62)]">
-            <div className="shell lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-8">
+          <section className="border-t border-rule py-[calc(var(--section-gap)*0.618)]">
+            <div className="shell lg:grid lg:grid-cols-13 lg:items-start lg:gap-x-fib-34">
               <Words
                 as="h2"
-                className="t-section lg:col-span-4"
+                className="t-section lg:col-span-5"
                 text={L("Tools & stack", "الأدوات والتقنيات")}
               />
-              <ul className="mt-8 flex flex-wrap gap-2.5 lg:col-span-8 lg:mt-2">
+              <ul className="mt-fib-34 flex flex-wrap gap-fib-8 lg:col-span-8 lg:mt-fib-8">
                 {rich.stack.map((s, i) => (
                   <Rise as="li" key={i} delay={i * 0.04} y={10}>
                     <span
                       dir="auto"
-                      className="t-data inline-flex min-h-10 items-center rounded-full border border-rule-strong bg-paper-2/70 px-4 text-[0.875rem] text-ink-2 hover:border-signal hover:text-ink"
+                      className="t-data inline-flex min-h-10 items-center rounded-full border border-rule-strong bg-paper-2/70 px-fib-13 text-sm text-ink-2 hover:border-signal hover:text-ink"
                     >
                       {s}
                     </span>
@@ -622,8 +622,8 @@ export default function ServiceDetail() {
             the FAQPage schema above legitimate. */}
         {faq.length > 0 && (
           <section className="section-pad border-t border-rule">
-            <div className="shell lg:grid lg:grid-cols-12 lg:gap-x-8">
-              <div className="lg:col-span-4">
+            <div className="shell lg:grid lg:grid-cols-13 lg:gap-x-fib-34">
+              <div className="lg:col-span-5">
                 <div className="lg:sticky lg:top-28">
                   <Words
                     as="h2"
@@ -632,7 +632,7 @@ export default function ServiceDetail() {
                   />
                 </div>
               </div>
-              <Rise className="mt-10 border-t border-rule lg:col-span-7 lg:col-start-6 lg:mt-0" delay={0.1}>
+              <Rise className="mt-fib-34 border-t border-rule lg:col-span-8 lg:col-start-6 lg:mt-0" delay={0.1}>
                 {faq.map((item, i) => (
                   <AccordionRow key={item.q} question={item.q} answer={item.a} defaultOpen={i === 0} />
                 ))}
@@ -649,7 +649,7 @@ export default function ServiceDetail() {
                 title={isAr ? "خدمات أخرى" : "Other Services"}
                 link={{ to: "/services", label: isAr ? "كل الخدمات" : "All services" }}
               />
-              <div className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-3 lg:mt-16">
+              <div className="mt-fib-55 grid gap-x-fib-34 gap-y-fib-55 md:grid-cols-3 lg:mt-fib-55">
                 {others.map((s: any, i: number) => (
                   <Drift key={s.key} distance={i === 1 ? 30 : 0}>
                     <ServiceCard
@@ -659,7 +659,7 @@ export default function ServiceDetail() {
                       image={s.image}
                       cta={isAr ? "تعرف أكثر" : "Learn more"}
                       delay={i * 0.08}
-                      frameClassName="aspect-[4/3] w-full"
+                      frameClassName="aspect-[1.272/1] w-full"
                     />
                   </Drift>
                 ))}

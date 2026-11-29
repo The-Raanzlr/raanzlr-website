@@ -24,6 +24,7 @@ import WhyPinned from "../components/home/WhyPinned";
 import ServicesGallery from "../components/home/ServicesGallery";
 import ScrubText from "../components/home/ScrubText";
 import { EASE_OUT, IN_VIEW, SPRING_SCROLL } from "../lib/motion";
+import { useLite } from "../lib/perf";
 
 /**
  * Homepage FAQ accordion.
@@ -47,9 +48,9 @@ function HomeFAQItem({ q, a }: { q: string; a: string }) {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls={answerId}
-        className="focus-ring group flex min-h-[4.5rem] w-full items-center justify-between gap-6 py-5 text-start"
+        className="focus-ring group flex min-h-[4.5rem] w-full items-center justify-between gap-fib-21 py-fib-21 text-start"
       >
-        <span className="text-[1.0625rem] font-semibold leading-snug text-ink sm:text-[1.1875rem]">{q}</span>
+        <span className="text-lg font-semibold leading-snug text-ink sm:text-lg">{q}</span>
         <span
           className={`flex h-9 w-9 flex-none items-center justify-center rounded-full border transition-colors duration-300 ${
             open ? "border-signal text-signal-text" : "border-rule-strong text-ink-3 group-hover:border-ink-3 group-hover:text-ink"
@@ -70,7 +71,7 @@ function HomeFAQItem({ q, a }: { q: string; a: string }) {
         }}
       >
         <div className="overflow-hidden">
-          <p className="t-body max-w-[40rem] pb-7">{a}</p>
+          <p className="t-body max-w-[43.2rem] pb-fib-34">{a}</p>
         </div>
       </div>
     </div>
@@ -85,7 +86,11 @@ function HomeFAQItem({ q, a }: { q: string; a: string }) {
  */
 function ConsoleDock({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const prefersReduced = useReducedMotion();
+  // A slow device gets the console flat and in place: tipping a layer this
+  // large in 3D on every scroll frame is one of the costlier effects here.
+  const lite = useLite();
+  const reduce = prefersReduced || lite;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 1", "start 0.3"] });
   const progress = useSpring(scrollYProgress, SPRING_SCROLL);
   const rotateX = useTransform(progress, [0, 1], [17, 0]);
@@ -93,7 +98,7 @@ function ConsoleDock({ children }: { children: React.ReactNode }) {
   const y = useTransform(progress, [0, 1], [72, 0]);
   const light = useTransform(progress, [0.2, 1], [0, 1]);
   return (
-    <div ref={ref} className="relative mt-10 lg:mt-14" style={{ perspective: "1700px" }}>
+    <div ref={ref} className="relative mt-fib-34 lg:mt-fib-55" style={{ perspective: "1700px" }}>
       {/* No blur filter here: the gradient is already soft, and a filter this
           size was one of the things making the section heavy. */}
       <motion.div
@@ -141,7 +146,9 @@ function PulseGlyph() {
  * stands still under reduced motion.
  */
 function Marquee({ items, paused }: { items: readonly string[]; paused: boolean }) {
-  const reduce = useReducedMotion();
+  const prefersReduced = useReducedMotion();
+  const lite = useLite();
+  const reduce = prefersReduced || lite;
   const { scrollY } = useScroll();
   const velocity = useVelocity(scrollY);
   const lean = useSpring(
@@ -160,7 +167,7 @@ function Marquee({ items, paused }: { items: readonly string[]; paused: boolean 
   );
   return (
     <div dir="ltr" className={`marquee overflow-clip ${paused ? "is-paused" : ""}`}>
-      <motion.div style={reduce ? undefined : { skewX: lean }}>
+      <motion.div style={reduce ? undefined : { skewX: lean, willChange: "transform" }}>
         <div className="marquee-track t-marquee">{[0, 1, 2, 3].map(row)}</div>
       </motion.div>
     </div>
@@ -186,7 +193,11 @@ function HeroLift({ children, className }: { children: React.ReactNode; classNam
   const y = useTransform(scrollY, (v) => -Math.min(v, height.current) * 0.24);
   const opacity = useTransform(scrollY, (v) => 1 - Math.min(1, v / (height.current * 0.6)));
   return (
-    <motion.div className={className} style={reduce ? undefined : { y, opacity }}>
+    <motion.div
+      className={className}
+      // Own GPU layer: lifting and fading the headline then costs no repaint.
+      style={reduce ? undefined : { y, opacity, willChange: "transform, opacity" }}
+    >
       {children}
     </motion.div>
   );
@@ -198,7 +209,17 @@ const rise = {
   viewport: IN_VIEW,
 } as const;
 
-export default function Home() {
+/**
+ * HERO: the brand film, full bleed. It is a dark stage in both themes, and
+ * on tall-enough screens it stays put while the rest of the page slides up
+ * over it like a sheet.
+ *
+ * It keeps its own pause and covered state on purpose. Both change while the
+ * visitor scrolls, and held here they re-render the hero alone. Held in the
+ * page they re-rendered every section below it, which stalled a weak phone
+ * for a third of a second at the moment the sheet covered the film.
+ */
+function HomeHero() {
   const { t, isAr } = useLang();
   const [heroPaused, setHeroPaused] = useState(false);
   // Once the sheet has fully covered the hero nobody can see it, so its
@@ -210,6 +231,45 @@ export default function Home() {
     setHeroCovered((prev) => (prev === next ? prev : next));
   });
   const heroIdle = heroPaused || heroCovered;
+
+  return (
+    <section
+      className="dark relative z-0 h-[calc(100svh-2.75rem)] min-h-[40rem] overflow-clip bg-canvas text-ink [@media(min-height:680px)]:sticky [@media(min-height:680px)]:top-0"
+      style={heroCovered ? { visibility: "hidden" } : undefined}
+    >
+      <HeroFilm isAr={isAr} paused={heroIdle} />
+      <HeroLift className="shell relative z-10 flex h-full flex-col justify-center pb-fib-144 pt-fib-89 lg:pb-fib-144 lg:pt-fib-89">
+        <div className="lg:max-w-[61.8%]">
+          <HeroHeadline isAr={isAr} onUserPause={setHeroPaused} suspended={heroCovered} />
+          <p className="settle-in t-lead mt-fib-21 max-w-[34rem]" style={{ "--i": 1 } as React.CSSProperties}>
+            {t.home.heroSub}
+          </p>
+          <div
+            className="settle-in mt-fib-34 flex flex-wrap items-center gap-fib-13"
+            style={{ "--i": 2 } as React.CSSProperties}
+          >
+            <MagneticButton to="/contact" testId="hero-cta-getstarted" ctaLocation="home_hero">
+              {isAr ? "احصل على استشارة مجانية" : t.cta.getStarted}{" "}
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
+            </MagneticButton>
+            <MagneticButton to="/services" variant="ghost" testId="hero-cta-services">
+              {t.cta.learnMore}
+            </MagneticButton>
+          </div>
+        </div>
+      </HeroLift>
+      <div
+        className="settle-in absolute inset-x-0 bottom-7 z-10 lg:bottom-9"
+        style={{ "--i": 4 } as React.CSSProperties}
+      >
+        <Marquee items={t.home.heroChips} paused={heroIdle} />
+      </div>
+    </section>
+  );
+}
+
+export default function Home() {
+  const { t, isAr } = useLang();
 
   const rail = useMemo<RailItem[]>(
     () =>
@@ -255,50 +315,16 @@ export default function Home() {
       <SEO pageKey="home" path="/" />
       <SignalRail items={rail} label={isAr ? "أقسام الصفحة" : "Page sections"} />
 
-      {/* HERO — the brand film, full bleed. It is a dark stage in both
-          themes, and on tall-enough screens it stays put while the rest of
-          the page slides up over it like a sheet. */}
-      <section
-        className="dark relative z-0 h-[calc(100svh-2.75rem)] min-h-[40rem] overflow-clip bg-canvas text-ink [@media(min-height:680px)]:sticky [@media(min-height:680px)]:top-0"
-        style={heroCovered ? { visibility: "hidden" } : undefined}
-      >
-        <HeroFilm isAr={isAr} paused={heroIdle} />
-        <HeroLift className="shell relative z-10 flex h-full flex-col justify-center pb-40 pt-24 lg:pb-44 lg:pt-28">
-          <div className="lg:max-w-[62%]">
-            <HeroHeadline isAr={isAr} onUserPause={setHeroPaused} suspended={heroCovered} />
-            <p className="settle-in t-lead mt-6 max-w-[36rem]" style={{ "--i": 1 } as React.CSSProperties}>
-              {t.home.heroSub}
-            </p>
-            <div
-              className="settle-in mt-8 flex flex-wrap items-center gap-3"
-              style={{ "--i": 2 } as React.CSSProperties}
-            >
-              <MagneticButton to="/contact" testId="hero-cta-getstarted" ctaLocation="home_hero">
-                {isAr ? "احصل على استشارة مجانية" : t.cta.getStarted}{" "}
-                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
-              </MagneticButton>
-              <MagneticButton to="/services" variant="ghost" testId="hero-cta-services">
-                {t.cta.learnMore}
-              </MagneticButton>
-            </div>
-          </div>
-        </HeroLift>
-        <div
-          className="settle-in absolute inset-x-0 bottom-7 z-10 lg:bottom-9"
-          style={{ "--i": 4 } as React.CSSProperties}
-        >
-          <Marquee items={t.home.heroChips} paused={heroIdle} />
-        </div>
-      </section>
+      <HomeHero />
 
       {/* Everything after the hero rides on one sheet that slides over it. */}
-      <div className="relative z-10 rounded-t-[1.75rem] border-t border-rule bg-paper">
+      <div className="relative z-10 rounded-t-4xl border-t border-rule bg-paper">
         {/* The living backdrop: pinned to the screen for as long as the sheet
             is on it, while every section scrolls over the top. Two soft pools
             of light drift behind a field of slow signal lines. */}
         <div
           aria-hidden
-          className="pointer-events-none sticky top-0 z-0 -mb-[100svh] h-[100svh] overflow-clip rounded-t-[1.75rem]"
+          className="pointer-events-none sticky top-0 z-0 -mb-[100svh] h-[100svh] overflow-clip rounded-t-4xl"
         >
           <span className="backdrop-glow -top-[24%] end-[-16%]" />
           <span className="backdrop-glow is-violet -bottom-[28%] start-[-16%]" />
@@ -308,10 +334,10 @@ export default function Home() {
         {/* LIVE DEMO — the proof, in place of a description. */}
         <section
           id="demo"
-          className="relative scroll-mt-24 pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.62)]"
+          className="relative scroll-mt-fib-89 pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.618)]"
         >
           <div className="shell">
-            <div className="max-w-[52rem]">
+            <div className="max-w-[55rem]">
               <Words
                 as="h2"
                 className="t-section"
@@ -322,7 +348,7 @@ export default function Home() {
                 }
               />
               <motion.p
-                className="t-lead mt-5 max-w-[38rem]"
+                className="t-lead mt-fib-21 max-w-[34rem]"
                 {...rise}
                 transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.2 }}
               >
@@ -350,18 +376,18 @@ export default function Home() {
 
         {/* Answer-first block for AEO: a real heading and a standalone answer
             paragraph in the server-rendered DOM, nothing behind interaction. */}
-        <section id="answer" className="section-pad relative scroll-mt-24">
-          <div className="shell lg:grid lg:grid-cols-12 lg:gap-x-8">
+        <section id="answer" className="section-pad relative scroll-mt-fib-89">
+          <div className="shell lg:grid lg:grid-cols-13 lg:gap-x-fib-34">
             <Words
               as="h2"
-              className="t-section lg:col-span-9"
+              className="t-section lg:col-span-8"
               text={
                 isAr
                   ? "ما الفرق بين أتمتة الذكاء الاصطناعي والبرمجيات المخصصة؟"
                   : "What is the difference between AI automation and custom software?"
               }
             />
-            <div className="mt-10 lg:col-span-9 lg:col-start-4 lg:mt-16">
+            <div className="mt-fib-34 lg:col-span-8 lg:col-start-6 lg:mt-fib-55">
               <ScrubText
                 className="t-statement"
                 text={
@@ -370,7 +396,7 @@ export default function Home() {
                     : "Custom software is an application built to a business's own process (a portal, dashboard, or internal tool) where the logic is defined and predictable. AI automation adds AI models to handle steps that are not fully predictable: understanding a message, classifying a request, extracting data from a document. Most real projects use both: custom software for structure, AI for judgement."
                 }
               />
-              <motion.p className="t-lead mt-9 max-w-[40rem]" {...rise} transition={{ duration: 0.7, ease: EASE_OUT }}>
+              <motion.p className="t-lead mt-fib-34 max-w-[43.2rem]" {...rise} transition={{ duration: 0.7, ease: EASE_OUT }}>
                 {isAr ? "تقدّم راانزلر الاثنين كخدمة عن بُعد. " : "Raanzlr offers both as a remote service. "}
                 <Link to="/services" className="link-draw font-semibold text-signal-text">
                   {isAr ? "استعرض الخدمات" : "Explore services"}
@@ -390,19 +416,19 @@ export default function Home() {
         </section>
 
         {/* FAQ PREVIEW — the heading holds while the questions scroll. */}
-        <section id="faq" className="section-pad relative scroll-mt-24 border-t border-rule">
-          <div className="shell lg:grid lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-4">
+        <section id="faq" className="section-pad relative scroll-mt-fib-89 border-t border-rule">
+          <div className="shell lg:grid lg:grid-cols-13 lg:gap-x-fib-34">
+            <div className="lg:col-span-5">
               <div className="lg:sticky lg:top-28">
                 <Words
                   as="h2"
                   className="t-section"
                   text={isAr ? "الأسئلة الأكثر شيوعاً" : "Questions people always ask"}
                 />
-                <motion.div className="mt-8" {...rise} transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.2 }}>
+                <motion.div className="mt-fib-34" {...rise} transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.2 }}>
                   <Link
                     to={isAr ? "/ar/faq" : "/faq"}
-                    className="focus-ring group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold text-ink"
+                    className="focus-ring group inline-flex min-h-11 items-center gap-fib-8 text-base font-semibold text-ink"
                   >
                     <span className="link-draw">{isAr ? "عرض جميع الأسئلة" : "View all questions"}</span>
                     <ArrowUpRight className={arrowUp} aria-hidden />
@@ -411,7 +437,7 @@ export default function Home() {
               </div>
             </div>
             <motion.div
-              className="mt-10 border-t border-rule lg:col-span-7 lg:col-start-6 lg:mt-0"
+              className="mt-fib-34 border-t border-rule lg:col-span-8 lg:col-start-6 lg:mt-0"
               {...rise}
               transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.1 }}
             >
@@ -427,15 +453,15 @@ export default function Home() {
             stage in both themes, like the hero. */}
         <section
           id="start"
-          className="dark relative scroll-mt-24 overflow-clip text-ink"
+          className="dark relative scroll-mt-fib-89 overflow-clip text-ink"
           style={{ backgroundColor: "var(--logo-ground)" }}
         >
           <div className="shell relative z-10 pt-[var(--section-gap)]">
-            <div className="lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-8">
-              <div className="lg:col-span-7">
+            <div className="lg:grid lg:grid-cols-13 lg:items-end lg:gap-x-fib-34">
+              <div className="lg:col-span-8">
                 <Words as="h2" className="t-display" text={t.services.customEngagementTitle} />
                 <motion.p
-                  className="t-lead mt-6 max-w-[34rem]"
+                  className="t-lead mt-fib-21 max-w-[34rem]"
                   {...rise}
                   transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.2 }}
                 >
@@ -443,7 +469,7 @@ export default function Home() {
                 </motion.p>
               </div>
               <motion.div
-                className="mt-9 flex flex-wrap gap-3 lg:col-span-5 lg:mt-0 lg:justify-end"
+                className="mt-fib-34 flex flex-wrap gap-fib-13 lg:col-span-5 lg:mt-0 lg:justify-end"
                 {...rise}
                 transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.3 }}
               >
@@ -459,7 +485,7 @@ export default function Home() {
           {/* The picture gets the full width under the words, so the lines
               have room to come together before they reach the logo. */}
           <SignalField
-            className="relative mt-6 h-[15rem] w-full sm:h-[19rem] lg:mt-2 lg:h-[24rem]"
+            className="relative mt-fib-21 h-[15rem] w-full sm:h-[19rem] lg:mt-fib-8 lg:h-[24rem]"
             nodeClassName="left-[40%] top-1/2 w-[52%] -translate-y-1/2 sm:left-[46%] sm:w-[44%] lg:left-[52%] lg:w-[clamp(20rem,33vw,30rem)]"
           />
         </section>

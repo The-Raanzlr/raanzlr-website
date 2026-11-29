@@ -151,7 +151,7 @@ function Poster({
         className="ease-fade absolute inset-0 bg-canvas/60 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
       />
 
-      <div className="relative flex items-center justify-between p-5">
+      <div className="relative flex items-center justify-between p-fib-21">
         <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-rule-strong bg-canvas/60 text-signal-text">
           <Icon aria-hidden className="h-5 w-5" strokeWidth={1.5} />
         </span>
@@ -161,24 +161,24 @@ function Poster({
       </div>
 
       {/* how it works, drawn in the space above the words */}
-      <div className="relative min-h-0 flex-1 px-6">
+      <div className="relative min-h-0 flex-1 px-fib-21">
         {drawn && spec ? <Schematic spec={spec} flip={isAr} className="h-full w-full" /> : null}
       </div>
 
-      <div className="relative p-6 pt-4">
-        <h2 className="t-title text-[1.5rem]">{content.title}</h2>
-        <p className="t-body mt-2.5 text-[0.9375rem]">{content.desc}</p>
-        <ul className="mt-4 flex flex-wrap gap-1.5">
+      <div className="relative p-fib-21 pt-fib-13">
+        <h2 className="t-title text-[1.435rem]">{content.title}</h2>
+        <p className="t-body mt-fib-8 text-base">{content.desc}</p>
+        <ul className="mt-fib-13 flex flex-wrap gap-fib-5">
           {content.tags.map((tag) => (
             <li
               key={tag}
-              className="rounded-full border border-rule-strong bg-canvas/40 px-2.5 py-1.5 text-[0.8125rem] leading-none text-ink-2"
+              className="rounded-full border border-rule-strong bg-canvas/40 px-fib-8 py-fib-5 text-xs leading-none text-ink-2"
             >
               {tag}
             </li>
           ))}
         </ul>
-        <span className="mt-2 inline-flex min-h-11 items-center gap-2 text-[0.875rem] font-semibold text-ink-2 group-hover:text-ink">
+        <span className="mt-fib-8 inline-flex min-h-11 items-center gap-fib-8 text-sm font-semibold text-ink-2 group-hover:text-ink">
           {isAr ? "اكتشف المزيد" : "Explore"}
           <ArrowUpRight className={arrowUp} aria-hidden />
         </span>
@@ -221,14 +221,14 @@ export default function Industries() {
         imageHeight={893}
         imagePosition="50% 42%"
         foot={
-          <nav aria-label={pageTitle} className="border-t border-rule pt-2">
+          <nav aria-label={pageTitle} className="border-t border-rule pt-fib-8">
             {/* one swipeable line on narrow screens, a wrapping row on wide ones */}
-            <ul className="-mx-[var(--gutter)] flex gap-x-8 overflow-x-auto px-[var(--gutter)] py-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
+            <ul className="-mx-[var(--gutter)] flex gap-x-fib-34 overflow-x-auto px-[var(--gutter)] py-fib-5 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
               {INDUSTRIES.map((ind) => (
                 <li key={ind.key} className="flex-none">
                   <Link
                     to={`/industries/${ind.key}`}
-                    className="focus-ring inline-flex min-h-11 items-center whitespace-nowrap text-[0.9375rem] font-semibold text-ink-2 hover:text-ink"
+                    className="focus-ring inline-flex min-h-11 items-center whitespace-nowrap text-base font-semibold text-ink-2 hover:text-ink"
                   >
                     <span className="link-draw">{isAr ? ind.ar.title : ind.en.title}</span>
                   </Link>

@@ -104,13 +104,13 @@ export default function IndustryDetail() {
       <PageSheet>
         {/* OVERVIEW: the first paragraph fills in as it is read; then the
             industry drawn as a schematic, beside what it changes. */}
-        <section className="pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.62)]">
-          <div className="shell lg:grid lg:grid-cols-12 lg:gap-x-8">
-            <Words as="h2" className="t-section lg:col-span-4" text={content.overviewTitle} />
-            <div className="mt-8 lg:col-span-8 lg:mt-1">
+        <section className="pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.618)]">
+          <div className="shell lg:grid lg:grid-cols-13 lg:gap-x-fib-34">
+            <Words as="h2" className="t-section lg:col-span-5" text={content.overviewTitle} />
+            <div className="mt-fib-34 lg:col-span-8 lg:mt-fib-5">
               {overviewLead ? <ScrubText className="t-statement" text={overviewLead} /> : null}
               {overviewRest.length > 0 ? (
-                <div className="mt-10 grid gap-x-8 gap-y-5 md:grid-cols-2">
+                <div className="mt-fib-34 grid gap-x-fib-34 gap-y-fib-21 md:grid-cols-2">
                   {overviewRest.map((para, i) => (
                     <Rise as="p" key={i} delay={i * 0.08} className="t-body">
                       {para}
@@ -121,14 +121,14 @@ export default function IndustryDetail() {
             </div>
           </div>
 
-          <div className="shell mt-[calc(var(--section-gap)*0.72)] lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-8">
+          <div className="shell mt-[calc(var(--section-gap)*0.786)] lg:grid lg:grid-cols-13 lg:items-center lg:gap-x-fib-34">
             {spec ? (
               <SchematicPicture
                 src={industry.heroImage}
                 spec={spec}
                 flip={isAr}
                 from="start"
-                className="aspect-[5/4] w-full lg:col-span-6"
+                className="aspect-[1.272/1] w-full lg:col-span-8"
               />
             ) : (
               <RevealImage
@@ -136,28 +136,28 @@ export default function IndustryDetail() {
                 width={1600}
                 height={893}
                 from="start"
-                className="aspect-[5/4] w-full lg:col-span-6"
+                className="aspect-[1.272/1] w-full lg:col-span-8"
               />
             )}
-            <div className="mt-10 lg:col-span-5 lg:col-start-8 lg:mt-0">
+            <div className="mt-fib-34 lg:col-span-5 lg:col-start-9 lg:mt-0">
               <Words as="h2" className="t-section" text={isAr ? "المزايا الرئيسية" : "Key Advantages"} />
-              <TickList className="mt-8" items={content.keyAdvantages} />
+              <TickList className="mt-fib-34" items={content.keyAdvantages} />
             </div>
           </div>
         </section>
 
         {/* SERVICES: the heading holds while the list scrolls. */}
         <section className="section-pad border-t border-rule bg-paper-2/50">
-          <div className="shell lg:grid lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-4">
+          <div className="shell lg:grid lg:grid-cols-13 lg:gap-x-fib-34">
+            <div className="lg:col-span-5">
               <div className="lg:sticky lg:top-28">
                 <Words as="h2" className="t-section" text={content.servicesTitle} />
-                <Rise className="mt-7" delay={0.2}>
+                <Rise className="mt-fib-34" delay={0.2}>
                   <ArrowLink to="/services">{isAr ? "عرض جميع الخدمات" : "View All Services"}</ArrowLink>
                 </Rise>
               </div>
             </div>
-            <ol className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:col-span-8 lg:mt-0">
+            <ol className="mt-fib-34 grid gap-x-fib-34 sm:grid-cols-2 lg:col-span-8 lg:mt-0">
               {content.services.map((service, i) => (
                 <NumberedCell key={i} index={i} title={service.title} delay={(i % 2) * 0.08}>
                   {service.description}
@@ -176,13 +176,13 @@ export default function IndustryDetail() {
               width={1600}
               height={893}
               dark
-              className="mt-10 aspect-[16/9] w-full lg:hidden"
+              className="mt-fib-34 aspect-[1.618/1] w-full lg:hidden"
             />
             <PinnedSequence
-              className="mt-2 lg:mt-0"
+              className="mt-fib-8 lg:mt-0"
               items={content.useCases}
               stageSide="end"
-              panelClassName="lg:min-h-[50svh]"
+              panelClassName="lg:min-h-[61.8svh]"
               stage={(active) => (
                 <PictureStage pictures={[industry.heroImage]} active={active} total={0}>
                   <StepDial count={content.useCases.length} active={active} flip={isAr} />
@@ -194,8 +194,8 @@ export default function IndustryDetail() {
                   <span aria-hidden className="t-data text-signal-text">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="t-title mt-3 lg:text-[2rem]">{useCase.title}</h3>
-                  <p className="t-body mt-4 max-w-[30rem] text-[1.0625rem]">{useCase.description}</p>
+                  <h3 className="t-title mt-fib-13 lg:text-3xl">{useCase.title}</h3>
+                  <p className="t-body mt-fib-13 max-w-[26.7rem] text-lg">{useCase.description}</p>
                 </>
               )}
             </PinnedSequence>
@@ -206,9 +206,9 @@ export default function IndustryDetail() {
         <section className="section-pad border-t border-rule">
           <div className="shell">
             <Rise>
-              <PicturePanel src={industry.heroImage} className="p-7 sm:p-10 lg:p-14">
-                <Words as="h2" className="t-section max-w-[46rem]" text={content.whyRaanzlrTitle} />
-                <TickList className="mt-10" columns={3} items={content.whyRaanzlr} />
+              <PicturePanel src={industry.heroImage} className="p-fib-34 sm:p-fib-34 lg:p-fib-55">
+                <Words as="h2" className="t-section max-w-[43.2rem]" text={content.whyRaanzlrTitle} />
+                <TickList className="mt-fib-34" columns={3} items={content.whyRaanzlr} />
               </PicturePanel>
             </Rise>
           </div>

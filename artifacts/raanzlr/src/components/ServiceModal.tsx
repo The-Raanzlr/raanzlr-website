@@ -34,7 +34,7 @@ export default function ServiceModal({ service, onClose }: ServiceModalProps) {
             onClick={onClose}
           />
           <motion.div
-            className="fixed inset-x-4 top-[5%] bottom-[5%] sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-2xl z-[101] flex flex-col overflow-hidden rounded-3xl border border-foreground/10 bg-card"
+            className="fixed inset-x-4 top-[5%] bottom-[5%] sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-[43.2rem] z-[101] flex flex-col overflow-hidden rounded-3xl border border-foreground/10 bg-card"
             initial={{ opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 20 }}
@@ -53,28 +53,28 @@ export default function ServiceModal({ service, onClose }: ServiceModalProps) {
             </div>
 
             {/* Content */}
-            <div className="overflow-y-auto flex-1 px-6 sm:px-8 pb-8 -mt-8 relative">
-              <span className={`inline-flex items-center text-[10px] font-mono-accent uppercase tracking-[0.2em] px-2.5 py-1 rounded-full border mb-4 ${service.tier === "high" ? "border-cyan-400/50 text-cyan-300 bg-cyan-400/10" : "border-foreground/10 text-foreground/40"}`}>
+            <div className="overflow-y-auto flex-1 px-fib-21 sm:px-fib-34 pb-fib-34 -mt-fib-34 relative">
+              <span className={`inline-flex items-center text-[0.697rem] font-mono-accent uppercase tracking-[0.2em] px-fib-8 py-fib-5 rounded-full border mb-fib-13 ${service.tier === "high" ? "border-cyan-400/50 text-cyan-300 bg-cyan-400/10" : "border-foreground/10 text-foreground/40"}`}>
                 {service.tier === "high" ? t.services.highDemand : t.services.standard}
               </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-chrome mt-2">{service.title}</h2>
-              <p className="mt-4 text-foreground/65 leading-relaxed">{service.long}</p>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-chrome mt-fib-8">{service.title}</h2>
+              <p className="mt-fib-13 text-foreground/65 leading-relaxed">{service.long}</p>
 
-              <div className="mt-6">
-                <h3 className="text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300/80 mb-4">
+              <div className="mt-fib-21">
+                <h3 className="text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300/80 mb-fib-13">
                   {isAr ? "كيف يساعدك ذلك" : "How this helps you"}
                 </h3>
-                <ul className="space-y-3">
+                <ul className="space-y-fib-13">
                   {service.helps.map((h, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <CheckCircle2 className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
+                    <li key={i} className="flex items-start gap-fib-13">
+                      <CheckCircle2 className="h-4 w-4 text-cyan-400 shrink-0 mt-fib-2" />
                       <span className="text-sm text-foreground/70">{h}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-8">
+              <div className="mt-fib-34">
                 <MagneticButton to={`/contact?service=${service.key}`} testId="modal-cta">
                   {t.cta.requestService}
                 </MagneticButton>

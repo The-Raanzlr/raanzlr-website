@@ -85,12 +85,12 @@ const REFERENCES_RE = /references|sources|مصادر|المراجع/i;
 // The hero heading is an article title, which runs longer than a page name:
 // one step down from the display size so three lines still fit the stage.
 const HERO_TITLE =
-  "[&_h1]:text-[length:clamp(2rem,1.2rem_+_2.7vw,3.75rem)] [&_h1]:leading-[1.08]";
+  "[&_h1]:text-[length:clamp(2rem,1.2rem_+_2.7vw,3.75rem)] [&_h1]:leading-[1.128]";
 const SECTION_TITLE =
-  "t-section max-w-[41rem] text-[length:clamp(1.625rem,1.25rem_+_1.4vw,2.25rem)] leading-[1.14]";
+  "t-section max-w-[43.2rem] text-[length:clamp(1.625rem,1.25rem_+_1.4vw,2.25rem)] leading-[1.128]";
 
 const backLink =
-  "focus-ring group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-medium text-ink-2 hover:text-ink";
+  "focus-ring group inline-flex min-h-11 items-center gap-fib-8 text-base font-medium text-ink-2 hover:text-ink";
 const backArrow =
   "ease-move h-4 w-4 [--ease-ms:300ms] group-hover:-translate-x-0.5 rtl:rotate-180 rtl:group-hover:translate-x-0.5";
 
@@ -166,15 +166,15 @@ export default function InsightPost() {
 
   if (post === undefined)
     return (
-      <div className="flex min-h-screen items-center justify-center bg-paper text-[0.9375rem] text-ink-3">
+      <div className="flex min-h-screen items-center justify-center bg-paper text-base text-ink-3">
         Loading...
       </div>
     );
   if (post === null) {
     if (preview === "off") return <Navigate to="/insights" replace />;
     return (
-      <div className="flex min-h-screen items-center justify-center bg-paper px-6 text-center">
-        <p className="t-body max-w-md">
+      <div className="flex min-h-screen items-center justify-center bg-paper px-fib-21 text-center">
+        <p className="t-body max-w-[26.7rem]">
           Draft preview needs an admin session. Sign in at{" "}
           <a
             href="/admin"
@@ -212,7 +212,7 @@ export default function InsightPost() {
   const hasContents = sections.length >= 2;
   const contentsOnNarrow = sections.length >= 4;
   const mainCols = hasContents
-    ? "lg:col-span-9 lg:col-start-4 xl:col-span-8 xl:col-start-5"
+    ? "lg:col-span-8 lg:col-start-6"
     : "lg:col-span-8 lg:col-start-3";
 
   const metaIcon = "h-4 w-4 flex-none text-signal-text";
@@ -249,7 +249,7 @@ export default function InsightPost() {
       {preview !== "off" && (
         <div
           role="status"
-          className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-xl border border-warn/60 bg-paper px-4 py-3 text-center text-[0.8125rem] font-medium text-warn shadow-lg"
+          className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-[34rem] rounded-xl border border-warn/60 bg-paper px-fib-13 py-fib-13 text-center text-xs font-medium text-warn shadow-lg"
         >
           {preview === "on"
             ? "Admin preview: drafts show here before they are public. This view is not indexed."
@@ -276,19 +276,19 @@ export default function InsightPost() {
           </>
         }
         foot={
-          <ul className="flex flex-wrap items-center gap-x-7 gap-y-2.5 border-t border-rule pt-4 text-[0.9375rem] text-ink-2">
-            <li className="flex items-center gap-2">
+          <ul className="flex flex-wrap items-center gap-x-fib-34 gap-y-fib-8 border-t border-rule pt-fib-13 text-base text-ink-2">
+            <li className="flex items-center gap-fib-8">
               <CalendarDays aria-hidden className={metaIcon} />
               <time dateTime={toIsoDateTime(post.date)} suppressHydrationWarning>
                 {published}
               </time>
             </li>
-            <li className="flex items-center gap-2">
+            <li className="flex items-center gap-fib-8">
               <Clock aria-hidden className={metaIcon} />
               {readTimeLabel(post.readTime, isAr)}
             </li>
             {showUpdated ? (
-              <li className="flex items-center gap-2">
+              <li className="flex items-center gap-fib-8">
                 <RefreshCw aria-hidden className={metaIcon} />
                 <span>
                   {L("Updated", "آخر تحديث")}{" "}
@@ -299,7 +299,7 @@ export default function InsightPost() {
               </li>
             ) : null}
             {post.author ? (
-              <li className="flex items-center gap-2">
+              <li className="flex items-center gap-fib-8">
                 <PenLine aria-hidden className={metaIcon} />
                 <span>
                   {L("By", "بقلم")} {post.author}
@@ -314,22 +314,22 @@ export default function InsightPost() {
         {/* ARTICLE. A veil of paper keeps the living backdrop quiet behind
             the reading column; it shows at full strength again further down.
             The veil takes the sheet's top corners, or it would square them. */}
-        <section className="rounded-t-[1.75rem] bg-paper/70 pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.55)]">
-          <div className="shell lg:grid lg:grid-cols-12 lg:gap-x-8">
+        <section className="rounded-t-4xl bg-paper/70 pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.618)]">
+          <div className="shell lg:grid lg:grid-cols-13 lg:gap-x-fib-34">
             {/* Answer-first block for AEO: a real <h2> and a standalone
                 paragraph in the prerendered DOM (ScrubText writes an ordinary
                 paragraph and only starts filling it after mount). */}
             {answerBlock ? (
-              <div className={`mb-12 lg:row-start-1 lg:mb-16 ${mainCols}`}>
-                <div className="rounded-3xl border border-rule bg-paper-2/80 p-6 sm:p-9 lg:p-11">
-                  <DrawRule tone="signal" className="mb-7 w-20" />
+              <div className={`mb-fib-55 lg:row-start-1 lg:mb-fib-55 ${mainCols}`}>
+                <div className="rounded-3xl border border-rule bg-paper-2/80 p-fib-21 sm:p-fib-34 lg:p-fib-55">
+                  <DrawRule tone="signal" className="mb-fib-34 w-20" />
                   <Words
                     as="h2"
-                    className="t-section text-[length:clamp(1.5rem,1.2rem_+_1.2vw,2.125rem)] leading-[1.14]"
+                    className="t-section text-[length:clamp(1.5rem,1.2rem_+_1.2vw,2.125rem)] leading-[1.128]"
                     text={answerBlock.q}
                   />
                   <ScrubText
-                    className="t-lead mt-5 max-w-[44rem] text-ink"
+                    className="t-lead mt-fib-21 max-w-[43.2rem] text-ink"
                     text={answerBlock.a}
                   />
                 </div>
@@ -338,11 +338,11 @@ export default function InsightPost() {
 
             {hasContents ? (
               <aside
-                className={`mb-10 lg:col-span-3 lg:col-start-1 lg:row-start-1 lg:row-end-3 lg:mb-0 lg:block ${
+                className={`mb-fib-34 lg:col-span-3 lg:col-start-1 lg:row-start-1 lg:row-end-3 lg:mb-0 lg:block ${
                   contentsOnNarrow ? "" : "hidden"
                 }`}
               >
-                <div className="lg:sticky lg:top-28 lg:max-h-[calc(100svh-9rem)] lg:overflow-y-auto lg:pe-3 lg:ps-0.5">
+                <div className="lg:sticky lg:top-28 lg:max-h-[calc(100svh-9rem)] lg:overflow-y-auto lg:pe-fib-13 lg:ps-fib-2">
                   <ArticleContents
                     items={contents}
                     label={L("In this article", "محتويات المقال")}
@@ -368,14 +368,14 @@ export default function InsightPost() {
                   <section
                     key={i}
                     id={`section-${i + 1}`}
-                    className={`scroll-mt-28 ${i > 0 ? "mt-16 lg:mt-20" : ""}`}
+                    className={`scroll-mt-fib-89 ${i > 0 ? "mt-fib-55 lg:mt-fib-89" : ""}`}
                   >
-                    {i > 0 ? <DrawRule className="mb-10 lg:mb-12" /> : null}
+                    {i > 0 ? <DrawRule className="mb-fib-34 lg:mb-fib-55" /> : null}
                     <Words as="h2" className={SECTION_TITLE} text={heading} />
 
                     {hasMedia ? (
                       <ArticleFigure
-                        className="mb-9 mt-8"
+                        className="mb-fib-34 mt-fib-34"
                         image={section.image}
                         video={section.video}
                         alt={caption || heading}
@@ -386,7 +386,7 @@ export default function InsightPost() {
                       />
                     ) : null}
 
-                    <div className={`max-w-[41rem] ${hasMedia ? "" : "mt-6"}`}>
+                    <div className={`max-w-[43.2rem] ${hasMedia ? "" : "mt-fib-21"}`}>
                       <ArticleProse
                         text={body}
                         dropCap={i === 0 && !isAr && !isReferences}
@@ -401,15 +401,15 @@ export default function InsightPost() {
               })}
 
               {/* the way back, at the end of the reading column */}
-              <footer className="mt-16 max-w-[41rem] lg:mt-20">
+              <footer className="mt-fib-55 max-w-[43.2rem] lg:mt-fib-89">
                 <DrawRule />
-                <Rise className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-5">
+                <Rise className="flex flex-wrap items-center justify-between gap-x-fib-21 gap-y-fib-8 pt-fib-21">
                   <Link to="/insights" className={backLink}>
                     <ArrowLeft aria-hidden className={backArrow} />
                     <span className="link-draw">{L("Back to Insights", "العودة إلى المدونة")}</span>
                   </Link>
                   {tag ? (
-                    <span className="inline-flex min-h-7 items-center rounded-full border border-rule-strong px-3 text-[0.8125rem] font-medium leading-none text-ink-2">
+                    <span className="inline-flex min-h-7 items-center rounded-full border border-rule-strong px-fib-13 text-xs font-medium leading-none text-ink-2">
                       {tag}
                     </span>
                   ) : null}
@@ -424,8 +424,8 @@ export default function InsightPost() {
             or not. */}
         {faqItems && faqItems.length > 0 ? (
           <section className="section-pad border-t border-rule">
-            <div className="shell lg:grid lg:grid-cols-12 lg:gap-x-8">
-              <div className="lg:col-span-4">
+            <div className="shell lg:grid lg:grid-cols-13 lg:gap-x-fib-34">
+              <div className="lg:col-span-5">
                 <div className="lg:sticky lg:top-28">
                   <Words
                     as="h2"
@@ -435,7 +435,7 @@ export default function InsightPost() {
                 </div>
               </div>
               <Rise
-                className="mt-10 border-t border-rule lg:col-span-7 lg:col-start-6 lg:mt-0"
+                className="mt-fib-34 border-t border-rule lg:col-span-8 lg:col-start-6 lg:mt-0"
                 delay={0.1}
               >
                 {faqItems.map((item, i) => (
@@ -454,7 +454,7 @@ export default function InsightPost() {
                 title={L("More Articles", "مقالات أخرى")}
                 link={{ to: "/insights", label: L("All articles", "كل المقالات") }}
               />
-              <div className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-3 lg:mt-16">
+              <div className="mt-fib-55 grid gap-x-fib-34 gap-y-fib-55 md:grid-cols-3 lg:mt-fib-55">
                 {others.map((p, i) => (
                   <Drift key={p.slug} distance={i === 1 ? 30 : 0}>
                     <InsightCard
@@ -467,7 +467,7 @@ export default function InsightPost() {
                       cta={L("Read more", "اقرأ أكثر")}
                       delay={i * 0.08}
                       from={i === 1 ? "top" : "bottom"}
-                      frameClassName="aspect-[4/3] w-full"
+                      frameClassName="aspect-[1.272/1] w-full"
                     />
                   </Drift>
                 ))}

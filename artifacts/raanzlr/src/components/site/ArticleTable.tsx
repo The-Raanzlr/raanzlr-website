@@ -41,9 +41,9 @@ export default function ArticleTable({ table, isAr }: ArticleTableProps) {
   const hl = table.highlightColumn;
 
   return (
-    <Rise as="figure" className="my-10">
+    <Rise as="figure" className="my-fib-34">
       {title ? (
-        <figcaption id={titleId} className="t-title mb-4 text-[1.125rem] sm:text-[1.25rem]">
+        <figcaption id={titleId} className="t-title mb-fib-13 text-lg sm:text-xl">
           {title}
         </figcaption>
       ) : null}
@@ -53,16 +53,16 @@ export default function ArticleTable({ table, isAr }: ArticleTableProps) {
         tabIndex={0}
         aria-labelledby={title ? titleId : undefined}
         aria-label={title ? undefined : isAr ? "جدول" : "Table"}
-        className="max-h-[80svh] overflow-auto rounded-2xl border border-rule bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+        className="max-h-[76.4svh] overflow-auto rounded-2xl border border-rule bg-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
       >
-        <table className="w-full min-w-[36rem] border-separate border-spacing-0 text-start text-[0.9375rem] leading-relaxed md:min-w-0">
+        <table className="w-full min-w-[36rem] border-separate border-spacing-0 text-start text-base leading-relaxed md:min-w-0">
           <thead>
             <tr>
               {columns.map((col, c) => (
                 <th
                   key={c}
                   scope="col"
-                  className={`sticky top-0 border-b border-rule-strong px-4 py-3.5 text-start align-bottom font-semibold text-ink ${
+                  className={`sticky top-0 border-b border-rule-strong px-fib-13 py-fib-13 text-start align-bottom font-semibold text-ink ${
                     c === 0 ? "start-0 z-30 border-e border-e-rule" : "z-20"
                   } ${c === hl ? "bg-signal-soft shadow-[inset_0_2px_0_var(--signal)]" : "bg-paper-2"}`}
                 >
@@ -85,14 +85,14 @@ export default function ArticleTable({ table, isAr }: ArticleTableProps) {
                       <th
                         key={c}
                         scope="row"
-                        className={`sticky start-0 z-10 border-e border-e-rule px-4 py-3.5 text-start align-top font-semibold text-ink ${edge} ${tone}`}
+                        className={`sticky start-0 z-10 border-e border-e-rule px-fib-13 py-fib-13 text-start align-top font-semibold text-ink ${edge} ${tone}`}
                       >
                         {renderRich(cell)}
                       </th>
                     ) : (
                       <td
                         key={c}
-                        className={`px-4 py-3.5 align-top ${c === hl ? "" : "text-ink-2"} ${edge} ${tone}`}
+                        className={`px-fib-13 py-fib-13 align-top ${c === hl ? "" : "text-ink-2"} ${edge} ${tone}`}
                       >
                         {renderRich(cell)}
                       </td>
@@ -106,7 +106,7 @@ export default function ArticleTable({ table, isAr }: ArticleTableProps) {
       </div>
 
       {source ? (
-        <p className="mt-3.5 text-[0.8125rem] leading-relaxed text-ink-3">
+        <p className="mt-fib-13 text-xs leading-relaxed text-ink-3">
           {isAr ? "المصدر: " : "Source: "}
           {renderRich(source)}
         </p>

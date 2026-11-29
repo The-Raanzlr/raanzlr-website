@@ -60,9 +60,9 @@ interface SubscribeModalProps {
   isAr: boolean;
 }
 
-const fieldLabel = "mb-1.5 block text-[0.875rem] font-medium text-ink-2";
+const fieldLabel = "mb-fib-5 block text-sm font-medium text-ink-2";
 const fieldInput =
-  "h-[2.875rem] w-full rounded-[0.625rem] border border-field-edge bg-paper-2 px-4 text-base text-ink outline-none placeholder:text-ink-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal";
+  "h-[2.875rem] w-full rounded-md border border-field-edge bg-paper-2 px-fib-13 text-base text-ink outline-none placeholder:text-ink-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal";
 
 function SubscribeModal({ open, onClose, isAr }: SubscribeModalProps) {
   const reduce = useReducedMotion();
@@ -170,7 +170,7 @@ function SubscribeModal({ open, onClose, isAr }: SubscribeModalProps) {
   };
 
   const langButton = (value: "ar" | "en") =>
-    `focus-ring min-h-11 rounded-[0.625rem] border px-4 text-[0.9375rem] font-semibold ${
+    `focus-ring min-h-11 rounded-md border px-fib-13 text-base font-semibold ${
       lang === value
         ? "border-signal bg-signal-soft text-signal-text"
         : "border-rule-strong text-ink-2 hover:border-ink-3 hover:text-ink"
@@ -185,7 +185,7 @@ function SubscribeModal({ open, onClose, isAr }: SubscribeModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[70] flex overflow-y-auto bg-canvas/80 p-4"
+          className="fixed inset-0 z-[70] flex overflow-y-auto bg-canvas/80 p-fib-13"
           onClick={(e) => e.target === e.currentTarget && onClose()}
         >
           <motion.div
@@ -201,7 +201,7 @@ function SubscribeModal({ open, onClose, isAr }: SubscribeModalProps) {
                 ? { y: { duration: 0 }, opacity: { duration: 0.2 } }
                 : { duration: 0.4, ease: EASE_OUT }
             }
-            className="relative m-auto w-full max-w-md rounded-3xl border border-rule bg-paper p-6 text-ink shadow-2xl sm:p-8"
+            className="relative m-auto w-full max-w-[26.7rem] rounded-3xl border border-rule bg-paper p-fib-21 text-ink shadow-2xl sm:p-fib-34"
             dir={isAr ? "rtl" : "ltr"}
           >
             {/* Close button */}
@@ -215,14 +215,14 @@ function SubscribeModal({ open, onClose, isAr }: SubscribeModalProps) {
             </button>
 
             {/* Header */}
-            <div className="mb-6">
+            <div className="mb-fib-21">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-signal-soft text-signal-text">
                 <Mail aria-hidden className="h-5 w-5" />
               </span>
-              <h2 id={`${ids}-title`} className="t-title mt-5">
+              <h2 id={`${ids}-title`} className="t-title mt-fib-21">
                 {isAr ? "اشترك في الرؤى" : "Subscribe to Insights"}
               </h2>
-              <p className="t-body mt-2">
+              <p className="t-body mt-fib-8">
                 {isAr
                   ? "احصل على إشعار عند نشر رؤى جديدة."
                   : "Get notified when we publish new AI and automation insights."}
@@ -239,7 +239,7 @@ function SubscribeModal({ open, onClose, isAr }: SubscribeModalProps) {
                     ? { y: { duration: 0 }, opacity: { duration: 0.2 } }
                     : { duration: 0.5, ease: EASE_OUT }
                 }
-                className="flex flex-col items-center gap-4 py-6 text-center"
+                className="flex flex-col items-center gap-fib-13 py-fib-21 text-center"
               >
                 <svg viewBox="0 0 48 48" className="h-14 w-14" aria-hidden="true" focusable="false">
                   <circle cx={24} cy={24} r={21} fill="none" stroke="var(--rule-strong)" strokeWidth={2} />
@@ -255,12 +255,12 @@ function SubscribeModal({ open, onClose, isAr }: SubscribeModalProps) {
                     transition={reduce ? { duration: 0 } : { duration: 0.6, ease: EASE_OUT, delay: 0.15 }}
                   />
                 </svg>
-                <p className="t-title text-[1.25rem]">
+                <p className="t-title text-xl">
                   {isAr ? "تم الاشتراك!" : "You're subscribed!"}
                 </p>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-fib-13">
                 <div>
                   <label htmlFor={`${ids}-name`} className={fieldLabel}>
                     {isAr ? "الاسم الكامل" : "Full Name"} *
@@ -316,7 +316,7 @@ function SubscribeModal({ open, onClose, isAr }: SubscribeModalProps) {
                   <p id={`${ids}-lang`} className={fieldLabel}>
                     {isAr ? "لغة النشرة" : "Newsletter language"} *
                   </p>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 gap-fib-8">
                     <button
                       type="button"
                       onClick={() => setLang("ar")}
@@ -334,7 +334,7 @@ function SubscribeModal({ open, onClose, isAr }: SubscribeModalProps) {
                       English
                     </button>
                   </div>
-                  <p className="mt-1.5 text-[0.8125rem] text-ink-3">
+                  <p className="mt-fib-5 text-xs text-ink-3">
                     {isAr ? "سنرسل لك المقالات الجديدة بهذه اللغة." : "We'll email you new articles in this language."}
                   </p>
                 </div>
@@ -342,7 +342,7 @@ function SubscribeModal({ open, onClose, isAr }: SubscribeModalProps) {
                 {error && (
                   <p
                     role="alert"
-                    className="rounded-[0.625rem] border border-danger/40 bg-danger/10 px-4 py-3 text-[0.875rem] text-danger"
+                    className="rounded-md border border-danger/40 bg-danger/10 px-fib-13 py-fib-13 text-sm text-danger"
                   >
                     {error}
                   </p>
@@ -352,13 +352,13 @@ function SubscribeModal({ open, onClose, isAr }: SubscribeModalProps) {
                 <div>
                   <Turnstile isAr={isAr} resetSignal={captchaReset} onToken={token => { setCaptchaToken(token); if (token) setRobotError(false); }} />
                   {robotError && (
-                    <p role="alert" className="mt-1.5 text-[0.8125rem] text-danger">
+                    <p role="alert" className="mt-fib-5 text-xs text-danger">
                       {isAr ? "يرجى إكمال التحقق أولاً" : "Please complete the verification first."}
                     </p>
                   )}
                 </div>
 
-                <button type="submit" disabled={loading} className="btn btn-signal mt-1 w-full">
+                <button type="submit" disabled={loading} className="btn btn-signal mt-fib-5 w-full">
                   {loading
                     ? isAr
                       ? "جارٍ الإرسال..."
@@ -381,7 +381,7 @@ function SubscribeModal({ open, onClose, isAr }: SubscribeModalProps) {
 // ---------------------------------------------------------------------------
 
 interface Slot {
-  /** column span and vertical offset of the card in the 12-column grid */
+  /** column span and vertical offset of the card in the 13-column grid */
   cell: string;
   frame: string;
   layout: NonNullable<InsightCardProps["layout"]>;
@@ -390,54 +390,39 @@ interface Slot {
   drift: number;
 }
 
-const WIDE = "aspect-[16/10] w-full";
-const TALL = "aspect-[4/3] w-full";
+const WIDE = "aspect-[1.618/1] w-full";
+// The narrow card keeps the same golden rectangle, so a cover is never cut.
+const TALL = "aspect-[1.618/1] w-full";
 
 /**
- * Lays `count` cards out in rows that never repeat twice running: a wide
- * card beside a narrow one, a row of three, one full-width card with its
- * picture beside the words, then the pair mirrored. A short last row is
- * widened so no card is left alone in a narrow column.
+ * Lays `count` cards out on the 13-column Fibonacci grid, in rows that never
+ * repeat twice running: a wide card beside a narrow one (8 and 5 columns),
+ * one full-width card with its picture beside the words, then the pair
+ * mirrored (5 and 8). A card left alone at the end takes the full width.
  */
 function arrange(count: number): Slot[] {
-  const rows = [2, 3, 1, 2];
+  const rows = [2, 1, 2];
   const slots: Slot[] = [];
   for (let step = 0; slots.length < count; step++) {
     const kind = step % rows.length;
     const size = Math.min(rows[kind], count - slots.length);
     if (size === 1) {
       slots.push({
-        cell: "md:col-span-12",
+        cell: "md:col-span-13",
         frame: WIDE,
         layout: "row",
         from: step % 2 ? "end" : "start",
         drift: 0,
       });
-    } else if (rows[kind] === 3 && size === 3) {
-      for (let n = 0; n < 3; n++) {
-        slots.push({
-          cell: n === 1 ? "md:col-span-4 md:mt-16" : "md:col-span-4",
-          frame: TALL,
-          layout: "column",
-          from: n === 1 ? "top" : "bottom",
-          drift: n === 1 ? 34 : 0,
-        });
-      }
-    } else if (rows[kind] === 3) {
-      // two cards left where three were due: they share the row
-      slots.push(
-        { cell: "md:col-span-6", frame: WIDE, layout: "column", from: "start", drift: 0 },
-        { cell: "md:col-span-6 md:mt-16", frame: WIDE, layout: "column", from: "end", drift: 34 },
-      );
     } else if (kind === 0) {
       slots.push(
-        { cell: "md:col-span-7", frame: WIDE, layout: "column", from: "start", drift: 0 },
-        { cell: "md:col-span-5 md:mt-24", frame: TALL, layout: "column", from: "end", drift: 40 },
+        { cell: "md:col-span-8", frame: WIDE, layout: "column", from: "start", drift: 0 },
+        { cell: "md:col-span-5 md:mt-fib-89", frame: TALL, layout: "column", from: "end", drift: 34 },
       );
     } else {
       slots.push(
-        { cell: "md:col-span-5 md:mt-24", frame: TALL, layout: "column", from: "start", drift: 40 },
-        { cell: "md:col-span-7", frame: WIDE, layout: "column", from: "end", drift: 0 },
+        { cell: "md:col-span-5 md:mt-fib-89", frame: TALL, layout: "column", from: "start", drift: 34 },
+        { cell: "md:col-span-8", frame: WIDE, layout: "column", from: "end", drift: 0 },
       );
     }
   }
@@ -498,7 +483,7 @@ export default function Insights() {
   const closeSubscribe = React.useCallback(() => setShowSubscribe(false), []);
 
   const pageLink =
-    "focus-ring inline-flex h-11 min-w-11 items-center justify-center rounded-[0.625rem] border px-3 text-[0.9375rem] font-semibold tabular-nums";
+    "focus-ring inline-flex h-11 min-w-11 items-center justify-center rounded-md border px-fib-13 text-base font-semibold tabular-nums";
 
   return (
     <>
@@ -562,7 +547,7 @@ export default function Insights() {
         {/* LEAD: the featured article, page 1 only. */}
         {lead ? (
           <section
-            className={`pt-[calc(var(--section-gap)*0.55)] ${
+            className={`pt-[calc(var(--section-gap)*0.618)] ${
               pagePosts.length === 0 && totalPages <= 1 ? "pb-[var(--section-gap)]" : ""
             }`}
           >
@@ -586,14 +571,14 @@ export default function Insights() {
         {pagePosts.length > 0 || totalPages > 1 ? (
           <section
             className={`pb-[var(--section-gap)] ${
-              lead ? "pt-[calc(var(--section-gap)*0.8)]" : "pt-[calc(var(--section-gap)*0.55)]"
+              lead ? "pt-[calc(var(--section-gap)*0.786)]" : "pt-[calc(var(--section-gap)*0.618)]"
             }`}
           >
             <div className="shell">
               <SectionHead
                 title={pageSafe === 1 ? L("More Articles", "مقالات أخرى") : L("All articles", "كل المقالات")}
               />
-              <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-12 lg:mt-16">
+              <div className="mt-fib-55 grid gap-x-fib-34 gap-y-fib-55 md:grid-cols-13 lg:mt-fib-55">
                 {pagePosts.map((post, i) => {
                   const slot = slots[i];
                   const row = slot.layout === "row";
@@ -611,7 +596,7 @@ export default function Insights() {
                         layout={slot.layout}
                         from={slot.from}
                         frameClassName={slot.frame}
-                        className={row ? "border border-rule bg-paper-2/70 p-4 sm:p-6" : ""}
+                        className={row ? "border border-rule bg-paper-2/70 p-fib-13 sm:p-fib-21" : ""}
                       />
                     </Drift>
                   );
@@ -619,17 +604,17 @@ export default function Insights() {
               </div>
 
               {totalPages > 1 && (
-                <div className="mt-[calc(var(--section-gap)*0.6)]">
+                <div className="mt-[calc(var(--section-gap)*0.618)]">
                   <DrawRule />
                   <nav
-                    className="flex flex-wrap items-center justify-center gap-2 pt-8"
+                    className="flex flex-wrap items-center justify-center gap-fib-8 pt-fib-34"
                     aria-label={isAr ? "تصفح الصفحات" : "Insights pagination"}
                   >
                     {/* Real anchors, not buttons: pages 2+ were previously reachable
                         only by clicking a state-only control, so 37 articles had no
                         crawlable path from anywhere on the site. */}
                     {pageSafe > 1 && (
-                      <Link to={archivePath(pageSafe - 1)} rel="prev" className="btn btn-quiet me-1">
+                      <Link to={archivePath(pageSafe - 1)} rel="prev" className="btn btn-quiet me-fib-5">
                         <ArrowLeft aria-hidden className="h-4 w-4 rtl:rotate-180" />
                         {isAr ? "السابق" : "Prev"}
                       </Link>
@@ -649,7 +634,7 @@ export default function Insights() {
                       </Link>
                     ))}
                     {pageSafe < totalPages && (
-                      <Link to={archivePath(pageSafe + 1)} rel="next" className="btn btn-quiet ms-1">
+                      <Link to={archivePath(pageSafe + 1)} rel="next" className="btn btn-quiet ms-fib-5">
                         {isAr ? "التالي" : "Next"}
                         <ArrowRight aria-hidden className="h-4 w-4 rtl:rotate-180" />
                       </Link>

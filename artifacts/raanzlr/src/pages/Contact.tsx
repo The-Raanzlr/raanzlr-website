@@ -64,10 +64,10 @@ const BUDGETS = ["< $5k", "$5k to $15k", "$15k to $50k", "$50k to $150k", "$150k
 // on focus. Focus shows as a signal edge plus the site's focus outline; a
 // field the visitor has left invalid takes the danger edge.
 const fieldCls =
-  "block min-h-[2.875rem] w-full rounded-[0.625rem] border border-field-edge bg-paper px-4 text-base text-ink placeholder:text-ink-3 hover:border-ink-3 focus:border-signal [&:user-invalid]:border-danger [color-scheme:light] dark:[color-scheme:dark]";
-const areaCls = `${fieldCls} resize-y py-3 leading-relaxed`;
-const selectCls = `${fieldCls} cursor-pointer appearance-none pr-10`;
-const labelCls = "mb-2 block text-[0.9375rem] font-medium text-ink";
+  "block min-h-[2.875rem] w-full rounded-md border border-field-edge bg-paper px-fib-13 text-base text-ink placeholder:text-ink-3 hover:border-ink-3 focus:border-signal [&:user-invalid]:border-danger [color-scheme:light] dark:[color-scheme:dark]";
+const areaCls = `${fieldCls} resize-y py-fib-13 leading-relaxed`;
+const selectCls = `${fieldCls} cursor-pointer appearance-none pr-fib-34`;
+const labelCls = "mb-fib-8 block text-base font-medium text-ink";
 const optionCls = "bg-paper-2 text-ink";
 
 /**
@@ -102,7 +102,7 @@ function Field({
       <label htmlFor={id} className={labelCls}>
         {label}
         {required ? (
-          <span aria-hidden className="ms-1 text-signal-text">
+          <span aria-hidden className="ms-fib-5 text-signal-text">
             *
           </span>
         ) : null}
@@ -150,7 +150,7 @@ function PhoneField({ label, children }: { label: string; children: React.ReactN
 
 function RobotError({ children }: { children: React.ReactNode }) {
   return (
-    <p role="alert" className="mt-2.5 flex items-center gap-2 text-[0.9375rem] font-medium text-danger">
+    <p role="alert" className="mt-fib-8 flex items-center gap-fib-8 text-base font-medium text-danger">
       <CircleAlert aria-hidden className="h-4 w-4 flex-none" />
       {children}
     </p>
@@ -205,7 +205,7 @@ function PanelPicture({ src, width, height }: { src: string; width: number; heig
 function PulseLine() {
   const reduce = useReducedMotion();
   return (
-    <svg viewBox="0 0 240 28" className="mt-5 h-7 w-full max-w-[15rem]" aria-hidden="true" focusable="false" fill="none">
+    <svg viewBox="0 0 240 28" className="mt-fib-21 h-7 w-full max-w-[16.5rem]" aria-hidden="true" focusable="false" fill="none">
       <path d="M 2 14 H 238" stroke="var(--rule-strong)" strokeWidth={1.25} strokeLinecap="round" />
       <motion.path
         d="M 2 14 H 84 l 9 -11 l 14 22 l 11 -16 l 7 9 l 7 -4 H 238"
@@ -415,17 +415,17 @@ export default function Contact() {
       <PageSheet>
         {/* NEXT: the two questions a buyer has before writing (what happens
             next, and what to include), beside the path drawn as a schematic. */}
-        <section id="next" className="pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.62)]">
-          <div className="shell lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-8">
-            <div className="space-y-12 lg:col-span-6">
+        <section id="next" className="pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.618)]">
+          <div className="shell lg:grid lg:grid-cols-13 lg:items-center lg:gap-x-fib-34">
+            <div className="space-y-fib-55 lg:col-span-8">
               <div>
                 <DrawRule tone="signal" />
                 <Words
                   as="h2"
-                  className="t-title pt-7 lg:text-[2rem]"
+                  className="t-title pt-fib-34 lg:text-3xl"
                   text={isAr ? "ماذا يحدث بعد إرسال النموذج؟" : "What happens after you send this"}
                 />
-                <Rise as="p" className="t-body mt-4 max-w-[36rem] text-[1.0625rem]" delay={0.12}>
+                <Rise as="p" className="t-body mt-fib-13 max-w-[34rem] text-lg" delay={0.12}>
                   {isAr
                     ? "نقرأ الرسالة ونرد خلال يوم عمل واحد. إن كان المشروع ضمن نطاق عملنا، نقترح مكالمة اكتشاف مجانية من ٣٠ إلى ٤٥ دقيقة لفهم ما تحاولون حله. وإن لم يكن كذلك، سنقول ذلك بوضوح بدل إضاعة وقتكم."
                     : "We read it and reply within one business day. If the project is a fit, we propose a free 30 to 45 minute discovery call to understand what you are trying to solve. If it is not a fit, we say so plainly rather than take the meeting."}
@@ -435,10 +435,10 @@ export default function Contact() {
                 <DrawRule tone="signal" delay={0.1} />
                 <Words
                   as="h2"
-                  className="t-title pt-7 lg:text-[2rem]"
+                  className="t-title pt-fib-34 lg:text-3xl"
                   text={isAr ? "ما الذي يفيد ذكره في رسالتك" : "What helps us give you a useful answer"}
                 />
-                <Rise as="p" className="t-body mt-4 max-w-[36rem] text-[1.0625rem]" delay={0.12}>
+                <Rise as="p" className="t-body mt-fib-13 max-w-[34rem] text-lg" delay={0.12}>
                   {isAr
                     ? "المشكلة التي تحاولون حلها، والأنظمة التي تشغّلونها اليوم، وأي موعد نهائي يحكم المشروع. لا حاجة إلى مواصفات جاهزة، فوصف الوضع الحالي يكفي تماماً لبدء محادثة مفيدة."
                     : "The problem you are trying to solve, the systems you run today, and any deadline the project has to meet. You do not need a written specification. A description of the current situation is enough to start a useful conversation."}
@@ -450,7 +450,7 @@ export default function Contact() {
               spec={NEXT_SPEC}
               flip={isAr}
               from="end"
-              className="mt-12 aspect-[5/4] w-full lg:col-span-5 lg:col-start-8 lg:mt-0"
+              className="mt-fib-55 aspect-[1.272/1] w-full lg:col-span-5 lg:col-start-9 lg:mt-0"
             />
           </div>
         </section>
@@ -458,14 +458,14 @@ export default function Contact() {
         {/* FORM: the forms on a raised panel; the ways to reach us beside it. */}
         <section
           id="contact-form"
-          className="scroll-mt-20 border-t border-rule bg-paper-2/50 pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.6)]"
+          className="scroll-mt-fib-89 border-t border-rule bg-paper-2/50 pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.618)]"
         >
-          <div className="shell lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-8">
+          <div className="shell lg:grid lg:grid-cols-13 lg:items-start lg:gap-x-fib-34">
             {/* Forms. The panel takes its frame from 40rem up; on phones the
                 form uses the full width, which the captcha needs (it is 300px
                 wide and does not shrink). */}
-            <Rise className="sm:rounded-3xl sm:border sm:border-rule sm:bg-paper-2/90 sm:p-9 lg:col-span-8 lg:col-start-5 lg:row-start-1">
-              <div className="relative mb-9 grid w-full max-w-[26rem] grid-cols-2 rounded-xl border border-rule-strong bg-paper p-1">
+            <Rise className="sm:rounded-3xl sm:border sm:border-rule sm:bg-paper-2/90 sm:p-fib-34 lg:col-span-8 lg:col-start-6 lg:row-start-1">
+              <div className="relative mb-fib-34 grid w-full max-w-[26.7rem] grid-cols-2 rounded-xl border border-rule-strong bg-paper p-fib-5">
                 {/* the marker slides to the form that is showing */}
                 <span
                   aria-hidden
@@ -475,15 +475,15 @@ export default function Contact() {
                 />
                 {(["general", "service"] as const).map(tab_ => (
                   <button key={tab_} type="button" onClick={() => setTab(tab_)} aria-pressed={tab === tab_}
-                    className={`focus-ring relative z-10 min-h-11 rounded-lg px-3 text-[0.9375rem] font-semibold ${tab === tab_ ? "text-signal-text" : "text-ink-2 hover:text-ink"}`}>
+                    className={`focus-ring relative z-10 min-h-11 rounded-lg px-fib-13 text-base font-semibold ${tab === tab_ ? "text-signal-text" : "text-ink-2 hover:text-ink"}`}>
                     {tab_ === "general" ? t.contact.generalTab : t.contact.serviceTab}
                   </button>
                 ))}
               </div>
 
               {tab === "general" ? (
-                <motion.form key="general" onSubmit={submitGeneral} className="space-y-6" {...formEnter}>
-                  <div className="grid gap-6 sm:grid-cols-2">
+                <motion.form key="general" onSubmit={submitGeneral} className="space-y-fib-21" {...formEnter}>
+                  <div className="grid gap-fib-21 sm:grid-cols-2">
                     <Field id={`${fid}-g-name`} label={t.contact.general.name} required>
                       <input id={`${fid}-g-name`} type="text" required className={fieldCls} value={general.name} onChange={e => setGeneral(s => ({ ...s, name: e.target.value }))} />
                     </Field>
@@ -515,11 +515,11 @@ export default function Contact() {
                   </button>
                 </motion.form>
               ) : (
-                <motion.form key="service" onSubmit={submitService} className="space-y-6" {...formEnter}>
+                <motion.form key="service" onSubmit={submitService} className="space-y-fib-21" {...formEnter}>
                   <SelectField id={`${fid}-s-service`} label={t.contact.service.service} value={svc.service} onChange={v => setSvc(s => ({ ...s, service: v }))}>
                     {SERVICES_LIST.map(s => <option key={s} value={s} className={optionCls}>{s}</option>)}
                   </SelectField>
-                  <div className="grid gap-6 sm:grid-cols-2">
+                  <div className="grid gap-fib-21 sm:grid-cols-2">
                     <Field id={`${fid}-s-name`} label={t.contact.service.fullName} required>
                       <input id={`${fid}-s-name`} type="text" required className={fieldCls} value={svc.full_name} onChange={e => setSvc(s => ({ ...s, full_name: e.target.value }))} />
                     </Field>
@@ -530,7 +530,7 @@ export default function Contact() {
                   <PhoneField label={t.contact.service.phone}>
                     <PhoneInput className={phoneCls} value={svc.phone} onChange={v => setSvc(s => ({ ...s, phone: v }))} phoneCode={svc.phone_code} onPhoneCodeChange={c => setSvc(s => ({ ...s, phone_code: c }))} />
                   </PhoneField>
-                  <div className="grid gap-6 sm:grid-cols-2">
+                  <div className="grid gap-fib-21 sm:grid-cols-2">
                     <Field id={`${fid}-s-role`} label={t.contact.service.role}>
                       <input id={`${fid}-s-role`} type="text" className={fieldCls} value={svc.role} onChange={e => setSvc(s => ({ ...s, role: e.target.value }))} />
                     </Field>
@@ -538,7 +538,7 @@ export default function Contact() {
                       <input id={`${fid}-s-type`} type="text" className={fieldCls} value={svc.company_type} onChange={e => setSvc(s => ({ ...s, company_type: e.target.value }))} />
                     </Field>
                   </div>
-                  <div className="grid gap-6 sm:grid-cols-2">
+                  <div className="grid gap-fib-21 sm:grid-cols-2">
                     <SelectField id={`${fid}-s-size`} label={t.contact.service.companySize} value={svc.company_size} onChange={v => setSvc(s => ({ ...s, company_size: v }))}>
                       <option value="" className={optionCls}>-</option>
                       {COMPANY_SIZES.map(s => <option key={s} value={s} className={optionCls}>{s}</option>)}
@@ -569,30 +569,30 @@ export default function Contact() {
             </Rise>
 
             {/* Sidebar */}
-            <aside className="mt-14 space-y-10 lg:top-28 lg:col-span-4 lg:col-start-1 lg:row-start-1 lg:mt-0 lg:pe-2 lg:[@media(min-height:760px)]:sticky">
-              <Rise className="dark relative isolate overflow-clip rounded-3xl border border-rule bg-canvas p-7 text-ink">
+            <aside className="mt-fib-55 space-y-fib-34 lg:top-28 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:mt-0 lg:pe-fib-8 lg:[@media(min-height:760px)]:sticky">
+              <Rise className="dark relative isolate overflow-clip rounded-3xl border border-rule bg-canvas p-fib-34 text-ink">
                 <PanelPicture src="/about-hero-global.webp" width={2000} height={848} />
-                <h2 className="text-[0.9375rem] font-medium text-ink-2">{t.contact.responseTitle}</h2>
-                <p className="t-title mt-2 text-[1.75rem] leading-[1.2] rtl:leading-[1.5]">{t.contact.responseValue}</p>
+                <h2 className="text-base font-medium text-ink-2">{t.contact.responseTitle}</h2>
+                <p className="t-title mt-fib-8 text-[1.825rem] leading-tight rtl:leading-snug">{t.contact.responseValue}</p>
                 <PulseLine />
-                <p className="t-body mt-4">{t.contact.responseSub}</p>
+                <p className="t-body mt-fib-13">{t.contact.responseSub}</p>
               </Rise>
 
               <Rise delay={0.08}>
                 <DrawRule />
-                <h2 className="pt-6 text-[0.9375rem] font-medium text-ink-2">{sentenceCase(t.contact.emailUs)}</h2>
+                <h2 className="pt-fib-21 text-base font-medium text-ink-2">{sentenceCase(t.contact.emailUs)}</h2>
                 <a
                   href="mailto:info@raanzlr.com"
                   onClick={() => trackEmailClick("contact_page", lang)}
-                  className="focus-ring group mt-1 inline-flex min-h-11 items-center gap-2"
+                  className="focus-ring group mt-fib-5 inline-flex min-h-11 items-center gap-fib-8"
                 >
                   <span dir="ltr" className="link-draw t-title">
                     info@raanzlr.com
                   </span>
                   <ArrowUpRight className={arrowUp} aria-hidden />
                 </a>
-                <address className="mt-3 flex items-start gap-3 not-italic">
-                  <MapPin aria-hidden className="mt-1 h-5 w-5 flex-none text-signal-text" strokeWidth={1.5} />
+                <address className="mt-fib-13 flex items-start gap-fib-13 not-italic">
+                  <MapPin aria-hidden className="mt-fib-5 h-5 w-5 flex-none text-signal-text" strokeWidth={1.5} />
                   <span className="t-body">
                     <span dir="ltr" className="inline-block">
                       {t.about.address}
@@ -603,8 +603,8 @@ export default function Contact() {
 
               <Rise delay={0.16}>
                 <DrawRule />
-                <h2 className="pt-6 text-[0.9375rem] font-medium text-ink-2">{isAr ? "تابعنا" : "Follow Us"}</h2>
-                <div className="mt-3 flex items-center gap-3">
+                <h2 className="pt-fib-21 text-base font-medium text-ink-2">{isAr ? "تابعنا" : "Follow Us"}</h2>
+                <div className="mt-fib-13 flex items-center gap-fib-13">
                   {SOCIAL.map((s) => (
                     <a
                       key={s.key}

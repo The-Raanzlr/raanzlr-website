@@ -57,10 +57,73 @@
 
   --font-sans: var(--app-font-sans);
   --font-mono: var(--app-font-mono);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  /* Corner radii step through the Fibonacci numbers: 8, 13, 21, 34 px. */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.8125rem;
+  --radius-xl: 0.8125rem;
+  --radius-2xl: 0.8125rem;
+  --radius-3xl: 1.3125rem;
+  --radius-4xl: 2.125rem;
+}
+
+/* ── GOLDEN SYSTEM ─────────────────────────────────────────────────────
+   Every proportion on the site is taken from the golden ratio
+   (phi = 1.618) or from the Fibonacci numbers, whose neighbours approach it.
+
+   Spacing   Fibonacci pixels: 2 3 5 8 13 21 34 55 89 144 233. Use the
+             classes p-fib-21, gap-fib-34, mt-fib-55 and so on. No other
+             spacing value is used in pages or components.
+   Type      a scale whose step is the fourth root of phi (1.128). Two steps
+             make 1.272, four make 1.618. Body is 1rem; lead 1.272; title
+             1.618; statement 2.058; section 3.33; display 4.236 (phi cubed).
+   Leading   1.128, 1.272, 1.435, 1.618, 1.825: the same steps. Body text
+             sits at 1.618.
+   Columns   a 13-column grid split 8 to 5 (61.5% to 38.5%), or 5, 3, 5.
+   Frames    pictures sit in 1.618:1 or 1.272:1 (root phi) rectangles.
+   Measure   text widths of 21, 26.7, 34, 43.2, 55, 70 rem.
+   Heights   61.8, 38.2, 23.6 and 14.6 percent of the screen. */
+@theme {
+  --spacing-fib-2: 0.125rem;
+  --spacing-fib-3: 0.1875rem;
+  --spacing-fib-5: 0.3125rem;
+  --spacing-fib-8: 0.5rem;
+  --spacing-fib-13: 0.8125rem;
+  --spacing-fib-21: 1.3125rem;
+  --spacing-fib-34: 2.125rem;
+  --spacing-fib-55: 3.4375rem;
+  --spacing-fib-89: 5.5625rem;
+  --spacing-fib-144: 9rem;
+  --spacing-fib-233: 14.5625rem;
+
+  --text-xs: 0.786rem;
+  --text-xs--line-height: 1.435;
+  --text-sm: 0.887rem;
+  --text-sm--line-height: 1.435;
+  --text-base: 1rem;
+  --text-base--line-height: 1.618;
+  --text-lg: 1.128rem;
+  --text-lg--line-height: 1.618;
+  --text-xl: 1.272rem;
+  --text-xl--line-height: 1.435;
+  --text-2xl: 1.618rem;
+  --text-2xl--line-height: 1.272;
+  --text-3xl: 2.058rem;
+  --text-3xl--line-height: 1.272;
+  --text-4xl: 2.618rem;
+  --text-4xl--line-height: 1.128;
+  --text-5xl: 3.33rem;
+  --text-5xl--line-height: 1.128;
+  --text-6xl: 4.236rem;
+  --text-6xl--line-height: 1;
+  --text-7xl: 5.388rem;
+  --text-7xl--line-height: 1;
+
+  --leading-tight: 1.272;
+  --leading-snug: 1.435;
+  --leading-normal: 1.618;
+  --leading-relaxed: 1.618;
+  --leading-loose: 1.825;
 }
 
 /* ── LIGHT THEME (default • also .light) ───────────────
@@ -104,7 +167,7 @@
   --app-font-sans: "Manrope", sans-serif;
   --app-font-mono: "IBM Plex Mono", monospace;
   --app-font-display: "Space Grotesk", "Manrope", sans-serif;
-  --radius: 0.75rem;
+  --radius: 0.8125rem;
 
   /* Signal system — light. The brand book is dark-only, so these are derived:
      the page keeps its low-glare cool grey, and the signal colour deepens so
@@ -140,8 +203,12 @@
   --dur-micro: 120ms;
   --dur-short: 220ms;
   --dur-long: 420ms;
-  --section-gap: clamp(6rem, 11vw, 10.5rem);
-  --gutter: clamp(1.25rem, 4vw, 3rem);
+  /* Fibonacci ends: sections breathe from 89 to 144 px, the page edge from
+     21 to 55 px. */
+  --section-gap: clamp(5.5625rem, 11vw, 9rem);
+  --gutter: clamp(1.3125rem, 4vw, 3.4375rem);
+  --phi: 1.618;
+  --phi-inv: 0.618;
 }
 
 /* ── DARK THEME (original look — kept pixel-identical) ── */
@@ -208,6 +275,8 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: "Manrope", sans-serif;
+    /* The golden line height: text that sets none of its own inherits it. */
+    line-height: 1.618;
   }
   [dir="rtl"] body {
     font-family: "Tajawal", "Manrope", sans-serif;
@@ -245,7 +314,7 @@
 [dir="rtl"] h2,
 [dir="rtl"] h3,
 [dir="rtl"] .font-display {
-  line-height: 1.45 !important;
+  line-height: 1.435 !important;
   overflow: visible;
 }
 
@@ -460,47 +529,50 @@ html {
   overflow-wrap: break-word;
   min-width: 0;
 }
+/* Sizes are powers of phi in rem: body 1, lead 1.272 (phi^0.5), title 1.618
+   (phi), statement 2.058 (phi^1.5), section 3.33 (phi^2.5), display 4.236
+   (phi^3). Each role shrinks on a phone to a smaller step of the same scale. */
 .t-display {
   font-weight: 700;
-  font-size: clamp(2.375rem, 1.1rem + 3.9vw, 4.5rem);
-  line-height: 1.04;
+  font-size: clamp(2.321rem, 1.15rem + 3.9vw, 4.236rem);
+  line-height: 1.128;
   letter-spacing: -0.032em;
 }
 .t-section {
   font-weight: 700;
-  font-size: clamp(2rem, 1.25rem + 2.5vw, 3.25rem);
-  line-height: 1.08;
+  font-size: clamp(2.058rem, 1.25rem + 2.5vw, 3.33rem);
+  line-height: 1.128;
   letter-spacing: -0.026em;
 }
 .t-title {
   font-weight: 600;
-  font-size: clamp(1.375rem, 1.15rem + 0.75vw, 1.75rem);
-  line-height: 1.2;
+  font-size: clamp(1.435rem, 1.15rem + 0.75vw, 1.618rem);
+  line-height: 1.272;
   letter-spacing: -0.016em;
 }
 .t-lead {
-  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
-  line-height: 1.55;
+  font-size: clamp(1.128rem, 1rem + 0.35vw, 1.272rem);
+  line-height: 1.618;
   color: var(--ink-2);
   text-wrap: pretty;
 }
 .t-body {
   font-size: 1rem;
-  line-height: 1.65;
+  line-height: 1.618;
   color: var(--ink-2);
   text-wrap: pretty;
 }
 .t-label {
-  font-size: 0.875rem;
-  line-height: 1.4;
+  font-size: 0.887rem;
+  line-height: 1.435;
   color: var(--ink-3);
 }
 /* One sentence set large: the answer block. */
 .t-statement {
   font-family: var(--app-font-display);
   font-weight: 500;
-  font-size: clamp(1.3125rem, 0.95rem + 1.45vw, 2rem);
-  line-height: 1.4;
+  font-size: clamp(1.272rem, 0.95rem + 1.45vw, 2.058rem);
+  line-height: 1.435;
   letter-spacing: -0.014em;
   color: var(--ink);
   text-wrap: pretty;
@@ -508,14 +580,14 @@ html {
 [dir="rtl"] .t-statement {
   font-family: "Cairo", "Tajawal", sans-serif;
   letter-spacing: 0;
-  line-height: 1.8;
+  line-height: 1.825;
 }
 /* Mono is kept for what is genuinely code or a measurement: trace rows,
    tool calls, latencies, timestamps. */
 .t-data {
   font-family: var(--app-font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.5;
+  font-size: 0.786rem;
+  line-height: 1.435;
   font-variant-numeric: tabular-nums;
 }
 
@@ -528,25 +600,27 @@ html {
   letter-spacing: 0;
 }
 [dir="rtl"] .t-display {
-  font-size: clamp(2.125rem, 1rem + 3.4vw, 3.875rem);
+  font-size: clamp(2.058rem, 1rem + 3.4vw, 3.756rem);
 }
 [dir="rtl"] .t-lead,
 [dir="rtl"] .t-body {
-  line-height: 1.85;
+  line-height: 1.825;
 }
 
 /* ── Controls ──────────────────────────────────────────────────────── */
+/* 47 px tall (phi^2.25 rem, above the 44 px touch minimum), 21 px side
+   padding, 8 px gap and corners. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 2.875rem;
-  padding-inline: 1.25rem;
-  border-radius: 0.625rem;
+  min-height: 2.953rem;
+  padding-inline: 1.3125rem;
+  border-radius: 0.5rem;
   border: 1px solid transparent;
   font-family: var(--app-font-sans);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -847,14 +921,14 @@ html {
 .t-marquee {
   font-family: var(--app-font-display);
   font-weight: 700;
-  font-size: clamp(2.25rem, 5.4vw, 5rem);
+  font-size: clamp(2.321rem, 5.4vw, 5.388rem);
   line-height: 1;
   letter-spacing: -0.03em;
 }
 [dir="rtl"] .t-marquee {
   font-family: "Cairo", "Tajawal", sans-serif;
   letter-spacing: 0;
-  line-height: 1.5;
+  line-height: 1.435;
 }
 /* Arabic letters join, so an outline would draw a seam at every join.
    The alternate items are set in a quieter solid tone instead. */
@@ -910,4 +984,21 @@ html:not(.js) #root[data-ssr] .reveal-clip {
     transition-property: grid-template-rows, visibility !important;
   }
 }
+}
+
+/* ── LITE MODE (see src/lib/perf.ts) ─────────────────────────────────────
+   On a device that cannot keep up, the costly decorative effects stand
+   still. Nothing is removed: content, layout and the film stay the same. */
+html.lite .backdrop-glow {
+  animation: none;
+}
+html.lite .console-shell.is-running .console-beam::before {
+  animation: none;
+}
+/* A blurred header re-filters everything that scrolls beneath it on every
+   frame. A solid bar costs nothing. */
+html.lite header .backdrop-blur-md {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: var(--paper);
 }

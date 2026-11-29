@@ -202,13 +202,13 @@ export default function About() {
         imageHeight={848}
         imagePosition="50% 44%"
         foot={
-          <nav aria-label={isAr ? "في هذه الصفحة" : "On this page"} className="border-t border-rule pt-3">
-            <ul className="flex flex-wrap gap-x-9">
+          <nav aria-label={isAr ? "في هذه الصفحة" : "On this page"} className="border-t border-rule pt-fib-13">
+            <ul className="flex flex-wrap gap-x-fib-34">
               {index.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className="focus-ring group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold text-ink-2 hover:text-ink"
+                    className="focus-ring group inline-flex min-h-11 items-center gap-fib-8 text-base font-semibold text-ink-2 hover:text-ink"
                   >
                     <span className="link-draw">{item.label}</span>
                     <ArrowDown
@@ -226,22 +226,22 @@ export default function About() {
       <PageSheet>
         {/* STATEMENT: what the company does, filling in as it is read. The
             two pictures overlap and travel at different speeds. */}
-        <section id="statement" className="pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.62)]">
-          <div className="shell lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-8">
-            <ScrubText className="t-statement lg:col-span-6" text={t.about.sub} />
-            <div className="mt-14 lg:col-span-5 lg:col-start-8 lg:mt-0">
+        <section id="statement" className="pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.618)]">
+          <div className="shell lg:grid lg:grid-cols-13 lg:items-center lg:gap-x-fib-34">
+            <ScrubText className="t-statement lg:col-span-8" text={t.about.sub} />
+            <div className="mt-fib-55 lg:col-span-5 lg:col-start-9 lg:mt-0">
               <RevealImage
                 src="/services/custom-ai.webp"
                 from="end"
-                className="ms-auto aspect-[4/5] w-[78%]"
+                className="ms-auto aspect-[1/1.272] w-[76.4%]"
               />
-              <Drift distance={-30} className="relative z-10 -mt-[30%] w-[60%]">
+              <Drift distance={-30} className="relative z-10 -mt-[23.6%] w-[61.8%]">
                 <RevealImage
                   src="/services/workflow-automation.webp"
                   from="start"
                   delay={0.18}
                   drift={3}
-                  className="aspect-[4/3] w-full"
+                  className="aspect-[1.272/1] w-full"
                 />
               </Drift>
             </div>
@@ -251,18 +251,18 @@ export default function About() {
         {/* PRINCIPLES: one pinned stage, the three principles scroll past it. */}
         <section
           id="principles"
-          className="scroll-mt-24 border-t border-rule bg-paper-2/50 pb-[var(--section-gap)] pt-[var(--section-gap)] lg:pb-0"
+          className="scroll-mt-fib-89 border-t border-rule bg-paper-2/50 pb-[var(--section-gap)] pt-[var(--section-gap)] lg:pb-0"
         >
           <div className="shell">
             <SectionHead title={t.about.principlesTitle} />
             <PinnedSequence
-              className="mt-6 lg:mt-0"
+              className="mt-fib-21 lg:mt-0"
               items={t.about.values}
               stage={(active) => {
                 const shown = Math.min(active, PRINCIPLE_SPECS.length - 1);
                 return (
                   <PictureStage pictures={PRINCIPLE_PICTURES} active={shown}>
-                    <div className="absolute inset-0 flex items-center justify-center p-[10%]">
+                    <div className="absolute inset-0 flex items-center justify-center p-[9%]">
                       <Schematic spec={PRINCIPLE_SPECS[shown]} flip={isAr} className="h-full w-full" />
                     </div>
                   </PictureStage>
@@ -276,14 +276,14 @@ export default function About() {
                       src={PRINCIPLE_PICTURES[i]}
                       spec={PRINCIPLE_SPECS[i]}
                       flip={isAr}
-                      className="mb-7 aspect-[16/10] w-full lg:hidden"
+                      className="mb-fib-34 aspect-[1.618/1] w-full lg:hidden"
                     />
                   ) : null}
                   <span aria-hidden className="t-data text-signal-text">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="t-title mt-3 lg:text-[2rem]">{value.title}</h3>
-                  <p className="t-body mt-4 max-w-[30rem] text-[1.0625rem]">{value.desc}</p>
+                  <h3 className="t-title mt-fib-13 lg:text-3xl">{value.title}</h3>
+                  <p className="t-body mt-fib-13 max-w-[26.7rem] text-lg">{value.desc}</p>
                 </>
               )}
             </PinnedSequence>
@@ -291,11 +291,11 @@ export default function About() {
         </section>
 
         {/* OFFICE: registered in the United States, delivered remotely. */}
-        <section id="office" className="section-pad scroll-mt-24 border-t border-rule">
-          <div className="shell lg:grid lg:grid-cols-12 lg:gap-x-8">
-            <div className="lg:col-span-6">
+        <section id="office" className="section-pad scroll-mt-fib-89 border-t border-rule">
+          <div className="shell lg:grid lg:grid-cols-13 lg:gap-x-fib-34">
+            <div className="lg:col-span-8">
               <Words as="h2" className="t-section" text={t.about.hqTitle} />
-              <Rise as="p" className="t-lead mt-6 max-w-[36rem]" delay={0.15}>
+              <Rise as="p" className="t-lead mt-fib-21 max-w-[34rem]" delay={0.15}>
                 {t.about.hqDesc}
               </Rise>
               {/* the stages the paragraph names, drawn in order */}
@@ -304,11 +304,11 @@ export default function About() {
                 spec={REMOTE_SPEC}
                 flip={isAr}
                 from="start"
-                className="mt-10 aspect-[16/10] w-full"
+                className="mt-fib-34 aspect-[1.618/1] w-full"
               />
             </div>
 
-            <Drift distance={28} className="mt-12 lg:col-span-5 lg:col-start-8 lg:mt-0">
+            <Drift distance={28} className="mt-fib-55 lg:col-span-5 lg:col-start-9 lg:mt-0">
               <div className="group">
                 <RevealImage
                   src="/company.webp"
@@ -318,19 +318,19 @@ export default function About() {
                   dark
                   from="end"
                   position="62% 40%"
-                  className="aspect-[5/6] w-full sm:aspect-[4/3]"
+                  className="aspect-[1/1.272] w-full sm:aspect-[1.272/1]"
                   imgClassName="ease-move [--ease-ms:900ms] group-hover:scale-[1.04]"
                 >
                   <div className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-canvas via-canvas/75 to-transparent" />
                   <div className="absolute inset-x-5 bottom-5 sm:inset-x-6 sm:bottom-6">
-                    <p className="text-[0.875rem] font-semibold text-signal-text">{officeLabel}</p>
-                    <p className="mt-1.5 text-[0.9375rem] font-semibold text-ink">{ABOUT_ENTITY_NAME}</p>
-                    <p className="text-[0.9375rem] text-ink-2">
+                    <p className="text-sm font-semibold text-signal-text">{officeLabel}</p>
+                    <p className="mt-fib-5 text-base font-semibold text-ink">{ABOUT_ENTITY_NAME}</p>
+                    <p className="text-base text-ink-2">
                       <Ltr>
                         {ABOUT_ADDRESS_LINE1}, {ABOUT_ADDRESS_LINE2}
                       </Ltr>
                     </p>
-                    <p className="mt-2.5 text-[0.8125rem] leading-relaxed text-ink-2">
+                    <p className="mt-fib-8 text-xs leading-relaxed text-ink-2">
                       {isAr
                         ? "تعاون مرن • تواصل مستمر • حلول مصممة للنمو"
                         : "Flexible collaboration • Continuous communication • Solutions designed for growth"}
@@ -339,11 +339,11 @@ export default function About() {
                 </RevealImage>
               </div>
 
-              <div className="mt-9">
+              <div className="mt-fib-34">
                 <DrawRule />
-                <Rise className="pt-7">
-                  <address className="flex items-start gap-3 not-italic">
-                    <MapPin aria-hidden className="mt-1 h-5 w-5 flex-none text-signal-text" strokeWidth={1.5} />
+                <Rise className="pt-fib-34">
+                  <address className="flex items-start gap-fib-13 not-italic">
+                    <MapPin aria-hidden className="mt-fib-5 h-5 w-5 flex-none text-signal-text" strokeWidth={1.5} />
                     <span className="t-body">
                       <span className="block font-semibold text-ink">{ABOUT_ENTITY_NAME}</span>
                       <span className="block">
@@ -355,8 +355,8 @@ export default function About() {
                     </span>
                   </address>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <span className="text-[0.9375rem] font-medium text-ink-2">
+                  <div className="mt-fib-21 flex flex-wrap items-center gap-fib-13">
+                    <span className="text-base font-medium text-ink-2">
                       {isAr ? "تابعنا:" : "Follow us:"}
                     </span>
                     {SOCIAL.map((s) => (

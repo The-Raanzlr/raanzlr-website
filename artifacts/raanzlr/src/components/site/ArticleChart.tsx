@@ -93,15 +93,15 @@ interface TipEntry {
 /** The hover card. Values lead, names follow, the swatch carries identity. */
 function Tip({ heading, entries, fmt }: { heading?: string; entries: TipEntry[]; fmt: (v: number) => string }) {
   return (
-    <div className="rounded-xl border border-rule-strong bg-paper px-3.5 py-2.5 text-start text-[0.8125rem] leading-snug text-ink shadow-lg">
+    <div className="rounded-xl border border-rule-strong bg-paper px-fib-13 py-fib-8 text-start text-xs leading-snug text-ink shadow-lg">
       {heading ? (
         <p dir="auto" className="font-semibold">
           {heading}
         </p>
       ) : null}
-      <ul className={heading ? "mt-1.5 space-y-1" : "space-y-1"}>
+      <ul className={heading ? "mt-fib-5 space-y-fib-5" : "space-y-fib-5"}>
         {entries.map((entry, i) => (
-          <li key={i} className="flex items-center gap-2">
+          <li key={i} className="flex items-center gap-fib-8">
             <span
               aria-hidden
               className="h-2 w-2 flex-none rounded-full"
@@ -112,7 +112,7 @@ function Tip({ heading, entries, fmt }: { heading?: string; entries: TipEntry[];
                 {entry.name}
               </span>
             ) : null}
-            <span className="ms-auto ps-3 font-semibold tabular-nums">{fmt(entry.value)}</span>
+            <span className="ms-auto ps-fib-13 font-semibold tabular-nums">{fmt(entry.value)}</span>
           </li>
         ))}
       </ul>
@@ -387,18 +387,18 @@ export default function ArticleChart({ chart, isAr }: ArticleChartProps) {
 
   return (
     <figure
-      className="my-10 rounded-3xl border border-rule bg-paper-2/80 p-5 sm:p-7"
+      className="my-fib-34 rounded-3xl border border-rule bg-paper-2/80 p-fib-21 sm:p-fib-34"
       style={SERIES_VARS}
     >
       {title ? (
-        <figcaption className="t-title text-[1.125rem] sm:text-[1.25rem]">{title}</figcaption>
+        <figcaption className="t-title text-lg sm:text-xl">{title}</figcaption>
       ) : null}
 
       {/* identity for two or more series is never colour alone */}
       {multi && keys.length > 1 ? (
-        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+        <ul className="mt-fib-13 flex flex-wrap gap-x-fib-21 gap-y-fib-8">
           {keys.map((key, i) => (
-            <li key={key} className="inline-flex items-center gap-2 text-[0.875rem] text-ink-2">
+            <li key={key} className="inline-flex items-center gap-fib-8 text-sm text-ink-2">
               <span
                 aria-hidden
                 className="h-2.5 w-2.5 flex-none rounded-[3px]"
@@ -410,14 +410,14 @@ export default function ArticleChart({ chart, isAr }: ArticleChartProps) {
         </ul>
       ) : null}
 
-      <div className={isPie ? "mt-5 grid items-center gap-x-8 gap-y-6 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]" : "mt-5"}>
+      <div className={isPie ? "mt-fib-21 grid items-center gap-x-fib-34 gap-y-fib-21 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]" : "mt-fib-21"}>
         <div
           ref={ref}
           dir="ltr"
           role="img"
           aria-label={plotLabel}
           className={`relative ${
-            isPie ? "mx-auto aspect-square w-full max-w-[15rem]" : sideways ? "w-full" : "h-72 w-full sm:h-80"
+            isPie ? "mx-auto aspect-square w-full max-w-[16.5rem]" : sideways ? "w-full" : "h-72 w-full sm:h-80"
           }`}
           style={plotStyle}
         >
@@ -433,7 +433,7 @@ export default function ArticleChart({ chart, isAr }: ArticleChartProps) {
             {rows.map((row, i) => (
               <li
                 key={i}
-                className="flex items-center gap-3 border-b border-rule py-2.5 text-[0.9375rem] text-ink-2"
+                className="flex items-center gap-fib-13 border-b border-rule py-fib-8 text-base text-ink-2"
               >
                 <span
                   aria-hidden
@@ -441,7 +441,7 @@ export default function ArticleChart({ chart, isAr }: ArticleChartProps) {
                   style={{ backgroundColor: colorAt(i) }}
                 />
                 <span className="min-w-0">{row.label}</span>
-                <span dir="ltr" className="ms-auto ps-3 font-semibold tabular-nums text-ink">
+                <span dir="ltr" className="ms-auto ps-fib-13 font-semibold tabular-nums text-ink">
                   {fmt(Number(row.value))}
                 </span>
               </li>
@@ -476,7 +476,7 @@ export default function ArticleChart({ chart, isAr }: ArticleChartProps) {
       </table>
 
       {source ? (
-        <p className="mt-5 border-t border-rule pt-3.5 text-[0.8125rem] leading-relaxed text-ink-3">
+        <p className="mt-fib-21 border-t border-rule pt-fib-13 text-xs leading-relaxed text-ink-3">
           {isAr ? "المصدر: " : "Source: "}
           {renderRich(source)}
         </p>

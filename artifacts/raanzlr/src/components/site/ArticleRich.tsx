@@ -125,13 +125,13 @@ export interface ArticleProseProps {
 // Reading text: 17 to 18px with generous leading, more of both in Arabic,
 // whose letterforms sit smaller and need taller lines. Never justified.
 const reading =
-  "text-[1.0625rem] leading-[1.75] text-ink-2 text-pretty sm:text-[1.125rem] rtl:text-[1.125rem] rtl:leading-[2] sm:rtl:text-[1.1875rem]";
-const small = "text-[0.9375rem] leading-[1.7] text-ink-2 rtl:text-[1rem] rtl:leading-[1.95]";
+  "text-lg leading-loose text-ink-2 text-pretty sm:text-lg rtl:text-lg rtl:leading-[2.058] sm:rtl:text-lg";
+const small = "text-base leading-normal text-ink-2 rtl:text-base rtl:leading-[2.058]";
 
 // English only: `float-left` is physical on purpose, and the caller never
 // asks for a drop cap in Arabic, where letters join and cannot be set apart.
 const dropCapClass =
-  "first-letter:float-left first-letter:me-3 first-letter:mt-[0.1em] first-letter:font-display first-letter:text-[3.6em] first-letter:font-bold first-letter:leading-[0.82] first-letter:text-signal-text";
+  "first-letter:float-left first-letter:me-fib-13 first-letter:mt-[0.1em] first-letter:font-display first-letter:text-[3.6em] first-letter:font-bold first-letter:leading-[0.786] first-letter:text-signal-text";
 
 export default function ArticleProse({ text, dropCap = false, references = false }: ArticleProseProps) {
   const blocks = toBlocks(text);
@@ -141,13 +141,13 @@ export default function ArticleProse({ text, dropCap = false, references = false
   return (
     <>
       {blocks.map((block, i) => {
-        const gap = i > 0 ? "mt-6" : "";
+        const gap = i > 0 ? "mt-fib-21" : "";
 
         if (block.kind === "h3") {
           return (
             <h3
               key={i}
-              className={`t-title text-[1.25rem] sm:text-[1.4375rem] ${i > 0 ? "mt-11" : ""}`}
+              className={`t-title text-xl sm:text-[1.435rem] ${i > 0 ? "mt-fib-55" : ""}`}
             >
               {renderRich(block.text)}
             </h3>
@@ -161,7 +161,7 @@ export default function ArticleProse({ text, dropCap = false, references = false
                 {block.items.map((item, j) => (
                   <li
                     key={j}
-                    className={`grid grid-cols-[2.25rem_minmax(0,1fr)] items-baseline border-b border-rule py-3.5 ${small}`}
+                    className={`grid grid-cols-[2.25rem_minmax(0,1fr)] items-baseline border-b border-rule py-fib-13 ${small}`}
                   >
                     <span aria-hidden className="t-data text-ink-3">
                       {String(j + 1).padStart(2, "0")}
@@ -173,9 +173,9 @@ export default function ArticleProse({ text, dropCap = false, references = false
             );
           }
           return (
-            <ul key={i} className={`${gap} space-y-3.5`}>
+            <ul key={i} className={`${gap} space-y-fib-13`}>
               {block.items.map((item, j) => (
-                <li key={j} className={`relative ps-7 ${body}`}>
+                <li key={j} className={`relative ps-fib-34 ${body}`}>
                   <span
                     aria-hidden
                     className="absolute start-1 top-[0.74em] h-1.5 w-1.5 rounded-full bg-signal rtl:top-[0.86em]"

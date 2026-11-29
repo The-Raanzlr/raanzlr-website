@@ -61,7 +61,7 @@ export default function PrivacyPolicy() {
             : "At Raanzlr, we are committed to protecting the privacy of our website visitors and customers, and we handle personal data with responsibility and transparency. This policy explains what information we collect, how we use it, and your choices regarding your data."
         }
         updated={
-          <p className="text-[0.9375rem] font-medium text-ink-2">
+          <p className="text-base font-medium text-ink-2">
             {isAr ? "آخر تحديث:" : "Last updated:"}{" "}
             <time dateTime="2026-05-09" dir="ltr" className="inline-block text-ink">
               {lastUpdated}

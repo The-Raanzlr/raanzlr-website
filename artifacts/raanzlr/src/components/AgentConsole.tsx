@@ -316,8 +316,8 @@ export default function AgentConsole() {
   const finished = shown >= scenario.steps.length && !typing;
   const running = started && !finished;
 
-  const paneLabel = "t-label mb-3 block";
-  const chip = "t-data rounded-md border border-rule-strong px-2 py-0.5 text-ink-2";
+  const paneLabel = "t-label mb-fib-13 block";
+  const chip = "t-data rounded-md border border-rule-strong px-fib-8 py-fib-2 text-ink-2";
 
   return (
     <div
@@ -332,7 +332,7 @@ export default function AgentConsole() {
 
       <div className="relative overflow-clip rounded-[inherit]">
         {/* status bar */}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-rule px-4 py-3 sm:px-5">
+        <div className="flex flex-wrap items-center gap-x-fib-13 gap-y-fib-8 border-b border-rule px-fib-13 py-fib-13 sm:px-fib-21">
           <span
             aria-hidden
             className={`h-2 w-2 flex-none rounded-full transition-colors duration-300 ${
@@ -352,7 +352,7 @@ export default function AgentConsole() {
           <button
             type="button"
             onClick={() => play(active)}
-            className="focus-ring inline-flex min-h-9 items-center gap-2 rounded-lg border border-rule-strong px-3 text-[0.8125rem] font-semibold text-ink-2 transition-colors duration-200 hover:border-ink-3 hover:text-ink"
+            className="focus-ring inline-flex min-h-9 items-center gap-fib-8 rounded-lg border border-rule-strong px-fib-13 text-xs font-semibold text-ink-2 transition-colors duration-200 hover:border-ink-3 hover:text-ink"
           >
             <RotateCcw aria-hidden className="h-3.5 w-3.5" />
             {isAr ? "إعادة" : "Replay"}
@@ -361,12 +361,12 @@ export default function AgentConsole() {
 
         <div className="grid min-h-0 grid-cols-[minmax(0,1fr)] lg:grid-cols-[232px_minmax(0,1fr)_minmax(0,348px)]">
           {/* scenarios */}
-          <div className="border-b border-rule p-3 lg:border-b-0 lg:border-e lg:p-4">
+          <div className="border-b border-rule p-fib-13 lg:border-b-0 lg:border-e lg:p-fib-13">
             <span className={`${paneLabel} hidden lg:block`}>{isAr ? "السيناريوهات" : "Scenarios"}</span>
             <div
               role="tablist"
               aria-label={isAr ? "السيناريوهات" : "Scenarios"}
-              className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible"
+              className="flex gap-fib-8 overflow-x-auto lg:flex-col lg:overflow-visible"
             >
               {SCENARIOS.map((s, i) => {
                 const selected = i === active;
@@ -377,7 +377,7 @@ export default function AgentConsole() {
                     role="tab"
                     aria-selected={selected}
                     onClick={() => play(i)}
-                    className={`focus-ring relative grid min-h-[3.25rem] flex-none gap-0.5 rounded-[0.625rem] px-3.5 py-2.5 text-start transition-colors duration-200 ${
+                    className={`focus-ring relative grid min-h-[3.25rem] flex-none gap-fib-2 rounded-md px-fib-13 py-fib-8 text-start transition-colors duration-200 ${
                       selected ? "text-ink" : "text-ink-2 hover:text-ink"
                     }`}
                   >
@@ -386,15 +386,15 @@ export default function AgentConsole() {
                         step, which is part of what made this section feel heavy. */}
                     <span
                       aria-hidden
-                      className={`absolute inset-0 rounded-[0.625rem] border transition-colors duration-300 ${
+                      className={`absolute inset-0 rounded-md border transition-colors duration-300 ${
                         selected ? "border-signal bg-signal-soft" : "border-rule bg-transparent"
                       }`}
                     />
-                    <span className="relative whitespace-nowrap text-[0.9375rem] font-semibold leading-tight">
+                    <span className="relative whitespace-nowrap text-base font-semibold leading-tight">
                       {s.label[locale]}
                     </span>
                     <span
-                      className={`relative whitespace-nowrap text-[0.8125rem] leading-tight ${
+                      className={`relative whitespace-nowrap text-xs leading-tight ${
                         selected ? "text-signal-text" : "text-ink-3"
                       }`}
                     >
@@ -412,7 +412,7 @@ export default function AgentConsole() {
               ref={chatRef}
               aria-live="polite"
               data-lenis-prevent
-              className="flex h-[340px] flex-col gap-3 overflow-y-auto p-4 sm:p-5 lg:h-[452px]"
+              className="flex h-[340px] flex-col gap-fib-13 overflow-y-auto p-fib-13 sm:p-fib-21 lg:h-[452px]"
             >
               {messages.map(({ step, key }) => {
                 const body = step[locale] ?? step.en ?? "";
@@ -422,12 +422,12 @@ export default function AgentConsole() {
                   <div
                     key={key}
                     dir={rtl ? "rtl" : "ltr"}
-                    className={`max-w-[86%] rounded-xl px-4 py-3 text-[0.9375rem] leading-relaxed text-ink motion-safe:animate-[row-in_0.42s_cubic-bezier(0.16,1,0.3,1)_both] ${
+                    className={`max-w-[85.4%] rounded-xl px-fib-13 py-fib-13 text-base leading-relaxed text-ink motion-safe:animate-[row-in_0.42s_cubic-bezier(0.16,1,0.3,1)_both] ${
                       isUser ? "self-end bg-paper-3" : "self-start border border-rule-strong bg-paper"
                     }`}
                   >
                     <span
-                      className={`mb-1 block text-[0.8125rem] font-semibold capitalize ${
+                      className={`mb-fib-5 block text-xs font-semibold capitalize ${
                         isUser ? "text-ink-3" : "text-signal-text"
                       }`}
                     >
@@ -441,7 +441,7 @@ export default function AgentConsole() {
               {typing && (
                 <div
                   aria-hidden
-                  className="inline-flex gap-1.5 self-start rounded-xl border border-rule-strong bg-paper px-4 py-4"
+                  className="inline-flex gap-fib-5 self-start rounded-xl border border-rule-strong bg-paper px-fib-13 py-fib-13"
                 >
                   {[0, 1, 2].map((i) => (
                     <span
@@ -454,7 +454,7 @@ export default function AgentConsole() {
               )}
             </div>
 
-            <form onSubmit={handleSubmit} className="flex gap-2 border-t border-rule p-3 sm:px-5">
+            <form onSubmit={handleSubmit} className="flex gap-fib-8 border-t border-rule p-fib-13 sm:px-fib-21">
               <input
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
@@ -462,7 +462,7 @@ export default function AgentConsole() {
                 name="demo-message"
                 aria-label={isAr ? "راسل الوكيل التجريبي" : "Message the demo agent"}
                 placeholder={isAr ? "اكتب رسالة…" : "Type a message…"}
-                className="h-[2.875rem] min-w-0 flex-1 rounded-[0.625rem] border border-field-edge bg-paper px-4 text-base text-ink outline-none placeholder:text-ink-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal"
+                className="h-[2.875rem] min-w-0 flex-1 rounded-md border border-field-edge bg-paper px-fib-13 text-base text-ink outline-none placeholder:text-ink-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-signal"
               />
               <button type="submit" className="btn btn-signal">
                 {isAr ? "إرسال" : "Send"}
@@ -474,16 +474,16 @@ export default function AgentConsole() {
           <div
             ref={traceRef}
             data-lenis-prevent
-            className="max-h-[280px] overflow-y-auto border-t border-rule p-4 lg:max-h-[521px] lg:border-s lg:border-t-0"
+            className="max-h-[280px] overflow-y-auto border-t border-rule p-fib-13 lg:max-h-[521px] lg:border-s lg:border-t-0"
           >
             <span className={paneLabel}>{isAr ? "سجل التنفيذ" : "Execution trace"}</span>
-            <ol dir="ltr" className="ms-1 border-s border-rule-strong text-left">
+            <ol dir="ltr" className="ms-fib-5 border-s border-rule-strong text-left">
               {traces.map(({ step, key, traceIndex }) => {
                 const tone = step.done ? "ok" : step.warn ? "warn" : "signal";
                 return (
                   <li
                     key={key}
-                    className="relative pb-3.5 ps-5 motion-safe:animate-[row-in_0.36s_cubic-bezier(0.16,1,0.3,1)_both]"
+                    className="relative pb-fib-13 ps-fib-21 motion-safe:animate-[row-in_0.36s_cubic-bezier(0.16,1,0.3,1)_both]"
                   >
                     <span
                       aria-hidden
@@ -491,7 +491,7 @@ export default function AgentConsole() {
                         tone === "ok" ? "bg-ok" : tone === "warn" ? "bg-warn" : "bg-signal"
                       }`}
                     />
-                    <div className="t-data flex items-baseline gap-2">
+                    <div className="t-data flex items-baseline gap-fib-8">
                       <span
                         className={`font-medium ${
                           tone === "ok" ? "text-ok" : tone === "warn" ? "text-warn" : "text-signal-text"
@@ -502,7 +502,7 @@ export default function AgentConsole() {
                       <span className="text-ink-3">{stampAt(traceIndex)}</span>
                       {step.ms ? <span className="ms-auto text-ink-2">{step.ms}ms</span> : null}
                     </div>
-                    <div className="t-data mt-0.5 break-words text-ink-2">{step.value}</div>
+                    <div className="t-data mt-fib-2 break-words text-ink-2">{step.value}</div>
                   </li>
                 );
               })}
@@ -511,7 +511,7 @@ export default function AgentConsole() {
         </div>
 
         {/* the disclaimer is part of the component, not decoration — see the file header */}
-        <div className="border-t border-rule px-4 py-3 text-[0.8125rem] leading-relaxed text-ink-3 sm:px-5">
+        <div className="border-t border-rule px-fib-13 py-fib-13 text-xs leading-relaxed text-ink-3 sm:px-fib-21">
           {isAr
             ? "عرض مُعدّ مسبقاً لنمط تشغيل حقيقي، وليس نموذجاً مباشراً. الوكلاء في الإنتاج يعملون على أنظمتك أنت."
             : "Scripted demo of a real deployment pattern, not a live model. Production agents run against your own systems."}

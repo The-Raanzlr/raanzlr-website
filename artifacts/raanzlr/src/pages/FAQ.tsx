@@ -173,7 +173,7 @@ function Topic({
       id={id}
       hidden={hidden}
       aria-labelledby={titleId}
-      className="scroll-mt-28 border-t border-rule py-14 first:border-t-0 first:pt-0 lg:py-20"
+      className="scroll-mt-fib-89 border-t border-rule py-fib-55 first:border-t-0 first:pt-0 lg:py-fib-89"
     >
       <Words as="h2" id={titleId} className="t-section" text={title} />
       {art ? (
@@ -181,10 +181,10 @@ function Topic({
           src={art.picture}
           spec={art.spec}
           flip={flip}
-          className="mt-8 aspect-[16/10] w-full lg:hidden"
+          className="mt-fib-34 aspect-[1.618/1] w-full lg:hidden"
         />
       ) : null}
-      <Rise className="mt-8 border-t border-rule" delay={0.1}>
+      <Rise className="mt-fib-34 border-t border-rule" delay={0.1}>
         {children}
       </Rise>
     </section>
@@ -347,13 +347,13 @@ export default function FAQ() {
         image="/services/consulting.webp"
         imagePosition="50% 52%"
         foot={
-          <nav aria-label={isAr ? "مواضيع الأسئلة" : "Question topics"} className="border-t border-rule pt-3">
-            <ul className="flex flex-wrap gap-x-9">
+          <nav aria-label={isAr ? "مواضيع الأسئلة" : "Question topics"} className="border-t border-rule pt-fib-13">
+            <ul className="flex flex-wrap gap-x-fib-34">
               {topics.map((topic) => (
                 <li key={topic.key}>
                   <a
                     href={`#${topic.key}`}
-                    className="focus-ring group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold text-ink-2 hover:text-ink"
+                    className="focus-ring group inline-flex min-h-11 items-center gap-fib-8 text-base font-semibold text-ink-2 hover:text-ink"
                   >
                     <span className="link-draw">{topic.title}</span>
                     <ArrowDown
@@ -383,7 +383,7 @@ export default function FAQ() {
             placeholder={searchLabel}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="block min-h-[3.25rem] w-full rounded-xl border border-field-edge bg-canvas/75 pe-14 ps-12 text-base text-ink placeholder:text-ink-3 hover:border-ink-3 focus:border-signal"
+            className="block min-h-[3.25rem] w-full rounded-xl border border-field-edge bg-canvas/75 pe-fib-55 ps-fib-55 text-base text-ink placeholder:text-ink-3 hover:border-ink-3 focus:border-signal"
           />
           {searchQuery ? (
             <button
@@ -402,9 +402,9 @@ export default function FAQ() {
         {/* QUESTIONS: the stage holds while the topics scroll past it. */}
         <section
           id="questions"
-          className="scroll-mt-24 pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.62)] lg:pb-0 lg:pt-0"
+          className="scroll-mt-fib-89 pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.618)] lg:pb-0 lg:pt-0"
         >
-          <div className="shell lg:grid lg:grid-cols-12 lg:gap-x-8">
+          <div className="shell lg:grid lg:grid-cols-13 lg:gap-x-fib-34">
             {/* The pin: a full-screen-tall column that sticks, with the stage
                 centred in it. Narrow screens get a drawing inside each topic. */}
             <div className="hidden lg:col-span-5 lg:block">
@@ -412,9 +412,9 @@ export default function FAQ() {
                 <PictureStage
                   pictures={topics.map((topic) => topic.art?.picture ?? "/services/consulting.webp")}
                   active={staged}
-                  className="aspect-[4/5] max-h-[72svh] w-full"
+                  className="aspect-[1/1.272] max-h-[76.4svh] w-full"
                 >
-                  <div className="absolute inset-0 flex flex-col px-[9%] pb-14 pt-[9%]">
+                  <div className="absolute inset-0 flex flex-col px-[9%] pb-fib-55 pt-[9%]">
                     <div className="min-h-0 flex-1">
                       {stagedTopic?.art ? (
                         <Schematic spec={stagedTopic.art.spec} flip={isAr} className="h-full w-full" />
@@ -428,7 +428,7 @@ export default function FAQ() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 lg:col-start-7 lg:py-[14svh]">
+            <div className="lg:col-span-8 lg:col-start-6 lg:py-[14.6svh]">
               {topics.map((topic, ti) => (
                 <Topic
                   key={topic.key}
@@ -457,7 +457,7 @@ export default function FAQ() {
 
               <div role="status" aria-live="polite">
                 {anyShown ? null : (
-                  <div className="flex flex-col items-start gap-5 py-10">
+                  <div className="flex flex-col items-start gap-fib-21 py-fib-34">
                     <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-rule-strong bg-paper-2/70 text-ink-3">
                       <SearchX aria-hidden className="h-6 w-6" strokeWidth={1.5} />
                     </span>

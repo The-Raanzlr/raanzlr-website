@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { useLite } from "../../lib/perf";
 
 /**
  * A paragraph that fills in as it is read: each word comes up to full
@@ -28,6 +29,9 @@ function Word({
 export default function ScrubText({ text, className }: { text: string; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const reduce = useReducedMotion();
+  // On a slow device the paragraph is simply shown: one style write per word
+  // on every scroll frame is work it cannot spare.
+  const lite = useLite();
   const [live, setLive] = useState(false);
   useEffect(() => setLive(true), []);
 
@@ -35,7 +39,7 @@ export default function ScrubText({ text, className }: { text: string; className
   // reached the middle: the words fill at about reading pace.
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.88", "end 0.55"] });
 
-  if (!live || reduce) {
+  if (!live || reduce || lite) {
     return (
       <p ref={ref} className={className}>
         {text}

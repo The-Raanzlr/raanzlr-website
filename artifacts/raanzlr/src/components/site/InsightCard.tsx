@@ -36,7 +36,7 @@ import Rise from "./Rise";
  *                   (picture beside the words from 64rem up)
  * - as              heading level of the title: "h3" (default) or "h2"
  * - frameClassName  classes that size the picture frame
- *                   (default "aspect-[16/10] w-full")
+ *                   (default "aspect-[1.618/1] w-full")
  * - from            edge the picture wipes in from (see RevealImage)
  * - delay           seconds to wait before the card reveals
  * - className       classes for the link: a column span, or a surface
@@ -91,7 +91,7 @@ export function InsightTag({ children, tone = "plate", className = "" }: Insight
   const lit = tone === "signal";
   return (
     <span
-      className={`inline-flex min-h-7 items-center gap-2 rounded-full border px-3 text-[0.8125rem] font-medium leading-none ${
+      className={`inline-flex min-h-7 items-center gap-fib-8 rounded-full border px-fib-13 text-xs font-medium leading-none ${
         lit
           ? "border-signal/50 bg-signal-soft text-signal-text"
           : "border-rule-strong bg-canvas/75 text-ink"
@@ -117,7 +117,7 @@ export default function InsightCard({
   cta,
   layout = "column",
   as: Heading = "h3",
-  frameClassName = "aspect-[16/10] w-full",
+  frameClassName = "aspect-[1.618/1] w-full",
   from = "bottom",
   delay = 0,
   className = "",
@@ -129,7 +129,7 @@ export default function InsightCard({
     <Link
       to={to}
       className={`group relative block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal ${
-        row ? "lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-10" : ""
+        row ? "lg:grid lg:grid-cols-13 lg:items-center lg:gap-x-fib-34" : ""
       } ${className}`}
     >
       {/* A post saved without a cover is set as words alone. */}
@@ -139,7 +139,7 @@ export default function InsightCard({
           dark
           from={from}
           delay={delay}
-          className={`${frameClassName} ${row ? "lg:col-span-7" : ""}`}
+          className={`${frameClassName} ${row ? "lg:col-span-8" : ""}`}
           imgClassName="ease-move [--ease-ms:900ms] group-hover:scale-[1.06] group-focus-visible:scale-[1.06]"
         >
           {/* The frame is a dark island, so what is laid over the picture
@@ -163,19 +163,19 @@ export default function InsightCard({
 
       <Rise
         delay={delay + 0.1}
-        className={row ? "pb-2 pt-5 lg:col-span-5 lg:py-0" : image ? "pt-5" : ""}
+        className={row ? "pb-fib-8 pt-fib-21 lg:col-span-5 lg:py-0" : image ? "pt-fib-21" : ""}
       >
-        <Heading className={`t-title ${row ? "lg:text-[2rem]" : ""}`}>
+        <Heading className={`t-title ${row ? "lg:text-3xl" : ""}`}>
           <span className="link-draw group-hover:[background-size:100%_1px] group-focus-visible:[background-size:100%_1px]">
             {title}
           </span>
         </Heading>
         {excerpt ? (
-          <p className={`t-body line-clamp-3 max-w-[34rem] ${row ? "mt-3 lg:text-[1.0625rem]" : "mt-2.5"}`}>
+          <p className={`t-body line-clamp-3 max-w-[34rem] ${row ? "mt-fib-13 lg:text-lg" : "mt-fib-8"}`}>
             {excerpt}
           </p>
         ) : null}
-        <p className="mt-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.875rem] text-ink-3">
+        <p className="mt-fib-13 flex flex-wrap items-center gap-x-fib-8 gap-y-fib-5 text-sm text-ink-3">
           {/* A timestamp is shown in the reader's own time zone, which can be
               a day away from the build server's: keep the server text rather
               than fail hydration over it. */}
@@ -186,7 +186,7 @@ export default function InsightCard({
           <span>{readTimeLabel(readTime, isAr)}</span>
         </p>
         {cta ? (
-          <span className="mt-2 inline-flex min-h-11 items-center gap-2 text-[0.875rem] font-semibold text-ink-2 group-hover:text-ink">
+          <span className="mt-fib-8 inline-flex min-h-11 items-center gap-fib-8 text-sm font-semibold text-ink-2 group-hover:text-ink">
             {cta}
             <ArrowUpRight className={arrow} aria-hidden />
           </span>

@@ -5,6 +5,7 @@ import { LanguageProvider } from "./contexts/LanguageContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
+import { startGovernor } from "./lib/perf";
 
 const Home = lazy(() => import("./pages/Home"));
 const Services = lazy(() => import("./pages/Services"));
@@ -37,6 +38,10 @@ function AppContent() {
   // Without the trailing-slash tolerance the site Navbar renders on top of the Admin's own
   // top bar — the "two headers" bug.
   const isAdmin = /(^|\/)admin\/?$/.test(location.pathname);
+
+  // Watches how smoothly the device scrolls and switches the site to its
+  // lighter drawing if it cannot keep up (src/lib/perf.ts).
+  useEffect(() => startGovernor(), []);
 
   useEffect(() => {
     window.scrollTo(0, 0);

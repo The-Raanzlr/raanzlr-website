@@ -153,12 +153,12 @@ function AnswerRow({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-8">
-      <div className={`lg:col-span-6 lg:row-start-1 ${mirrored ? "lg:col-start-7" : "lg:col-start-1"}`}>
+    <div className="lg:grid lg:grid-cols-13 lg:items-center lg:gap-x-fib-34">
+      <div className={`lg:col-span-8 lg:row-start-1 ${mirrored ? "lg:col-start-6" : "lg:col-start-1"}`}>
         <Words as="h2" className="t-section" text={question} />
-        <ScrubText className="t-lead mt-6 max-w-[38rem] text-ink" text={answer} />
+        <ScrubText className="t-lead mt-fib-21 max-w-[34rem] text-ink" text={answer} />
         {children ? (
-          <Rise as="p" className="t-body mt-5 max-w-[38rem]">
+          <Rise as="p" className="t-body mt-fib-21 max-w-[34rem]">
             {children}
           </Rise>
         ) : null}
@@ -168,8 +168,8 @@ function AnswerRow({
         spec={spec}
         flip={flip}
         from={mirrored ? "start" : "end"}
-        className={`mt-10 aspect-[5/4] w-full lg:col-span-5 lg:row-start-1 lg:mt-0 ${
-          mirrored ? "lg:col-start-1" : "lg:col-start-8"
+        className={`mt-fib-34 aspect-[1.272/1] w-full lg:col-span-5 lg:row-start-1 lg:mt-0 ${
+          mirrored ? "lg:col-start-1" : "lg:col-start-9"
         }`}
       />
     </div>
@@ -224,7 +224,7 @@ function CardStack({
   const ref = useRef<HTMLUListElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   return (
-    <ul ref={ref} className="relative mt-12 space-y-8 lg:mt-16">
+    <ul ref={ref} className="relative mt-fib-55 space-y-fib-34 lg:mt-fib-55">
       {items.map((item, i) => (
         <StackedCard key={item.key} index={i} total={items.length} progress={scrollYProgress}>
           {render(item, i)}
@@ -232,7 +232,7 @@ function CardStack({
       ))}
       {/* Room under the last card, so it can pin too and the finished stack
           holds for a moment before the section moves on. */}
-      <li aria-hidden className="hidden h-[12svh] lg:[@media(min-height:700px)]:block" />
+      <li aria-hidden className="hidden h-[14.6svh] lg:[@media(min-height:700px)]:block" />
     </ul>
   );
 }
@@ -292,13 +292,13 @@ export default function Services() {
         image={HERO_PICTURE}
         imagePosition="50% 46%"
         foot={
-          <nav aria-label={isAr ? "مجموعات الخدمات" : "Service groups"} className="border-t border-rule pt-3">
-            <ul className="flex flex-wrap gap-x-9">
+          <nav aria-label={isAr ? "مجموعات الخدمات" : "Service groups"} className="border-t border-rule pt-fib-13">
+            <ul className="flex flex-wrap gap-x-fib-34">
               {groups.map((g) => (
                 <li key={g.key}>
                   <a
                     href={`#${g.key}`}
-                    className="focus-ring group inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold text-ink-2 hover:text-ink"
+                    className="focus-ring group inline-flex min-h-11 items-center gap-fib-8 text-base font-semibold text-ink-2 hover:text-ink"
                   >
                     <span className="link-draw">{g.meta.title}</span>
                     <ArrowDown
@@ -317,9 +317,9 @@ export default function Services() {
         {/* ANSWERS: two answer-first blocks, each beside its drawing. */}
         <section
           id="answers"
-          className="scroll-mt-24 pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.62)]"
+          className="scroll-mt-fib-89 pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.618)]"
         >
-          <div className="shell space-y-[calc(var(--section-gap)*0.7)]">
+          <div className="shell space-y-[calc(var(--section-gap)*0.786)]">
             <AnswerRow
               question={isAr ? "ما هي أتمتة الذكاء الاصطناعي؟" : "What is AI automation?"}
               answer={
@@ -359,18 +359,18 @@ export default function Services() {
         {/* The line that introduces the groups, filling in as it is read. */}
         <div className="shell">
           <DrawRule />
-          <div className="pt-[var(--section-gap)] lg:grid lg:grid-cols-12 lg:gap-x-8">
-            <ScrubText className="t-statement lg:col-span-9 lg:col-start-4" text={t.services.intro} />
+          <div className="pt-[var(--section-gap)] lg:grid lg:grid-cols-13 lg:gap-x-fib-34">
+            <ScrubText className="t-statement lg:col-span-8 lg:col-start-6" text={t.services.intro} />
           </div>
         </div>
 
         {/* AGENTS: one pinned stage, the services scroll past it. */}
         {agents ? (
-          <section id={agents.key} className="scroll-mt-24 pt-[calc(var(--section-gap)*0.8)]">
+          <section id={agents.key} className="scroll-mt-fib-89 pt-[calc(var(--section-gap)*0.786)]">
             <div className="shell">
               <SectionHead title={agents.meta.title} lead={agents.meta.intro} />
               <PinnedSequence
-                className="mt-10 lg:mt-0"
+                className="mt-fib-34 lg:mt-0"
                 items={agents.items}
                 itemKey={(s) => s.key}
                 ordered={false}
@@ -380,7 +380,7 @@ export default function Services() {
                   return (
                     <PictureStage pictures={agents.items.map(groupPicture)} active={active}>
                       {spec ? (
-                        <div className="absolute inset-0 flex items-center justify-center p-[10%]">
+                        <div className="absolute inset-0 flex items-center justify-center p-[9%]">
                           <Schematic spec={spec} flip={isAr} className="h-full w-full" />
                         </div>
                       ) : null}
@@ -393,11 +393,11 @@ export default function Services() {
                     to={`/services/${s.key}`}
                     className="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
                   >
-                    <RevealImage src={groupPicture(s)} dark className="mb-6 aspect-[16/10] w-full lg:hidden" />
+                    <RevealImage src={groupPicture(s)} dark className="mb-fib-21 aspect-[1.618/1] w-full lg:hidden" />
                     {flagFor(s)}
-                    <h3 className="t-title mt-3 lg:text-[2rem]">{s.title}</h3>
-                    <p className="t-body mt-4 max-w-[30rem] text-[1.0625rem]">{s.desc}</p>
-                    <span className="mt-4 inline-flex min-h-11 items-center gap-2 text-[0.875rem] font-semibold text-ink-2 group-hover:text-ink">
+                    <h3 className="t-title mt-fib-13 lg:text-3xl">{s.title}</h3>
+                    <p className="t-body mt-fib-13 max-w-[26.7rem] text-lg">{s.desc}</p>
+                    <span className="mt-fib-13 inline-flex min-h-11 items-center gap-fib-8 text-sm font-semibold text-ink-2 group-hover:text-ink">
                       {t.cta.viewDetails}
                       <ArrowUpRight className={arrowUp} aria-hidden />
                     </span>
@@ -412,11 +412,11 @@ export default function Services() {
         {software ? (
           <section
             id={software.key}
-            className="section-pad scroll-mt-24 border-y border-rule bg-paper-2/50"
+            className="section-pad scroll-mt-fib-89 border-y border-rule bg-paper-2/50"
           >
             <div className="shell">
               <SectionHead title={software.meta.title} lead={software.meta.intro} />
-              <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-12 lg:mt-16">
+              <div className="mt-fib-55 grid gap-x-fib-34 gap-y-fib-55 md:grid-cols-13 lg:mt-fib-55">
                 {software.items.map((s, i) => {
                   const wide = i % 4 === 0 || i % 4 === 3;
                   const offset = i % 2 === 1;
@@ -424,7 +424,7 @@ export default function Services() {
                     <Drift
                       key={s.key}
                       distance={offset ? 40 : 0}
-                      className={`${wide ? "md:col-span-7" : "md:col-span-5"} ${offset ? "md:mt-24" : ""}`}
+                      className={`${wide ? "md:col-span-8" : "md:col-span-5"} ${offset ? "md:mt-fib-89" : ""}`}
                     >
                       <ServiceCard
                         slug={s.key}
@@ -434,7 +434,7 @@ export default function Services() {
                         cta={t.cta.viewDetails}
                         flag={flagFor(s)}
                         from={offset ? "end" : "start"}
-                        frameClassName={wide ? "aspect-[16/10] w-full" : "aspect-[4/3] w-full"}
+                        frameClassName={wide ? "aspect-[1.618/1] w-full" : "aspect-[1.272/1] w-full"}
                       />
                     </Drift>
                   );
@@ -448,7 +448,7 @@ export default function Services() {
         {connect ? (
           <section
             id={connect.key}
-            className="scroll-mt-24 pb-[var(--section-gap)] pt-[var(--section-gap)]"
+            className="scroll-mt-fib-89 pb-[var(--section-gap)] pt-[var(--section-gap)]"
           >
             <div className="shell">
               <SectionHead title={connect.meta.title} lead={connect.meta.intro} />
@@ -464,7 +464,7 @@ export default function Services() {
                     cta={t.cta.viewDetails}
                     flag={flagFor(s)}
                     from={i % 2 ? "end" : "start"}
-                    className="border border-rule bg-paper-2 p-4 sm:p-6"
+                    className="border border-rule bg-paper-2 p-fib-13 sm:p-fib-21"
                   />
                 )}
               />

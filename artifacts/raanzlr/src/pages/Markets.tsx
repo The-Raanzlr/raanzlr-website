@@ -197,14 +197,14 @@ export default function Markets() {
         imageWidth={2000}
         imageHeight={848}
         foot={
-          <nav aria-label={pageTitle} className="border-t border-rule pt-2">
+          <nav aria-label={pageTitle} className="border-t border-rule pt-fib-8">
             {/* one swipeable line on narrow screens, a wrapping row on wide ones */}
-            <ul className="-mx-[var(--gutter)] flex gap-x-7 overflow-x-auto px-[var(--gutter)] py-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
+            <ul className="-mx-[var(--gutter)] flex gap-x-fib-34 overflow-x-auto px-[var(--gutter)] py-fib-5 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
               {MARKETS.map((m) => (
                 <li key={m.code} className="flex-none">
                   <Link
                     to={`/markets/${m.slug}`}
-                    className="focus-ring inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap text-[0.9375rem] font-semibold text-ink-2 hover:text-ink"
+                    className="focus-ring inline-flex min-h-11 items-center gap-fib-8 whitespace-nowrap text-base font-semibold text-ink-2 hover:text-ink"
                   >
                     <MarketFlag
                       code={m.code}
@@ -223,7 +223,7 @@ export default function Markets() {
 
       <PageSheet>
         {/* ATLAS: one pinned stage, the markets scroll past it. */}
-        <section className="pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.62)] lg:pb-0 lg:pt-0">
+        <section className="pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.618)] lg:pb-0 lg:pt-0">
           <div className="shell">
             <MarketAtlas items={items} cta={t.cta.viewDetails} flagAlt={(name) => `${name} flag`} />
           </div>
@@ -231,15 +231,15 @@ export default function Markets() {
 
         {/* DELIVERY: how every engagement runs, beside the route drawn out. */}
         <section className="section-pad border-t border-rule bg-paper-2/50">
-          <div className="shell lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-8">
-            <div className="lg:col-span-6">
+          <div className="shell lg:grid lg:grid-cols-13 lg:items-center lg:gap-x-fib-34">
+            <div className="lg:col-span-8">
               <Words
                 as="h2"
                 className="t-section"
                 text={isAr ? "مسجّلة في الولايات المتحدة. تُنفَّذ عن بُعد." : "Registered in the U.S. Delivered remotely."}
               />
               <ScrubText
-                className="t-statement mt-7 max-w-[38rem]"
+                className="t-statement mt-fib-34 max-w-[34rem]"
                 text={
                   isAr
                     ? "كل مشروع يمرّ عبر الاكتشاف والتخطيط والتطوير والإطلاق والدعم عن بُعد، بجدولة تتوافق مع ساعات عملكم."
@@ -252,7 +252,7 @@ export default function Markets() {
               spec={DELIVERY_SPEC}
               flip={isAr}
               from="end"
-              className="mt-10 aspect-[5/4] w-full lg:col-span-5 lg:col-start-8 lg:mt-0"
+              className="mt-fib-34 aspect-[1.272/1] w-full lg:col-span-5 lg:col-start-9 lg:mt-0"
             />
           </div>
         </section>

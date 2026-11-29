@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useLite } from "../../lib/perf";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "../LocalizedLink";
@@ -65,7 +66,10 @@ export default function InsightLead({
   cta,
 }: InsightLeadProps) {
   const { isAr } = useLang();
-  const reduce = useReducedMotion();
+  const prefersReduced = useReducedMotion();
+  // Lite mode (src/lib/perf.ts) stills the same things reduced motion does.
+  const lite = useLite();
+  const reduce = prefersReduced || lite;
   const ref = useRef<HTMLDivElement>(null);
   const seen = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
 
@@ -127,36 +131,36 @@ export default function InsightLead({
             <div className="noise absolute inset-0" />
           </div>
 
-          <div className="flex min-h-[30rem] flex-col justify-end p-6 sm:min-h-[34rem] sm:p-10 lg:min-h-[38rem] lg:p-14">
+          <div className="flex min-h-[30rem] flex-col justify-end p-fib-21 sm:min-h-[34rem] sm:p-fib-34 lg:min-h-[38rem] lg:p-fib-55">
             {tag || flag ? (
-              <motion.div className="flex flex-wrap items-center gap-2.5" {...enter(0.35)}>
+              <motion.div className="flex flex-wrap items-center gap-fib-8" {...enter(0.35)}>
                 {tag ? <InsightTag tone="signal">{tag}</InsightTag> : null}
                 {flag ? <InsightTag>{flag}</InsightTag> : null}
               </motion.div>
             ) : null}
             <motion.h2
-              className="t-section mt-5 max-w-[50rem] text-[length:clamp(1.75rem,1.15rem_+_2.3vw,3.125rem)]"
+              className="t-section mt-fib-21 max-w-[55rem] text-[length:clamp(1.75rem,1.15rem_+_2.3vw,3.125rem)]"
               {...enter(0.45)}
             >
               <span className="link-draw group-hover:[background-size:100%_2px] group-focus-visible:[background-size:100%_2px]">
                 {title}
               </span>
             </motion.h2>
-            <motion.p className="t-lead mt-5 max-w-[42rem]" {...enter(0.55)}>
+            <motion.p className="t-lead mt-fib-21 max-w-[43.2rem]" {...enter(0.55)}>
               {excerpt}
             </motion.p>
             <motion.div
-              className="mt-7 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-rule-strong pt-4"
+              className="mt-fib-34 flex flex-wrap items-center justify-between gap-x-fib-34 gap-y-fib-13 border-t border-rule-strong pt-fib-13"
               {...enter(0.65)}
             >
-              <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.9375rem] text-ink-2">
+              <p className="flex flex-wrap items-center gap-x-fib-8 gap-y-fib-5 text-base text-ink-2">
                 <time dateTime={toIsoDateTime(date)} suppressHydrationWarning>
                   {formatInsightDate(date, isAr)}
                 </time>
                 <span aria-hidden className="h-1 w-1 flex-none rounded-full bg-ink-3" />
                 <span>{readTimeLabel(readTime, isAr)}</span>
               </p>
-              <span className="inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold text-signal-text">
+              <span className="inline-flex min-h-11 items-center gap-fib-8 text-base font-semibold text-signal-text">
                 {cta}
                 <ArrowUpRight className={arrow} aria-hidden />
               </span>

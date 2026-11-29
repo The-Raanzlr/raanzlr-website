@@ -24,7 +24,7 @@ export default function Flag({ children, tone = "quiet", className = "" }: FlagP
   const lit = tone === "signal";
   return (
     <span
-      className={`inline-flex min-h-7 items-center gap-2 rounded-full border px-3 text-[0.8125rem] font-medium leading-none ${
+      className={`inline-flex min-h-7 items-center gap-fib-8 rounded-full border px-fib-13 text-xs font-medium leading-none ${
         lit ? "border-signal/50 bg-signal-soft text-signal-text" : "border-rule-strong text-ink-2"
       } ${className}`}
     >

@@ -44,14 +44,14 @@ export default function SectionHead({
   as = "h2",
   id,
   className = "",
-  titleClassName = "max-w-[46rem]",
+  titleClassName = "max-w-[43.2rem]",
 }: SectionHeadProps) {
   return (
-    <div className={`flex flex-col gap-6 md:flex-row md:items-end md:justify-between ${className}`}>
+    <div className={`flex flex-col gap-fib-21 md:flex-row md:items-end md:justify-between ${className}`}>
       <div className="min-w-0">
         <Words as={as} id={id} text={title} className={`t-section ${titleClassName}`} />
         {lead ? (
-          <Rise as="p" className="t-lead mt-5 max-w-[40rem]" delay={0.15}>
+          <Rise as="p" className="t-lead mt-fib-21 max-w-[43.2rem]" delay={0.15}>
             {lead}
           </Rise>
         ) : null}
@@ -59,7 +59,7 @@ export default function SectionHead({
       {link ? (
         <Link
           to={link.to}
-          className="focus-ring group inline-flex min-h-11 flex-none items-center gap-2 self-start text-[0.9375rem] font-semibold text-ink md:self-end"
+          className="focus-ring group inline-flex min-h-11 flex-none items-center gap-fib-8 self-start text-base font-semibold text-ink md:self-end"
         >
           <span className="link-draw">{link.label}</span>
           <ArrowUpRight className={arrow} aria-hidden />

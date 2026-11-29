@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 export default function PulseDivider() {
   return (
-    <div className="relative h-px mx-auto max-w-7xl px-6 lg:px-8 my-1">
+    <div className="relative h-px mx-auto max-w-7xl px-fib-21 lg:px-fib-34 my-fib-5">
       <div className="absolute inset-0 h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent" />
       <motion.div
         className="absolute inset-0 h-px"

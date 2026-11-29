@@ -26,7 +26,7 @@ import { EASE_OUT } from "../../lib/motion";
  * - children   drawing for the active step, laid over the scrim
  * - total      how many marks to show (default: number of pictures; 0 hides
  *              the marks)
- * - className  classes that size the frame (default "aspect-[480/340] w-full")
+ * - className  classes that size the frame (default "aspect-[1.272/1] w-full")
  */
 export interface PictureStageProps {
   pictures: readonly string[];
@@ -44,7 +44,7 @@ export default function PictureStage({
   active,
   children,
   total,
-  className = "aspect-[480/340] w-full",
+  className = "aspect-[1.272/1] w-full",
 }: PictureStageProps) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -88,7 +88,7 @@ export default function PictureStage({
         </motion.div>
       </AnimatePresence>
       {marks > 1 ? (
-        <div aria-hidden className="absolute bottom-5 start-6 flex gap-1.5">
+        <div aria-hidden className="absolute bottom-5 start-6 flex gap-fib-5">
           {Array.from({ length: marks }, (_, i) => (
             <span
               key={i}

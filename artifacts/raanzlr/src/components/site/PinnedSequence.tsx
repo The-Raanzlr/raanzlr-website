@@ -23,7 +23,7 @@ import { useInView } from "framer-motion";
  *     items={steps}
  *     stage={(active) => <PictureStage pictures={[image]} active={active} total={steps.length} />}
  *   >
- *     {(step, i, active) => (<><h3 className="t-title">{step.title}</h3><p className="t-body mt-3">{step.desc}</p></>)}
+ *     {(step, i, active) => (<><h3 className="t-title">{step.title}</h3><p className="t-body mt-fib-13">{step.desc}</p></>)}
  *   </PinnedSequence>
  *
  * Props
@@ -35,7 +35,7 @@ import { useInView } from "framer-motion";
  * - ordered         render the panels as <ol> (default) or <ul>
  * - itemKey         (item, index) => React key (default: the index)
  * - panelClassName  extra classes for every panel <li>, for example a
- *                   different minimum height (`lg:min-h-[52svh]`)
+ *                   different minimum height (`lg:min-h-[61.8svh]`)
  * - className       classes for the whole block
  */
 export interface PinnedSequenceProps<T> {
@@ -73,7 +73,7 @@ function Panel({
   return (
     <li
       ref={ref}
-      className={`ease-fade flex flex-col justify-center py-10 lg:py-0 lg:focus-within:opacity-100 ${
+      className={`ease-fade flex flex-col justify-center py-fib-34 lg:py-0 lg:focus-within:opacity-100 ${
         active ? "lg:opacity-100" : "lg:opacity-40"
       } ${className}`}
     >
@@ -89,7 +89,7 @@ export default function PinnedSequence<T>({
   stageSide = "start",
   ordered = true,
   itemKey,
-  panelClassName = "lg:min-h-[64svh]",
+  panelClassName = "lg:min-h-[61.8svh]",
   className = "",
 }: PinnedSequenceProps<T>) {
   const [active, setActive] = useState(0);
@@ -97,12 +97,12 @@ export default function PinnedSequence<T>({
   const atEnd = stageSide === "end";
 
   return (
-    <div className={`lg:grid lg:grid-cols-12 lg:gap-x-8 ${className}`}>
+    <div className={`lg:grid lg:grid-cols-13 lg:gap-x-fib-34 ${className}`}>
       {/* The pin: a full-screen-tall column that sticks, with the stage
           centred in it, so the stage sits mid-screen at any viewport. */}
       <div
         className={`hidden lg:row-start-1 lg:block ${
-          atEnd ? "lg:col-span-7 lg:col-start-6" : "lg:col-span-7 lg:col-start-1"
+          atEnd ? "lg:col-span-8 lg:col-start-6" : "lg:col-span-8 lg:col-start-1"
         }`}
       >
         <div className="sticky top-0 flex h-[100svh] items-center">
@@ -111,8 +111,8 @@ export default function PinnedSequence<T>({
       </div>
 
       <List
-        className={`divide-y divide-rule lg:row-start-1 lg:divide-y-0 lg:py-[18svh] ${
-          atEnd ? "lg:col-span-4 lg:col-start-1" : "lg:col-span-4 lg:col-start-9"
+        className={`divide-y divide-rule lg:row-start-1 lg:divide-y-0 lg:py-[14.6svh] ${
+          atEnd ? "lg:col-span-5 lg:col-start-1" : "lg:col-span-5 lg:col-start-9"
         }`}
       >
         {items.map((item, i) => (

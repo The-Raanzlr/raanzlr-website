@@ -155,7 +155,7 @@ export default function MarketDetail() {
         above={
           <>
             <BackLink to="/markets">{isAr ? "العودة إلى الأسواق" : "Back to Markets"}</BackLink>
-            <span className="inline-flex items-center gap-3">
+            <span className="inline-flex items-center gap-fib-13">
               <MarketFlag
                 code={market.code}
                 alt={flagAlt}
@@ -167,8 +167,8 @@ export default function MarketDetail() {
           </>
         }
         foot={
-          <p className="flex items-start gap-2.5 border-t border-rule pt-4 text-[0.9375rem] text-ink-2">
-            <MapPin aria-hidden className="mt-0.5 h-4 w-4 flex-none text-signal-text" />
+          <p className="flex items-start gap-fib-8 border-t border-rule pt-fib-13 text-base text-ink-2">
+            <MapPin aria-hidden className="mt-fib-2 h-4 w-4 flex-none text-signal-text" />
             <span>{content.cities}</span>
           </p>
         }
@@ -189,18 +189,18 @@ export default function MarketDetail() {
             prerendered DOM (ScrubText writes an ordinary paragraph and only
             starts filling it word by word after mount), beside its drawing. */}
         {answerBlock ? (
-          <section className="pt-[calc(var(--section-gap)*0.62)]">
-            <div className="shell lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-8">
-              <div className="lg:col-span-6">
+          <section className="pt-[calc(var(--section-gap)*0.618)]">
+            <div className="shell lg:grid lg:grid-cols-13 lg:items-center lg:gap-x-fib-34">
+              <div className="lg:col-span-8">
                 <Words as="h2" className="t-section" text={answerBlock.q} />
-                <ScrubText className="t-lead mt-6 max-w-[38rem] text-ink" text={answerBlock.a} />
+                <ScrubText className="t-lead mt-fib-21 max-w-[34rem] text-ink" text={answerBlock.a} />
               </div>
               <SchematicPicture
                 src="/services/workflow-automation.webp"
                 spec={ANSWER_SPEC}
                 flip={isAr}
                 from="end"
-                className="mt-10 aspect-[5/4] w-full lg:col-span-5 lg:col-start-8 lg:mt-0"
+                className="mt-fib-34 aspect-[1.272/1] w-full lg:col-span-5 lg:col-start-9 lg:mt-0"
               />
             </div>
           </section>
@@ -209,10 +209,10 @@ export default function MarketDetail() {
         {/* WHY THIS MARKET: the picture holds while the reasons scroll. */}
         <section
           className={`pb-[var(--section-gap)] ${
-            answerBlock ? "pt-[var(--section-gap)]" : "pt-[calc(var(--section-gap)*0.62)]"
+            answerBlock ? "pt-[var(--section-gap)]" : "pt-[calc(var(--section-gap)*0.618)]"
           }`}
         >
-          <div className="shell lg:grid lg:grid-cols-12 lg:gap-x-8">
+          <div className="shell lg:grid lg:grid-cols-13 lg:gap-x-fib-34">
             <div className="lg:col-span-5">
               <div className="lg:sticky lg:top-28">
                 <RevealImage
@@ -221,37 +221,37 @@ export default function MarketDetail() {
                   height={picture.height}
                   dark
                   from="start"
-                  className="aspect-[4/3] w-full lg:aspect-[4/5] lg:max-h-[74svh]"
+                  className="aspect-[1.272/1] w-full lg:aspect-[1/1.272] lg:max-h-[76.4svh]"
                 >
                   <div
                     aria-hidden
-                    className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-canvas via-canvas/75 to-transparent p-6 pt-24"
+                    className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-canvas via-canvas/75 to-transparent p-fib-21 pt-fib-89"
                   >
                     <MarketFlag
                       code={market.code}
                       alt=""
                       className="h-11 w-[4.125rem] rounded-md border border-rule-strong object-cover"
                     />
-                    <p className="t-title mt-4">{content.name}</p>
-                    <p className="mt-1.5 text-[0.9375rem] text-ink-2">{content.cities}</p>
+                    <p className="t-title mt-fib-13">{content.name}</p>
+                    <p className="mt-fib-5 text-base text-ink-2">{content.cities}</p>
                   </div>
                 </RevealImage>
               </div>
             </div>
-            <div className="mt-10 lg:col-span-6 lg:col-start-7 lg:mt-0">
+            <div className="mt-fib-34 lg:col-span-8 lg:col-start-6 lg:mt-0">
               <Words as="h2" className="t-section" text={content.whyTitle} />
-              {whyLead ? <ScrubText className="t-statement mt-8" text={whyLead} /> : null}
+              {whyLead ? <ScrubText className="t-statement mt-fib-34" text={whyLead} /> : null}
               {whyRest.map((para, i) => (
-                <Rise as="p" key={i} className="t-body mt-6 text-[1.0625rem]">
+                <Rise as="p" key={i} className="t-body mt-fib-21 text-lg">
                   {para}
                 </Rise>
               ))}
               <Words
                 as="h3"
-                className="t-title mt-14 lg:text-[2rem]"
+                className="t-title mt-fib-55 lg:text-3xl"
                 text={isAr ? "مزايا رئيسية" : "Key Advantages"}
               />
-              <TickList className="mt-6" items={content.keyAdvantages} />
+              <TickList className="mt-fib-21" items={content.keyAdvantages} />
             </div>
           </div>
         </section>
@@ -263,7 +263,7 @@ export default function MarketDetail() {
               title={content.servicesTitle}
               link={{ to: "/services", label: isAr ? "عرض جميع الخدمات" : "View All Services" }}
             />
-            <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+            <ol className="mt-fib-55 grid gap-fib-21 sm:grid-cols-2 lg:mt-fib-55 lg:grid-cols-3">
               {content.services.map((service, i) => (
                 <li key={i}>
                   <Drift distance={i % 3 === 1 ? 28 : 0} className="h-full">
@@ -278,18 +278,18 @@ export default function MarketDetail() {
         </section>
 
         {/* INDUSTRIES: the sectors, as chips. */}
-        <section className="border-t border-rule py-[calc(var(--section-gap)*0.62)]">
-          <div className="shell lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-8">
-            <div className="lg:col-span-4">
+        <section className="border-t border-rule py-[calc(var(--section-gap)*0.618)]">
+          <div className="shell lg:grid lg:grid-cols-13 lg:items-start lg:gap-x-fib-34">
+            <div className="lg:col-span-5">
               <Words as="h2" className="t-section" text={content.industriesTitle} />
-              <Rise className="mt-6" delay={0.2}>
+              <Rise className="mt-fib-21" delay={0.2}>
                 <ArrowLink to="/industries">{isAr ? "عرض جميع القطاعات" : "Explore All Industries"}</ArrowLink>
               </Rise>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-2.5 lg:col-span-8 lg:mt-2">
+            <ul className="mt-fib-34 flex flex-wrap gap-fib-8 lg:col-span-8 lg:mt-fib-8">
               {content.industries.map((industry, i) => (
                 <Rise as="li" key={i} delay={i * 0.04} y={10}>
-                  <span className="inline-flex min-h-11 items-center rounded-full border border-rule-strong bg-paper-2/70 px-5 text-[0.9375rem] font-medium text-ink-2 hover:border-signal hover:text-ink">
+                  <span className="inline-flex min-h-11 items-center rounded-full border border-rule-strong bg-paper-2/70 px-fib-21 text-base font-medium text-ink-2 hover:border-signal hover:text-ink">
                     {industry}
                   </span>
                 </Rise>
@@ -303,9 +303,9 @@ export default function MarketDetail() {
           <div className="shell">
             <SectionHead title={content.useCasesTitle} lead={content.useCasesIntro || undefined} />
             <PinnedSequence
-              className="mt-6 lg:mt-0"
+              className="mt-fib-21 lg:mt-0"
               items={content.useCases}
-              panelClassName="lg:min-h-[50svh]"
+              panelClassName="lg:min-h-[61.8svh]"
               stage={(active) => (
                 <PictureStage pictures={[picture.src]} active={active} total={0}>
                   <StepDial count={content.useCases.length} active={active} flip={isAr} />
@@ -322,8 +322,8 @@ export default function MarketDetail() {
                   <span aria-hidden className="t-data text-signal-text">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="t-title mt-3 lg:text-[2rem]">{useCase.title}</h3>
-                  <p className="t-body mt-4 max-w-[30rem] text-[1.0625rem]">{useCase.description}</p>
+                  <h3 className="t-title mt-fib-13 lg:text-3xl">{useCase.title}</h3>
+                  <p className="t-body mt-fib-13 max-w-[26.7rem] text-lg">{useCase.description}</p>
                 </>
               )}
             </PinnedSequence>
@@ -338,10 +338,10 @@ export default function MarketDetail() {
                 src={picture.src}
                 width={picture.width}
                 height={picture.height}
-                className="p-7 sm:p-10 lg:p-14"
+                className="p-fib-34 sm:p-fib-34 lg:p-fib-55"
               >
-                <Words as="h2" className="t-section max-w-[46rem]" text={content.whyRaanzlrTitle} />
-                <TickList className="mt-10" columns={3} items={content.whyRaanzlr} />
+                <Words as="h2" className="t-section max-w-[43.2rem]" text={content.whyRaanzlrTitle} />
+                <TickList className="mt-fib-34" columns={3} items={content.whyRaanzlr} />
               </PicturePanel>
             </Rise>
           </div>

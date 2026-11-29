@@ -42,15 +42,15 @@ export default function AnswerBlock({
     <div className={cn(className)}>
       <Heading
         id={id}
-        className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-chrome scroll-mt-28"
+        className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-chrome scroll-mt-fib-89"
       >
         {question}
       </Heading>
-      <p className="mt-4 max-w-3xl text-base sm:text-lg leading-relaxed text-foreground/75">
+      <p className="mt-fib-13 max-w-[43.2rem] text-base sm:text-lg leading-relaxed text-foreground/75">
         {answer}
       </p>
       {children ? (
-        <div className="mt-4 max-w-3xl space-y-4 leading-relaxed text-foreground/70">
+        <div className="mt-fib-13 max-w-[43.2rem] space-y-fib-13 leading-relaxed text-foreground/70">
           {children}
         </div>
       ) : null}

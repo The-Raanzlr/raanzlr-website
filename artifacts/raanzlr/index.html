@@ -42,6 +42,21 @@
         try {
           document.documentElement.classList.add("js");
         } catch (e) {}
+        // Lite mode before first paint (see src/lib/perf.ts): a device with
+        // very little memory or one or two cores, a visitor who asked to save
+        // data, or a session that already proved too slow for the full motion.
+        try {
+          var nav = navigator;
+          var conn = nav.connection || {};
+          if (
+            sessionStorage.getItem("raanzlr-lite") === "1" ||
+            conn.saveData === true ||
+            (nav.deviceMemory && nav.deviceMemory <= 2) ||
+            (nav.hardwareConcurrency && nav.hardwareConcurrency <= 2)
+          ) {
+            document.documentElement.classList.add("lite");
+          }
+        } catch (e) {}
       })();
     </script>
 

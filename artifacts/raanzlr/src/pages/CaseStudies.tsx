@@ -56,9 +56,9 @@ export default function CaseStudies() {
 
       <PageSheet>
         {/* MOSAIC: the offset cards drift against the scroll. */}
-        <section className="pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.62)]">
+        <section className="pb-[var(--section-gap)] pt-[calc(var(--section-gap)*0.618)]">
           <div className="shell">
-            <div className="grid gap-x-8 gap-y-16 md:grid-cols-12">
+            <div className="grid gap-x-fib-34 gap-y-fib-55 md:grid-cols-13">
               {CASES.map((c, i) => {
                 const wide = i % 4 === 0 || i % 4 === 3;
                 const offset = i % 2 === 1;
@@ -66,7 +66,7 @@ export default function CaseStudies() {
                   <Drift
                     key={c.slug}
                     distance={offset ? 40 : 0}
-                    className={`${wide ? "md:col-span-7" : "md:col-span-5"} ${offset ? "md:mt-24" : ""}`}
+                    className={`${wide ? "md:col-span-8" : "md:col-span-5"} ${offset ? "md:mt-fib-89" : ""}`}
                   >
                     <ScenarioCard
                       slug={c.slug}
@@ -78,7 +78,7 @@ export default function CaseStudies() {
                       figuresLabel={figuresLabel}
                       cta={t.cta.viewDetails}
                       from={offset ? "end" : "start"}
-                      frameClassName={wide ? "aspect-[16/10] w-full" : "aspect-[4/3] w-full"}
+                      frameClassName={wide ? "aspect-[1.618/1] w-full" : "aspect-[1.272/1] w-full"}
                     />
                   </Drift>
                 );

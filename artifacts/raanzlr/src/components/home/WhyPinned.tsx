@@ -288,7 +288,7 @@ function Drawing({ index, reduce, flip }: DrawingProps & { index: number }) {
  * scrim to quiet it, and the drawing crisp on top.
  */
 const stageFrame =
-  "dark relative aspect-[480/340] w-full overflow-clip rounded-3xl border border-rule bg-canvas";
+  "dark relative aspect-[1.272/1] w-full overflow-clip rounded-3xl border border-rule bg-canvas";
 
 /** One picture per reason, in order. */
 const PICTURES = [
@@ -303,7 +303,7 @@ function InlineStage({ index, reduce, flip }: DrawingProps & { index: number }) 
   const ref = useRef<HTMLDivElement>(null);
   const seen = useInView(ref, { once: true, margin: "0px 0px -18% 0px" });
   return (
-    <div ref={ref} className={`${stageFrame} mb-7 lg:hidden`}>
+    <div ref={ref} className={`${stageFrame} mb-fib-34 lg:hidden`}>
       <img
         src={PICTURES[index]}
         alt=""
@@ -341,13 +341,13 @@ function Panel({
   return (
     <li
       ref={ref}
-      className={`flex flex-col justify-center py-10 transition-opacity duration-500 ease-out lg:min-h-[64svh] lg:py-0 ${
+      className={`flex flex-col justify-center py-fib-34 transition-opacity duration-500 ease-out lg:min-h-[61.8svh] lg:py-0 ${
         active ? "lg:opacity-100" : "lg:opacity-40"
       }`}
     >
       <InlineStage index={index} reduce={reduce} flip={flip} />
-      <h3 className="t-title lg:text-[2rem]">{feature.title}</h3>
-      <p className="t-body mt-4 max-w-[30rem] text-[1.0625rem]">{feature.desc}</p>
+      <h3 className="t-title lg:text-3xl">{feature.title}</h3>
+      <p className="t-body mt-fib-13 max-w-[26.7rem] text-lg">{feature.desc}</p>
     </li>
   );
 }
@@ -369,10 +369,10 @@ export default function WhyPinned({
   return (
     <section id="why" className="section-pad relative">
       <div className="shell">
-        <div className="max-w-[46rem]">
+        <div className="max-w-[43.2rem]">
           <Words as="h2" text={title} className="t-section" />
           <motion.p
-            className="t-lead mt-5 max-w-[38rem]"
+            className="t-lead mt-fib-21 max-w-[34rem]"
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={IN_VIEW}
@@ -382,10 +382,10 @@ export default function WhyPinned({
           </motion.p>
         </div>
 
-        <div className="mt-10 lg:mt-0 lg:grid lg:grid-cols-12 lg:gap-x-8">
+        <div className="mt-fib-34 lg:mt-0 lg:grid lg:grid-cols-13 lg:gap-x-fib-34">
           {/* The pin: a full-screen-tall column that sticks, with the stage
               centred in it, so the stage sits mid-screen at any viewport. */}
-          <div className="hidden lg:col-span-7 lg:block">
+          <div className="hidden lg:col-span-8 lg:block">
             <div className="sticky top-0 flex h-[100svh] items-center">
               <div className={stageFrame}>
                 {/* Pictures are stacked in order; each one wipes up over the
@@ -423,7 +423,7 @@ export default function WhyPinned({
                   </motion.div>
                 </AnimatePresence>
                 {/* which reason the stage is on */}
-                <div aria-hidden className="absolute bottom-5 start-6 flex gap-1.5">
+                <div aria-hidden className="absolute bottom-5 start-6 flex gap-fib-5">
                   {features.map((_, i) => (
                     <span
                       key={i}
@@ -437,7 +437,7 @@ export default function WhyPinned({
             </div>
           </div>
 
-          <ul className="divide-y divide-rule lg:col-span-4 lg:col-start-9 lg:divide-y-0 lg:py-[18svh]">
+          <ul className="divide-y divide-rule lg:col-span-5 lg:col-start-9 lg:divide-y-0 lg:py-[14.6svh]">
             {features.map((f, i) => (
               <Panel
                 key={i}

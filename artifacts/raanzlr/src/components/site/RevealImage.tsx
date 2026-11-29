@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useLite } from "../../lib/perf";
 import { useLang } from "../../contexts/LanguageContext";
 import { EASE_OUT } from "../../lib/motion";
 
@@ -12,7 +13,7 @@ import { EASE_OUT } from "../../lib/motion";
  * `className` sizes the frame (the picture always covers it), so give it a
  * width and an aspect ratio or a height:
  *
- *   <RevealImage src="/services/ui-ux.webp" className="aspect-[16/10] w-full" />
+ *   <RevealImage src="/services/ui-ux.webp" className="aspect-[1.618/1] w-full" />
  *
  * Anything passed as children is laid over the picture inside the frame (a
  * scrim, a drawing, a caption). Position children with `absolute`.
@@ -84,7 +85,10 @@ export default function RevealImage({
   children,
 }: RevealImageProps) {
   const { isAr } = useLang();
-  const reduce = useReducedMotion();
+  const prefersReduced = useReducedMotion();
+  // Lite mode (src/lib/perf.ts) stills the same things reduced motion does.
+  const lite = useLite();
+  const reduce = prefersReduced || lite;
   const ref = useRef<HTMLDivElement>(null);
   const seen = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
 

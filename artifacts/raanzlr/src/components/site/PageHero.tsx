@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import { useLite } from "../../lib/perf";
 import {
   motion,
   useMotionValue,
@@ -85,7 +86,10 @@ export default function PageHero({
   className = "",
   testId,
 }: PageHeroProps) {
-  const reduce = useReducedMotion();
+  const prefersReduced = useReducedMotion();
+  // Lite mode (src/lib/perf.ts) stills the same things reduced motion does.
+  const lite = useLite();
+  const reduce = prefersReduced || lite;
   const ref = useRef<HTMLElement>(null);
 
   // 0 at the top of the page, 1 once the stage has scrolled away. Every value
@@ -133,7 +137,7 @@ export default function PageHero({
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       className={`dark relative isolate flex flex-col overflow-clip bg-canvas text-ink ${
-        compact ? "min-h-[max(46svh,22rem)]" : "min-h-[max(78svh,34rem)]"
+        compact ? "min-h-[max(38.2svh,21rem)]" : "min-h-[max(76.4svh,34rem)]"
       } ${className}`}
     >
       {/* The stage: picture, light and scrims. */}
@@ -190,29 +194,29 @@ export default function PageHero({
       </div>
 
       <motion.div
-        className={`shell relative z-10 flex flex-1 flex-col justify-end pt-28 ${
-          compact ? "pb-16" : "pb-20 lg:pb-24 lg:pt-32"
+        className={`shell relative z-10 flex flex-1 flex-col justify-end pt-fib-89 ${
+          compact ? "pb-fib-55" : "pb-fib-89 lg:pb-fib-89 lg:pt-fib-144"
         }`}
         style={reduce ? undefined : { y: tuck }}
       >
         {above ? (
-          <motion.div className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3" {...enter(0.05)}>
+          <motion.div className="mb-fib-21 flex flex-wrap items-center gap-x-fib-21 gap-y-fib-13" {...enter(0.05)}>
             {above}
           </motion.div>
         ) : null}
-        <Words as="h1" text={title} className="t-display max-w-[58rem]" />
+        <Words as="h1" text={title} className="t-display max-w-[55rem]" />
         {lead ? (
-          <motion.p className="t-lead mt-6 max-w-[40rem]" {...enter(0.3)}>
+          <motion.p className="t-lead mt-fib-21 max-w-[43.2rem]" {...enter(0.3)}>
             {lead}
           </motion.p>
         ) : null}
         {children ? (
-          <motion.div className="mt-8 flex flex-wrap items-center gap-3" {...enter(0.42)}>
+          <motion.div className="mt-fib-34 flex flex-wrap items-center gap-fib-13" {...enter(0.42)}>
             {children}
           </motion.div>
         ) : null}
         {foot ? (
-          <motion.div className="mt-12 lg:mt-14" {...enter(0.56)}>
+          <motion.div className="mt-fib-55 lg:mt-fib-55" {...enter(0.56)}>
             {foot}
           </motion.div>
         ) : null}

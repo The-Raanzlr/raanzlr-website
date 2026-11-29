@@ -18,7 +18,7 @@ import RevealImage, { type RevealImageProps } from "./RevealImage";
  *              that already exist, or write a SchematicSpec)
  * - flip       mirror the drawing for right-to-left reading (pass `isAr`)
  * - className  classes for the frame box: width, aspect ratio, margins
- *              (default "aspect-[5/4] w-full")
+ *              (default "aspect-[1.272/1] w-full")
  * - from       edge the picture wipes in from (see RevealImage)
  * - position   CSS object-position for the picture
  * - children   anything else to lay over the picture, above the scrim
@@ -37,7 +37,7 @@ export default function SchematicPicture({
   src,
   spec,
   flip = false,
-  className = "aspect-[5/4] w-full",
+  className = "aspect-[1.272/1] w-full",
   from = "bottom",
   position,
   children,
@@ -47,7 +47,7 @@ export default function SchematicPicture({
       {(seen) => (
         <>
           <div className="absolute inset-0 bg-canvas/65" />
-          <div className="absolute inset-0 flex items-center justify-center p-[7%]">
+          <div className="absolute inset-0 flex items-center justify-center p-[5.6%]">
             {seen ? <Schematic spec={spec} flip={flip} delay={0.6} className="h-full w-full" /> : null}
           </div>
           {children}

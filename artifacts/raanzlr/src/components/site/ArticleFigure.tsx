@@ -53,7 +53,7 @@ export default function ArticleFigure({
   credit,
   aiGenerated = false,
   isAr,
-  className = "my-10",
+  className = "my-fib-34",
 }: ArticleFigureProps) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
@@ -181,7 +181,7 @@ export default function ArticleFigure({
 
       {hasCaption ? (
         <figcaption
-          className="mx-auto mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[0.875rem] leading-relaxed text-ink-3"
+          className="mx-auto mt-fib-13 flex flex-wrap items-center gap-x-fib-13 gap-y-fib-5 text-sm leading-relaxed text-ink-3"
           style={{ maxWidth: portrait ? "30rem" : undefined }}
         >
           {caption ? <span className="text-ink-2">{caption}</span> : null}
@@ -203,7 +203,7 @@ export default function ArticleFigure({
             </span>
           ) : null}
           {aiGenerated ? (
-            <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full border border-rule-strong px-2.5 text-[0.8125rem] font-medium leading-none text-ink-2">
+            <span className="inline-flex min-h-7 items-center gap-fib-5 rounded-full border border-rule-strong px-fib-8 text-xs font-medium leading-none text-ink-2">
               <Sparkles aria-hidden className="h-3.5 w-3.5 text-signal-text" />
               {generatedNote}
             </span>

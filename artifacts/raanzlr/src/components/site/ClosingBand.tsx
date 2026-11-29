@@ -36,21 +36,21 @@ export default function ClosingBand({ title, text, children, id = "start" }: Clo
   return (
     <section
       id={id}
-      className="dark relative scroll-mt-24 overflow-clip text-ink"
+      className="dark relative scroll-mt-fib-89 overflow-clip text-ink"
       style={{ backgroundColor: "var(--logo-ground)" }}
     >
       <div className="shell relative z-10 pt-[var(--section-gap)]">
-        <div className="lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-8">
-          <div className="lg:col-span-7">
+        <div className="lg:grid lg:grid-cols-13 lg:items-end lg:gap-x-fib-34">
+          <div className="lg:col-span-8">
             <Words as="h2" className="t-display" text={title} />
             {text ? (
-              <Rise as="p" className="t-lead mt-6 max-w-[34rem]" delay={0.2}>
+              <Rise as="p" className="t-lead mt-fib-21 max-w-[34rem]" delay={0.2}>
                 {text}
               </Rise>
             ) : null}
           </div>
           {children ? (
-            <Rise className="mt-9 flex flex-wrap gap-3 lg:col-span-5 lg:mt-0 lg:justify-end" delay={0.3}>
+            <Rise className="mt-fib-34 flex flex-wrap gap-fib-13 lg:col-span-5 lg:mt-0 lg:justify-end" delay={0.3}>
               {children}
             </Rise>
           ) : null}
@@ -59,7 +59,7 @@ export default function ClosingBand({ title, text, children, id = "start" }: Clo
       {/* The picture gets the full width under the words, so the lines have
           room to come together before they reach the logo. */}
       <SignalField
-        className="relative mt-6 h-[15rem] w-full sm:h-[19rem] lg:mt-2 lg:h-[24rem]"
+        className="relative mt-fib-21 h-[15rem] w-full sm:h-[19rem] lg:mt-fib-8 lg:h-[24rem]"
         nodeClassName="left-[40%] top-1/2 w-[52%] -translate-y-1/2 sm:left-[46%] sm:w-[44%] lg:left-[52%] lg:w-[clamp(20rem,33vw,30rem)]"
       />
     </section>

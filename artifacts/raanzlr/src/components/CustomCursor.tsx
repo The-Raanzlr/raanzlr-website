@@ -66,14 +66,14 @@ export default function CustomCursor() {
     <>
       <motion.div
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[9999] -ml-1 -mt-1 h-2 w-2 rounded-full bg-white mix-blend-difference"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] -ml-fib-5 -mt-fib-5 h-2 w-2 rounded-full bg-white mix-blend-difference"
         style={{ x, y }}
         animate={{ opacity: visible ? 1 : 0 }}
         transition={{ duration: 0.15 }}
       />
       <motion.div
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[9998] -ml-4 -mt-4 h-8 w-8 rounded-full border border-signal"
+        className="pointer-events-none fixed left-0 top-0 z-[9998] -ml-fib-13 -mt-fib-13 h-8 w-8 rounded-full border border-signal"
         style={{ x: ringX, y: ringY }}
         animate={{ opacity: visible ? 0.6 : 0, scale: active ? 1.5 : 1 }}
         transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
