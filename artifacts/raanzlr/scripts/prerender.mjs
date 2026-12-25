@@ -141,7 +141,7 @@ function postsPayload(posts) {
 }
 
 async function main() {
-  const { render, ROUTES, LOCALES, localeUrl, loadPosts, makeRoutes, relatedPosts } =
+  const { render, ROUTES, LOCALES, localeUrl, loadPosts, makeRoutes, relatedPosts, toCardPost } =
     await import(SSR_ENTRY);
 
   // Read the live posts once, before rendering anything.
@@ -181,22 +181,25 @@ async function main() {
       );
 
   /**
-   * Only the article routes need the payload, and a detail page only needs its
-   * own post plus the three "read next" cards it renders — matching what the
-   * client derives, so hydration lines up without shipping the whole archive.
+   * Only the insights routes need the payload. The archive gets card data for
+   * every post; an article gets its own full post plus card data for the three
+   * "read next" posts. Full bodies are never embedded for cards: that is what
+   * made each archive page 2.8 MB.
    */
   const payloadFor = (path) => {
     if (!posts.length) return "";
     // The archive and every one of its paginated pages need the whole list so
     // the hydrated grid matches the prerendered markup exactly.
-    if (path === "/insights" || path.startsWith("/insights/page/")) return postsPayload(posts);
+    if (path === "/insights" || path.startsWith("/insights/page/")) {
+      return postsPayload(posts.map(toCardPost));
+    }
     if (!path.startsWith("/insights/")) return "";
     const slug = path.slice("/insights/".length);
     const post = posts.find((p) => p.slug === slug);
     if (!post) return "";
     // Same neighbour selection the client uses, so the hydrated "read next"
     // cards match the prerendered ones exactly.
-    return postsPayload([post, ...relatedPosts(posts, slug, 3)]);
+    return postsPayload([post, ...relatedPosts(posts, slug, 3).map(toCardPost)]);
   };
 
   const titles = new Map();

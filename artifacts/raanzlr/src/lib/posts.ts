@@ -86,6 +86,7 @@ export interface Post {
   title: { en: string; ar: string };
   excerpt: { en: string; ar: string };
   image: string;
+  /** Minutes. 0 means unknown, and the pages then leave the label out. */
   readTime: number;
   date: string;
   /** Supabase `updated_at`. Drives `dateModified`; absent on static seed posts. */
@@ -93,6 +94,12 @@ export interface Post {
   featured?: boolean;
   author?: string;
   sections: PostSection[];
+  /**
+   * True on list entries that carry only what a card shows: no body, FAQ,
+   * answer block or SEO fields. Never render one as an article; the article
+   * page shows its loading state until fetchPost() returns the full row.
+   */
+  partial?: boolean;
   seo?: {
     titleEn?: string;
     titleAr?: string;
@@ -312,7 +319,20 @@ let primed: Post[] | null = null;
 
 if (typeof window !== "undefined") {
   const embedded = (window as unknown as { __RAANZLR_POSTS__?: unknown }).__RAANZLR_POSTS__;
-  if (Array.isArray(embedded) && embedded.length > 0) primed = embedded as Post[];
+  if (Array.isArray(embedded) && embedded.length > 0) {
+    // Card-only entries are serialised without `sections`; restore the empty
+    // list so every Post in memory has the declared shape.
+    primed = (embedded as Post[]).map((p) => (p.partial ? { ...p, sections: [] } : p));
+  }
+}
+
+/**
+ * The card-only copy of a post that the prerenderer embeds for the archive and
+ * the "read next" cards. Embedding full bodies made each archive page 2.8 MB.
+ */
+export function toCardPost(post: Post): Omit<Post, "sections"> {
+  const { slug, tag, title, excerpt, image, readTime, date, updatedAt, featured, author } = post;
+  return { slug, tag, title, excerpt, image, readTime, date, updatedAt, featured, author, partial: true };
 }
 
 /** Seed the cache. Called by the prerenderer before it renders any route. */
@@ -366,7 +386,44 @@ export async function fetchPostAsAdmin(slug: string, accessToken: string): Promi
   }
 }
 
-/** Fetch all published posts, newest first. Resolves to [] on error. */
+/** The columns a card needs. Everything else stays on the server. */
+const CARD_COLUMNS =
+  "slug,tag_en,tag_ar,title_en,title_ar,excerpt_en,excerpt_ar,image,read_time," +
+  "published_at,created_at,updated_at,featured,author";
+
+/**
+ * Fetch the published posts for cards only, newest first: no bodies, so the
+ * result is marked `partial`. Use this in the browser; the full list is about
+ * 25 times larger. Resolves to [] on error.
+ */
+export async function fetchPostCards(): Promise<Post[]> {
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/posts?select=${CARD_COLUMNS}&published=eq.true&order=published_at.desc`,
+      { headers: REST_HEADERS },
+    );
+    if (!res.ok) return [];
+    const data = await res.json();
+    if (!Array.isArray(data)) return [];
+    return data
+      .filter((r: any) => !isRetired(r?.slug))
+      .map((r: any) => ({
+        ...recordToPost(r),
+        // Without the body the reading time cannot be estimated here, so a null
+        // column falls back to the value computed at build time.
+        readTime: r.read_time ?? primed?.find((p) => p.slug === r.slug)?.readTime ?? 0,
+        partial: true,
+      }));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Fetch all published posts with their full bodies, newest first. Build-time
+ * only (see loadPosts in entry-server.tsx); pages use fetchPostCards().
+ * Resolves to [] on error.
+ */
 export async function fetchAllPosts(): Promise<Post[]> {
   try {
     const res = await fetch(

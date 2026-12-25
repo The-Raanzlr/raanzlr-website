@@ -13,7 +13,7 @@ import { faqPageSchema } from "../lib/pageSchema";
 import { toIsoDateTime, toIsoDateModified } from "../lib/date";
 import { relatedPosts } from "../lib/insightsPaging";
 import { POSTS } from "../data/posts";
-import { Post, PostChartSpec, PostTable, LocalizedText, ADMIN_TOKEN_KEY, fromStaticPost, fetchPost, fetchPostAsAdmin, fetchAllPosts, primedPosts } from "../lib/posts";
+import { Post, PostChartSpec, PostTable, LocalizedText, ADMIN_TOKEN_KEY, fromStaticPost, fetchPost, fetchPostAsAdmin, fetchPostCards, primedPosts } from "../lib/posts";
 import { ResponsiveContainer, BarChart, Bar, LineChart, Line, AreaChart, Area, PieChart, Pie, Cell, XAxis, YAxis, Tooltip, CartesianGrid, Legend } from "recharts";
 
 /** Same-site links (relative, or absolute on raanzlr.com) stay in the tab; everything else opens a new one. */
@@ -301,10 +301,16 @@ function PostChart({ chart, isAr }: { chart: PostChartSpec; isAr: boolean }) {
   );
 }
 
-/** The post to show before any network request: build-time payload, else seed. */
+/**
+ * The post to show before any network request: build-time payload, else seed.
+ *
+ * Coming from the archive, the payload holds a card-only copy of the post.
+ * Rendering that would show an article with a title and no body, so it returns
+ * undefined and the page stays on its loading state until fetchPost() returns.
+ */
 function seedPost(slug?: string): Post | undefined {
   const fromBuild = primedPosts()?.find((p) => p.slug === slug);
-  if (fromBuild) return fromBuild;
+  if (fromBuild) return fromBuild.partial ? undefined : fromBuild;
   const fromSeed = POSTS.find((p) => p.slug === slug);
   return fromSeed ? fromStaticPost(fromSeed) : undefined;
 }
@@ -358,18 +364,22 @@ export default function InsightPost() {
       else {
         if (adminToken) setPreview("signed-out");
         if (!staticPost) setPost(null);
+        // Never leave the loading state on screen when the fetch fails.
+        else setPost((current) => current ?? fromStaticPost(staticPost));
       }
     }).catch(() => {});
 
-    // Also refresh "others" from full API posts list
-    fetchAllPosts().then(posts => {
+    // Also refresh "others" from the live list (card data only)
+    fetchPostCards().then(posts => {
       const apiOthers = relatedPosts(posts, slug, 3);
       if (apiOthers.length > 0) setOthers(apiOthers);
     }).catch(() => {});
   }, [slug]);
 
   if (post === undefined) return (
-    <div className="min-h-screen flex items-center justify-center text-foreground/40 text-sm">Loading...</div>
+    <div className="min-h-screen flex items-center justify-center text-foreground/40 text-sm" role="status">
+      {isAr ? "جارٍ تحميل المقال…" : "Loading article…"}
+    </div>
   );
   if (post === null) {
     if (preview === "off") return <Navigate to="/insights" replace />;
@@ -724,8 +734,12 @@ export default function InsightPost() {
                       </h3>
                       <div className="mt-4 flex items-center justify-between text-[10px] text-foreground/35 font-mono-accent">
                         <span className="flex items-center gap-1">
-                          <Clock className="h-3 w-3" /> {p.readTime}{" "}
-                          {isAr ? "دقائق" : "min"}
+                          {p.readTime > 0 && (
+                            <>
+                              <Clock className="h-3 w-3" /> {p.readTime}{" "}
+                              {isAr ? "دقائق" : "min"}
+                            </>
+                          )}
                         </span>
                         <span>{fmt(p.date)}</span>
                       </div>

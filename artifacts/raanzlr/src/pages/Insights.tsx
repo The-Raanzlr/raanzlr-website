@@ -18,7 +18,7 @@ import {
   archivePath,
 } from "../lib/insightsPaging";
 import { POSTS } from "../data/posts";
-import { Post, fromStaticPost, fetchAllPosts, primedPosts } from "../lib/posts";
+import { Post, fromStaticPost, fetchPostCards, primedPosts } from "../lib/posts";
 import Turnstile from "../components/Turnstile";
 
 const SUPABASE_URL = "https://dnpaagicskxzukeczifj.supabase.co";
@@ -317,7 +317,7 @@ export default function Insights() {
   const staticPosts = POSTS.map(fromStaticPost);
 
   useEffect(() => {
-    fetchAllPosts()
+    fetchPostCards()
       .then(posts => {
         if (posts.length > 0) setApiPosts(posts);
         setPostsLoaded(true);
@@ -429,7 +429,7 @@ export default function Insights() {
                     <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground leading-snug">{isAr ? featured.title.ar : featured.title.en}</h2>
                     <p className="mt-4 text-foreground/60 leading-relaxed">{isAr ? featured.excerpt.ar : featured.excerpt.en}</p>
                     <div className="mt-6 flex items-center gap-4 text-xs text-foreground/40 font-mono-accent">
-                      <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> {featured.readTime} {isAr ? "دقائق" : "min read"}</span>
+                      {featured.readTime > 0 && <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> {featured.readTime} {isAr ? "دقائق" : "min read"}</span>}
                       <span>{fmt(featured.date)}</span>
                     </div>
                     <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 group-hover:text-cyan-200 transition-colors">
@@ -463,7 +463,7 @@ export default function Insights() {
                     <h3 className="font-display text-lg font-bold text-foreground leading-snug flex-1">{isAr ? post.title.ar : post.title.en}</h3>
                     <p className="mt-3 text-sm text-foreground/55 leading-relaxed">{isAr ? post.excerpt.ar : post.excerpt.en}</p>
                     <div className="mt-5 flex items-center justify-between text-[10px] text-foreground/35 font-mono-accent">
-                      <span className="flex items-center gap-1.5"><Clock className="h-3 w-3" /> {post.readTime} {isAr ? "دقائق" : "min"}</span>
+                      {post.readTime > 0 && <span className="flex items-center gap-1.5"><Clock className="h-3 w-3" /> {post.readTime} {isAr ? "دقائق" : "min"}</span>}
                       <span>{fmt(post.date)}</span>
                     </div>
                     <div className="mt-4 flex items-center gap-1.5 text-xs text-cyan-400 group-hover:text-cyan-300 font-mono-accent transition-colors">
