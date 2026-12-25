@@ -11,6 +11,7 @@ const Services = lazy(() => import("./pages/Services"));
 const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
+const WhatsAppBotSaudi = lazy(() => import("./pages/WhatsAppBotSaudi"));
 const FAQ = lazy(() => import("./pages/FAQ"));
 const Industries = lazy(() => import("./pages/Industries"));
 const IndustryDetail = lazy(() => import("./pages/IndustryDetail"));
@@ -66,6 +67,7 @@ function AppContent() {
             <Route path="/" element={<Home />} />
             <Route path="/services" element={<Services />} />
             <Route path="/services/:slug" element={<ServiceDetail />} />
+            <Route path="/whatsapp-bot-saudi-arabia" element={<WhatsAppBotSaudi />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/faq" element={<FAQ />} />
@@ -93,6 +95,7 @@ function AppContent() {
             <Route path="/en" element={<Home />} />
             <Route path="/en/services" element={<Services />} />
             <Route path="/en/services/:slug" element={<ServiceDetail />} />
+            <Route path="/en/whatsapp-bot-saudi-arabia" element={<WhatsAppBotSaudi />} />
             <Route path="/en/about" element={<About />} />
             <Route path="/en/contact" element={<Contact />} />
             <Route path="/en/faq" element={<FAQ />} />
@@ -115,6 +118,7 @@ function AppContent() {
             <Route path="/ar" element={<Home />} />
             <Route path="/ar/services" element={<Services />} />
             <Route path="/ar/services/:slug" element={<ServiceDetail />} />
+            <Route path="/ar/whatsapp-bot-saudi-arabia" element={<WhatsAppBotSaudi />} />
             <Route path="/ar/about" element={<About />} />
             <Route path="/ar/contact" element={<Contact />} />
             <Route path="/ar/faq" element={<FAQ />} />

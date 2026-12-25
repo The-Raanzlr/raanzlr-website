@@ -13,6 +13,7 @@ import { MARKET_DETAILS } from "./data/markets";
 import { INDUSTRY_DETAILS } from "./data/industriesData";
 import { CASES } from "./data/cases";
 import { POSTS } from "./data/posts";
+import { WHATSAPP_BOT_PATH } from "./data/whatsappBotSaudi";
 import { PER_PAGE } from "./lib/insightsPaging";
 
 /** A route plus the sitemap hints that go with it. */
@@ -76,6 +77,7 @@ export function makeRoutes(postSlugs?: string[]): RouteMeta[] {
   return [
     { path: "/", priority: 1.0, changefreq: "weekly" },
     ...section("/services", serviceKeys, 0.9, 0.8),
+    { path: WHATSAPP_BOT_PATH, priority: 0.9, changefreq: "monthly" },
     ...section("/industries", slugs(INDUSTRY_DETAILS), 0.8, 0.7),
     ...section("/markets", slugs(MARKET_DETAILS), 0.8, 0.7),
     ...section("/case-studies", slugs(CASES), 0.7, 0.6),

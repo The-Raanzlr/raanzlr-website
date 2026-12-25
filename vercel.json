@@ -32,6 +32,7 @@
     { "source": "/book-a-call", "destination": "/en/contact", "permanent": true },
     { "source": "/en/book-a-call", "destination": "/en/contact", "permanent": true },
     { "source": "/ar/book-a-call", "destination": "/ar/contact", "permanent": true },
+    { "source": "/whatsapp-bot-saudi-arabia", "destination": "/en/whatsapp-bot-saudi-arabia", "permanent": true },
     { "source": "/:section(services|industries|markets|case-studies|insights|about|contact|faq|privacy-policy|terms-of-service)", "destination": "/en/:section", "permanent": true },
     { "source": "/:section(services|industries|markets|case-studies|insights)/:slug([^./]+)", "destination": "/en/:section/:slug", "permanent": true },
     { "source": "/en/insights/ai-automation-gcc-2026-test", "destination": "/en/insights", "permanent": true },

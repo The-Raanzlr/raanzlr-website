@@ -74,6 +74,7 @@ const SEGMENT_NAMES: Record<string, { en: string; ar: string }> = {
   about: { en: 'About', ar: 'من نحن' },
   contact: { en: 'Contact', ar: 'تواصل معنا' },
   faq: { en: 'FAQ', ar: 'الأسئلة الشائعة' },
+  'whatsapp-bot-saudi-arabia': { en: 'WhatsApp Bot for Saudi Arabia', ar: 'بوت واتساب للشركات في السعودية' },
 };
 
 export default function SEO({

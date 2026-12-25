@@ -70,6 +70,8 @@ export function marketServiceSchema(opts: {
   countryCode: string | null;
   /** Human-readable area name, used when countryCode is null. */
   areaName: string;
+  /** Overrides the generic service type, for a page about one service. */
+  serviceType?: string;
 }) {
   const url = localeUrl(opts.locale, opts.path);
   return {
@@ -77,7 +79,7 @@ export function marketServiceSchema(opts: {
     "@type": "Service",
     "@id": `${url}#service`,
     name: opts.serviceName,
-    serviceType: "AI automation and custom software development",
+    serviceType: opts.serviceType ?? "AI automation and custom software development",
     description: opts.description,
     provider: { "@id": ORG_ID },
     areaServed: opts.countryCode
