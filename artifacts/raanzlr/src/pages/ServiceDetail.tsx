@@ -208,7 +208,7 @@ export default function ServiceDetail() {
               {t.cta.requestService}
             </MagneticButton>
             <MagneticButton to="/case-studies" variant="ghost">
-              {isAr ? "عرض الأعمال" : "View Our Work"}
+              {isAr ? "سيناريوهات الحلول" : "Solution scenarios"}
             </MagneticButton>
           </motion.div>
         </div>

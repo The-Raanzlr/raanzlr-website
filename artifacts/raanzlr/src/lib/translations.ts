@@ -309,7 +309,7 @@ const en = {
     },
     caseStudies: {
       title: "AI & Automation Solution Scenarios — Raanzlr",
-      description: "Illustrative scenarios showing how Raanzlr approaches AI agents, workflow automation, dashboards and bilingual software. Projected outcomes, not client results.",
+      description: "Illustrative scenarios showing how Raanzlr approaches AI agents, workflow automation, dashboards and bilingual software. Examples of our design approach, not client projects.",
       keywords: "AI automation case studies, GCC software projects, WhatsApp AI agent case study, CRM automation, RAG case study Arabic",
     },
     industries: {
@@ -583,7 +583,7 @@ const ar: Translations = {
     },
     caseStudies: {
       title: "سيناريوهات حلول الذكاء الاصطناعي والأتمتة | Raanzlr",
-      description: "سيناريوهات توضيحية تبيّن كيف تعالج Raanzlr وكلاء الذكاء الاصطناعي وأتمتة العمليات ولوحات التحكم والبرمجيات ثنائية اللغة. نتائج متوقعة وليست نتائج عملاء.",
+      description: "سيناريوهات توضيحية تبيّن كيف تعالج Raanzlr وكلاء الذكاء الاصطناعي وأتمتة العمليات ولوحات التحكم والبرمجيات ثنائية اللغة. الأمثلة تشرح أسلوبنا في التصميم ولا تصف مشاريع عملاء.",
       keywords: "دراسات حالة ذكاء اصطناعي، أتمتة الخليج، روبوت واتساب، أتمتة CRM، نظام RAG عربي",
     },
     industries: {

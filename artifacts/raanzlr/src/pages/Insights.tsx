@@ -520,7 +520,7 @@ export default function Insights() {
 
           <Reveal delay={0.3}>
             <div className="mt-16 text-center">
-              <p className="text-foreground/50 text-sm mb-6">{isAr ? "هل تريد الوصول إلى مقالات أعمق ودراسات حالة حصرية؟" : "Want access to deeper articles and exclusive case studies?"}</p>
+              <p className="text-foreground/50 text-sm mb-6">{isAr ? "هل تريد وصول المقالات الجديدة إلى بريدك؟" : "Want new articles in your inbox?"}</p>
               <button
                 onClick={() => setShowSubscribe(true)}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-foreground/20 bg-foreground/[0.04] px-8 py-3.5 text-sm font-semibold text-foreground hover:border-cyan-400/40 hover:bg-cyan-400/5 hover:text-cyan-300 transition-all duration-200 cursor-pointer"
