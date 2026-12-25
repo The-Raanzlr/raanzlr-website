@@ -36,6 +36,19 @@ export default function MarketDetail() {
       ? (content.answerBlock as { q: string; a: string })
       : null;
 
+  // Regulatory section: only markets whose regulators were checked on their
+  // official sites define one (currently Saudi Arabia).
+  const compliance =
+    "compliance" in content
+      ? (content.compliance as {
+          title: string;
+          paragraphs: string[];
+          listTitle: string;
+          sources: { name: string; note: string; url: string }[];
+          asOf: string;
+        })
+      : null;
+
   // Most markets take the generic "<name> — Market — Raanzlr" title; the North
   // America records ship a purpose-written `seoTitle` for commercial intent.
   const enTitle =
@@ -391,6 +404,49 @@ export default function MarketDetail() {
           </Reveal>
         </div>
       </section>
+
+      {/* Regulatory requirements: process plus official links, never a compliance claim */}
+      {compliance && (
+        <section className="relative pb-20 sm:pb-24">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <Reveal>
+              <div className="grid lg:grid-cols-12 gap-10 lg:gap-12">
+                <div className="lg:col-span-7">
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-chrome mb-6">
+                    {compliance.title}
+                  </h2>
+                  <div className="space-y-4 text-foreground/70 leading-relaxed">
+                    {compliance.paragraphs.map((para, i) => (
+                      <p key={i}>{para}</p>
+                    ))}
+                  </div>
+                </div>
+                <div className="lg:col-span-5">
+                  <h3 className="font-display text-lg font-semibold text-foreground mb-4">
+                    {compliance.listTitle}
+                  </h3>
+                  <ul className="space-y-4">
+                    {compliance.sources.map((source) => (
+                      <li key={source.url} className="rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-5">
+                        <a
+                          href={source.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-cyan-300 hover:underline"
+                        >
+                          {source.name}
+                        </a>
+                        <p className="mt-1.5 text-sm text-foreground/60 leading-relaxed">{source.note}</p>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 text-xs text-foreground/50">{compliance.asOf}</p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* FAQ Section */}
       <section className="relative py-20 sm:py-24 bg-foreground/[0.01]">

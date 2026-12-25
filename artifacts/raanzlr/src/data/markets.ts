@@ -9,51 +9,51 @@ export const MARKET_DETAILS = [
       name: "Saudi Arabia",
       region: "GCC",
       cities: "Riyadh, Jeddah, Dammam, Khobar",
-      metaDescription: "AI automation and custom software development for Saudi businesses, delivered remotely. Arabic-first systems aligned with Vision 2030 priorities.",
-      keywords: "AI automation Saudi Arabia, software development Riyadh, business automation KSA, AI solutions Saudi, custom software Jeddah, Vision 2030 technology, Saudi Arabia AI company",
+      metaDescription: "AI automation and custom software for small and mid-size businesses in Saudi Arabia. Arabic-first systems, delivered remotely, connected to the tools you already use.",
+      keywords: "AI automation Saudi Arabia, software development Riyadh, business automation KSA, AI solutions Saudi, custom software Jeddah, Saudi Arabia AI company",
       heroTitle: "AI Automation & Custom Software Development for Saudi Arabia",
-      heroDescription: "Saudi Vision 2030 has sparked an incredible transformation across every sector—from healthcare and logistics to finance and retail. Companies throughout the Kingdom are racing to digitize, automate, and innovate. We partner with Saudi businesses to turn ambitious goals into working systems: AI agents that handle customer inquiries in Arabic and English, workflow automation that eliminates repetitive manual work, and custom platforms built to scale with your growth.",
-      whyTitle: "Why Saudi Companies Are Moving Fast on AI & Automation",
+      heroDescription: "Raanzlr builds AI agents, workflow automation and custom software for small and mid-size businesses in Saudi Arabia. The systems work in Arabic and English and connect to the tools you already use. Raanzlr has no office in the Kingdom: all work is delivered remotely, with calls during Riyadh business hours.",
+      whyTitle: "Where Automation Helps a Saudi Business First",
       whyParagraphs: [
-        "The Kingdom is not just talking about digital transformation—it's investing heavily in it. With mega-projects like NEOM, the Red Sea Development, and a rapidly expanding tech ecosystem in Riyadh, there's unprecedented demand for intelligent software that can keep pace.",
-        "Saudi enterprises commonly run into manual processes that worked five years ago but can't scale today. Customer follow-ups handled through WhatsApp and spreadsheets, sales teams buried in data entry, operations teams unable to get real-time visibility—these aren't just inefficiencies. They're bottlenecks that limit growth.",
-        "Our approach is straightforward: we listen to how your team actually works, identify where automation or AI can create real value, and build solutions that integrate seamlessly with your existing systems—whether that's SAP, Microsoft Dynamics, or a custom-built platform."
+        "In a growing business, the same work tends to slow everything down. Orders and questions arrive on WhatsApp and get copied by hand into a spreadsheet. Follow-up depends on who remembers. The owner only sees the numbers after someone compiles them.",
+        "We start by listing those steps with you: who does them, how often, and which system the result ends up in. Some need a small automation. Some need custom software. Some are better solved with a ready-made tool, and we say so.",
+        "Then we build in stages, starting with one process. You use it with real work before we extend it to the next one."
       ],
       keyAdvantages: [
-        "Arabic-first AI systems with full right-to-left support",
-        "Vision 2030 alignment and understanding of Saudi market dynamics",
-        "Riyadh timezone delivery and Arabic/English communication",
-        "Designed with Saudi regulatory requirements (CITC, SAMA, SDAIA, Absher, Najiz) in mind",
-        "Integration with local payment systems (Mada, STC Pay)"
+        "Arabic-first systems with full right-to-left support",
+        "Remote delivery, with calls during Riyadh business hours",
+        "Regulatory requirements listed with you at the start of the project",
+        "Integrations through each platform's published API",
+        "Written scope and price before any work starts"
       ],
-      servicesTitle: "Services Built for Saudi Businesses",
+      servicesTitle: "Services for Saudi Businesses",
       services: [
         {
           title: "AI Automation Solutions",
-          description: "Automate customer follow-up, reporting, approvals, and data entry. Built for Saudi workflows with Arabic and English support."
+          description: "Automate customer follow-up, reporting, approvals, and data entry, in Arabic and English."
         },
         {
           title: "Custom Software Development",
-          description: "Internal dashboards, CRM systems, and operational platforms tailored to how your Saudi business actually runs."
+          description: "Internal dashboards, CRM systems, and operational platforms built around how your business actually runs."
         },
         {
           title: "AI Agents for Customer Support",
-          description: "Intelligent WhatsApp bots and chatbots that handle inquiries in Arabic and English, 24/7, with human escalation when needed."
+          description: "WhatsApp bots and website chatbots that answer in Arabic and English at any hour, and hand the conversation to a person when needed."
         },
         {
           title: "Workflow Automation",
-          description: "Connect your tools—CRM, ERP, WhatsApp, emails, spreadsheets—and let workflows run automatically."
+          description: "Connect your CRM, ERP, WhatsApp, email and spreadsheets so information moves between them without copying."
         },
         {
           title: "Dashboards & Reporting Systems",
-          description: "Real-time visibility into sales, operations, and performance. Built for Saudi leadership teams who need data, not clutter."
+          description: "One place to see sales, operations and performance, fed directly from your systems."
         },
         {
           title: "API Integrations",
-          description: "Connect local and international platforms—from Mada payments to Salesforce CRM—in one unified system."
+          description: "Connect store, payment, accounting and CRM platforms through their published APIs."
         }
       ],
-      industriesTitle: "Industries We Serve in Saudi Arabia",
+      industriesTitle: "Industries We Build For in Saudi Arabia",
       industries: [
         "Healthcare & Medical Centers",
         "Logistics & Transportation",
@@ -69,19 +69,19 @@ export const MARKET_DETAILS = [
         "Manufacturing"
       ],
       useCasesTitle: "How Saudi Companies Can Use AI Automation",
-      useCasesIntro: "Common problems in the Saudi market and how AI and automation address them:",
+      useCasesIntro: "These are illustrative examples of what can be built. They are not client projects.",
       useCases: [
         {
           title: "Automating WhatsApp Customer Follow-ups",
-          description: "Follow-ups that take hours lose leads. An AI agent can capture inquiries from WhatsApp and web forms, qualify them, and reply in Arabic or English within seconds of arrival, escalating to a person when the question needs one."
+          description: "Late follow-up loses leads. An AI agent can capture inquiries from WhatsApp and web forms, ask the first questions, and reply in Arabic or English, then pass the conversation to a person when the question needs one."
         },
         {
           title: "Building Internal Dashboards for Management Reports",
-          description: "Compiling a weekly management report by hand from several systems costs a day and is stale on arrival. A live dashboard can pull from those systems on a schedule and show the same KPIs continuously."
+          description: "A weekly report compiled by hand from several systems is already out of date when it arrives. A dashboard can pull from those systems on a schedule and show the same figures at any time."
         },
         {
           title: "Creating Custom CRM Systems for Sales Teams",
-          description: "Off-the-shelf CRMs assume a sales motion that may not match how a Saudi team actually sells. A custom CRM can be built around the real pipeline, with an Arabic interface, Mada payment tracking, and WhatsApp threads attached to each contact."
+          description: "Off-the-shelf CRMs assume a sales process that may not match yours. A custom CRM can follow your real stages, with an Arabic interface and the WhatsApp conversation attached to each contact."
         },
         {
           title: "Connecting Website Forms with Sales Pipelines",
@@ -89,102 +89,127 @@ export const MARKET_DETAILS = [
         },
         {
           title: "Developing AI Agents for Customer Support",
-          description: "Appointment inquiries can consume a clinic's front desk. An AI agent on WhatsApp can handle booking, rescheduling, and routine questions in Arabic, and hand anything clinical to staff."
+          description: "Appointment questions can fill a clinic's front desk. An AI agent on WhatsApp can handle booking, rescheduling, and routine questions in Arabic, and hand anything clinical to staff."
         },
         {
           title: "Automating Invoices, Approvals, and Reports",
-          description: "Generating invoices and chasing approvals by hand takes hours every week. Invoice generation, amount-based approval routing, and a scheduled report run can all be automated."
+          description: "Invoice generation, approval routing by amount, and scheduled reports can all run automatically, with a record of who approved what."
         }
       ],
-      whyRaanzlrTitle: "Why Saudi Companies Choose Raanzlr",
+      whyRaanzlrTitle: "What Raanzlr Offers Saudi Businesses",
       whyRaanzlr: [
-        "We understand Saudi business culture and decision-making processes",
-        "Arabic-first engineering—not English software with Arabic translation tacked on",
-        "We've worked with CITC compliance, SAMA regulations, SDAIA guidelines, and platforms like Absher and Najiz",
-        "Riyadh timezone availability for meetings and support",
-        "Integrations with local platforms (Mada, STC Pay, Zid, Salla)",
-        "We speak Arabic and English fluently, in business and technical contexts"
+        "Interfaces and content written in Arabic first, then in English",
+        "Regulatory requirements written down with you before design starts",
+        "Calls scheduled during Riyadh business hours",
+        "Integrations with platforms such as Salla and Zid where their published API covers the need",
+        "Discovery, documentation and support in Arabic or English",
+        "A plain answer when a ready-made tool is the better choice"
       ],
+      compliance: {
+        title: "How do we handle Saudi regulatory requirements?",
+        paragraphs: [
+          "At the start of the project we list the requirements that apply to your activity together with you, and turn them into technical decisions: what data is stored, where, for how long, and who can see it. Your legal adviser then confirms whether the result is compliant. Raanzlr does not give legal advice and does not issue compliance certificates.",
+          "Connections to outside platforms go through their published APIs and the access you are granted. We do not promise a connection before reading the platform's documentation."
+        ],
+        listTitle: "Official sources to start from",
+        sources: [
+          {
+            name: "Personal Data Protection Law",
+            note: "Covers personal data such as your customers' names and phone numbers. The law and its implementing regulations are on the National Data Governance Platform run by SDAIA.",
+            url: "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter"
+          },
+          {
+            name: "Saudi Central Bank (SAMA)",
+            note: "Regulates and supervises financial institutions and payment systems.",
+            url: "https://www.sama.gov.sa/en-us/about/pages/samafunction.aspx"
+          },
+          {
+            name: "Communications, Space & Technology Commission (CST)",
+            note: "The telecom regulator, formerly known as CITC.",
+            url: "https://www.cst.gov.sa/en/about/who-we-are"
+          }
+        ],
+        asOf: "Names and links checked in December 2026."
+      },
       faqTitle: "Common Questions About AI Automation in Saudi Arabia",
       faqs: [
         {
           q: "Do you work with companies in Saudi Arabia remotely?",
-          a: "Raanzlr provides remote AI automation and custom software services for businesses in Saudi Arabia through discovery calls, workflow planning, iterative development, and launch support. Calls can be scheduled to overlap Riyadh business hours."
+          a: "Yes, and only remotely. Raanzlr has no office in Saudi Arabia. Discovery, development, launch and support run through calls, shared documents and working demos, and calls can be scheduled during Riyadh business hours."
         },
         {
           q: "Can you build AI automation for Arabic-speaking teams?",
-          a: "Yes—it's what we specialize in. Our solutions work natively in Arabic (with full RTL support) and English. From AI chatbots to workflow automation, everything is designed for bilingual Saudi workflows."
+          a: "Yes. Interfaces, messages and reports can be built in Arabic with full right-to-left support, in English, or in both. Before launch we test the system on real examples of how your customers and staff write."
         },
         {
-          q: "Do you integrate with local Saudi systems like Mada and STC Pay?",
-          a: "Absolutely. We integrate through published APIs, which covers the platforms Saudi businesses commonly run on, including payment and e-commerce providers. If you use a Saudi platform, we can likely connect it."
+          q: "Do you integrate with local platforms such as Mada, Salla and Zid?",
+          a: "We integrate through published APIs. Salla and Zid both publish developer documentation, and card payments, including Mada, go through your payment provider. Before we agree on a scope, we read the documentation and tell you what the connection can and cannot do."
         },
         {
           q: "How do we start? What's the first step?",
-          a: "The first step is a discovery call or an automation audit. We'll walk through your current processes, identify automation opportunities, and provide a clear proposal with timeline and cost. No commitment required for the first conversation."
+          a: "The first step is a free call. We go through your current processes and pick one to start with. You then receive a written proposal with scope, timeline and cost. The first call carries no commitment."
         },
         {
           q: "Are your solutions compliant with Saudi regulations?",
-          a: "Yes. We've worked with clients subject to CITC telecom regulations, SAMA financial rules, and SDAIA's national data governance framework. We design with compliance in mind from day one."
+          a: "Compliance depends on your activity and on how you use the system, so we do not declare it ourselves. We list the requirements with you at the start, design around them, and your legal adviser confirms compliance before launch."
         },
         {
           q: "What's the typical timeline for a project?",
-          a: "It depends on scope. A simple chatbot or workflow automation: 2-4 weeks. A custom CRM or dashboard: 6-10 weeks. A full platform with AI features: 12-16 weeks. We always provide a detailed timeline after the discovery phase."
+          a: "It depends on the number of systems to connect, how ready your data is, and how quickly content and approvals arrive. Automating one process is much shorter than building a full platform. You receive a written timeline after the discovery phase."
         }
       ],
-      ctaTitle: "Ready to Automate Your Business Operations in Saudi Arabia?",
-      ctaDescription: "Whether you're in Riyadh, Jeddah, or anywhere across the Kingdom, let's talk about how AI and automation can help your business grow. Book a free consultation with our team."
+      ctaTitle: "Which Process Would You Automate First?",
+      ctaDescription: "Wherever you are in the Kingdom, tell us about the process that takes the most time. We will tell you whether it needs automation, custom software, or a ready-made tool."
     },
     ar: {
       name: "المملكة العربية السعودية",
       region: "دول الخليج",
       cities: "الرياض • جدة • الدمام • الخبر • وجميع مدن المملكة",
-      metaDescription: "أتمتة الذكاء الاصطناعي وتطوير البرمجيات المخصصة للشركات السعودية. من الرياض إلى جدة، نساعد الشركات على أتمتة العمليات وبناء أنظمة ذكية متوافقة مع رؤية 2030.",
-      keywords: "أتمتة الذكاء الاصطناعي السعودية، تطوير برمجيات الرياض، أتمتة الأعمال السعودية، حلول AI الرياض، برمجيات مخصصة جدة، تقنية رؤية 2030",
+      metaDescription: "أتمتة بالذكاء الاصطناعي وبرمجيات مخصصة للمنشآت الصغيرة والمتوسطة في السعودية. أنظمة عربية أولاً، ننفّذها عن بُعد ونربطها بالأدوات التي تستخدمها اليوم.",
+      keywords: "أتمتة الذكاء الاصطناعي السعودية، تطوير برمجيات الرياض، أتمتة الأعمال السعودية، حلول AI الرياض، برمجيات مخصصة جدة",
       heroTitle: "حلول الذكاء الاصطناعي وتطوير البرمجيات للشركات في المملكة العربية السعودية",
-      heroDescription: "تساعد Raanzlr الشركات السعودية على تسريع التحول الرقمي من خلال حلول الذكاء الاصطناعي، وأتمتة العمليات، وتطوير البرمجيات المخصصة. نبني أنظمة عملية تتوافق مع طبيعة السوق السعودي، وتتكامل مع أنظمتك الحالية، وتساعد فريقك على العمل بكفاءة أعلى وتحقيق نمو مستدام.",
-      whyTitle: "لماذا تتجه الشركات السعودية إلى الذكاء الاصطناعي؟",
+      heroDescription: "تبني Raanzlr وكلاء ذكاء اصطناعي وأتمتة وبرمجيات مخصصة للمنشآت الصغيرة والمتوسطة في السعودية. تعمل الأنظمة بالعربية والإنجليزية، وترتبط بالأدوات التي تستخدمها اليوم. ليس لدينا مكتب في المملكة، فالعمل كله عن بُعد، والاجتماعات عبر الاتصال ضمن ساعات العمل في الرياض.",
+      whyTitle: "أين تفيد الأتمتة منشأتك أولاً؟",
       whyParagraphs: [
-        "تشهد المملكة العربية السعودية تحولاً رقمياً غير مسبوق مدعوماً برؤية السعودية 2030 والاستثمارات المتسارعة في مختلف القطاعات. ومع توسع الأعمال وارتفاع توقعات العملاء، أصبحت الأتمتة والذكاء الاصطناعي من أهم الأدوات التي تساعد الشركات على تحسين الكفاءة، وتقليل التكاليف، وتسريع النمو.",
-        "تعتمد العديد من الشركات اليوم على إجراءات تشغيل يدوية تستهلك الوقت وتحد من الإنتاجية، سواء في إدارة العملاء أو المبيعات أو العمليات الداخلية. وهنا يأتي دور حلولنا، حيث نقوم بتحليل سير العمل الحالي، وتحديد فرص الأتمتة، وبناء أنظمة ذكية تتكامل بسلاسة مع البنية التقنية الموجودة داخل الشركة.",
-        "هدفنا ليس استبدال فرق العمل، بل تمكينها من التركيز على المهام الأكثر أهمية من خلال التخلص من الأعمال الروتينية وتحسين جودة اتخاذ القرار."
+        "حين تكبر المنشأة تتكرر المشكلات نفسها. تصل الطلبات والأسئلة على واتساب ثم ينقلها موظف يدوياً إلى جدول. المتابعة تعتمد على من يتذكرها. وصاحب المنشأة لا يرى الأرقام إلا بعد أن يجمعها أحد.",
+        "نبدأ معك بحصر هذه الخطوات: من ينفذها، وكم مرة تتكرر، وفي أي نظام تنتهي نتيجتها. بعضها تكفيه أتمتة صغيرة، وبعضها يحتاج برنامجاً مخصصاً، وبعضها تحله أداة جاهزة ونخبرك بذلك.",
+        "بعدها نبني على مراحل ونبدأ بعملية واحدة. تجربها في عملك الفعلي، ثم ننتقل إلى العملية التالية."
       ],
       keyAdvantages: [
-        "حلول ذكاء اصطناعي تدعم اللغة العربية والإنجليزية بشكل كامل",
-        "تطوير أنظمة مخصصة تناسب احتياجات الشركات السعودية",
-        "تكامل مع أنظمة ERP وCRM والمنصات المستخدمة داخل المؤسسة",
-        "أتمتة العمليات الإدارية والتشغيلية لتوفير الوقت وتقليل الأخطاء",
-        "تصميم يراعي المتطلبات التنظيمية والبيئة التقنية داخل المملكة",
-        "دعم فني مستمر وتنفيذ المشاريع وفق أفضل الممارسات"
+        "أنظمة تبدأ من العربية وتدعم الكتابة من اليمين",
+        "تنفيذ عن بُعد، واجتماعات ضمن ساعات العمل في الرياض",
+        "حصر المتطلبات النظامية معك في بداية المشروع",
+        "ربط الأنظمة عبر الواجهات البرمجية المنشورة لكل منصة",
+        "نطاق عمل وسعر مكتوبان قبل بدء التنفيذ"
       ],
-      servicesTitle: "خدماتنا للشركات في المملكة العربية السعودية",
+      servicesTitle: "خدماتنا للمنشآت في السعودية",
       services: [
         {
           title: "حلول أتمتة الذكاء الاصطناعي",
-          description: "أتمتة العمليات اليومية مثل إدارة الطلبات، والمتابعات، وإدخال البيانات، وسير العمل الداخلي، مما يساعد الفرق على إنجاز المزيد بوقت أقل."
+          description: "أتمتة متابعة العملاء والتقارير والموافقات وإدخال البيانات، بالعربية والإنجليزية."
         },
         {
           title: "تطوير البرمجيات المخصصة",
-          description: "تصميم وتطوير أنظمة داخلية، ولوحات تحكم، ومنصات أعمال مصممة خصيصاً بما يتوافق مع احتياجات شركتك وآلية عملها."
+          description: "أنظمة داخلية ولوحات تحكم ومنصات تشغيل نبنيها حول طريقة عمل منشأتك."
         },
         {
           title: "وكلاء الذكاء الاصطناعي لخدمة العملاء",
-          description: "إنشاء مساعدين ذكيين يعملون عبر الموقع الإلكتروني أو واتساب أو قنوات التواصل المختلفة للإجابة على استفسارات العملاء على مدار الساعة."
+          description: "وكلاء على واتساب والموقع يجيبون عن أسئلة العملاء في أي وقت، ويحوّلون المحادثة إلى موظف عند الحاجة."
         },
         {
           title: "أتمتة سير العمل",
-          description: "ربط الأنظمة المختلفة داخل الشركة وأتمتة انتقال البيانات والمهام بين الإدارات لتقليل التدخل اليدوي وتحسين كفاءة التشغيل."
+          description: "ربط نظام إدارة العملاء ونظام تخطيط الموارد وواتساب والبريد والجداول، فتنتقل البيانات بينها دون نسخ يدوي."
         },
         {
           title: "لوحات التحكم والتقارير",
-          description: "إنشاء لوحات معلومات تفاعلية تعرض مؤشرات الأداء والعمليات والمبيعات بصورة لحظية لمساعدة الإدارة على اتخاذ قرارات مبنية على البيانات."
+          description: "مكان واحد لمتابعة المبيعات والتشغيل والأداء، تصله البيانات من أنظمتك مباشرة."
         },
         {
           title: "تكامل الأنظمة وواجهات API",
-          description: "ربط الأنظمة الداخلية والخارجية وتبادل البيانات بينها بطريقة آمنة وفعالة لضمان سير العمل دون انقطاع."
+          description: "ربط المتجر والدفع والمحاسبة ونظام إدارة العملاء عبر الواجهات البرمجية المنشورة لكل منصة."
         }
       ],
-      industriesTitle: "القطاعات التي نخدمها في المملكة",
+      industriesTitle: "القطاعات التي نبني لها في المملكة",
       industries: [
         "الرعاية الصحية والمراكز الطبية",
         "اللوجستيات والنقل",
@@ -199,72 +224,98 @@ export const MARKET_DETAILS = [
         "الشركات الناشئة وSaaS",
         "التصنيع"
       ],
-      useCasesTitle: "كيف تستفيد الشركات السعودية من حلولنا؟",
-      useCasesIntro: "إليك كيف تستخدم الشركات السعودية الذكاء الاصطناعي والأتمتة لحل مشاكل حقيقية:",
+      useCasesTitle: "كيف يمكن للشركات السعودية الاستفادة من الأتمتة؟",
+      useCasesIntro: "هذه أمثلة توضيحية لما يمكن بناؤه، ولا تمثل مشاريع نُفذت لعملاء.",
       useCases: [
         {
-          title: "أتمتة خدمة العملاء",
-          description: "تطوير وكلاء ذكاء اصطناعي يستقبلون استفسارات العملاء ويردون عليها فوراً عبر الموقع الإلكتروني أو واتساب، مما يسرع الاستجابة ويحسن تجربة العملاء."
+          title: "متابعة العملاء على واتساب",
+          description: "تأخر المتابعة يضيّع العميل المهتم. يستطيع وكيل الذكاء الاصطناعي استقبال الاستفسارات من واتساب ونماذج الموقع، وطرح الأسئلة الأولى، ثم تحويل المحادثة إلى موظف حين يحتاج السؤال إلى ذلك."
         },
         {
-          title: "لوحات تحكم للإدارة",
-          description: "تجميع البيانات من الأنظمة المختلفة في لوحة تحكم واحدة تعرض مؤشرات الأداء بصورة مباشرة، وتختصر الوقت المستغرق في إعداد التقارير."
+          title: "لوحة تحكم للإدارة",
+          description: "التقرير الأسبوعي الذي يُجمع يدوياً من عدة أنظمة يصل متأخراً عن الواقع. تسحب لوحة التحكم الأرقام نفسها من أنظمتك على جدول محدد، وتعرضها في أي وقت."
         },
         {
-          title: "تطوير أنظمة CRM مخصصة",
-          description: "تصميم أنظمة إدارة علاقات العملاء بما يتناسب مع دورة المبيعات وإجراءات العمل داخل الشركة بدلاً من الاعتماد على حلول عامة لا تلبي الاحتياجات الفعلية."
+          title: "نظام إدارة عملاء مخصص",
+          description: "تفترض الأنظمة الجاهزة مراحل بيع قد لا تشبه مراحلك. يتبع النظام المخصص خطواتك الفعلية بواجهة عربية، ويحفظ محادثة واتساب مع كل عميل في ملفه."
         },
         {
-          title: "أتمتة إدارة العملاء المحتملين",
-          description: "ربط نماذج الموقع الإلكتروني مع أنظمة CRM وأدوات التسويق لتوزيع العملاء المحتملين تلقائياً ومتابعتهم دون تدخل يدوي."
+          title: "ربط نماذج الموقع بالمبيعات",
+          description: "إعادة كتابة بيانات العملاء من الموقع إلى النظام بطيئة وتضيع معها سجلات. يمكن أتمتة المسار كله: استلام النموذج، وإنشاء السجل، وإرسال أول رسالة، وإسناد العميل إلى المندوب المناسب."
         },
         {
-          title: "وكلاء ذكاء اصطناعي للعمليات",
-          description: "بناء مساعدين ذكيين يساعدون الموظفين والعملاء في تنفيذ المهام المتكررة والإجابة على الأسئلة وتوفير المعلومات بسرعة ودقة."
+          title: "حجز المواعيد للعيادات",
+          description: "أسئلة المواعيد تشغل موظفي الاستقبال. يتولى وكيل على واتساب الحجز وتغيير الموعد والأسئلة المتكررة، ويحوّل أي سؤال طبي إلى الفريق المختص."
         },
         {
-          title: "أتمتة العمليات الإدارية",
-          description: "أتمتة إنشاء الفواتير، وسير الموافقات، والتقارير الدورية، والإشعارات الداخلية، لتقليل الوقت المستغرق في الأعمال الروتينية وتحسين كفاءة التشغيل."
+          title: "الفواتير والموافقات والتقارير",
+          description: "يمكن أن يعمل إصدار الفواتير وتوجيه الموافقات حسب المبلغ وإرسال التقارير الدورية تلقائياً، مع سجل يوضح من وافق ومتى."
         }
       ],
-      whyRaanzlrTitle: "لماذا تختار الشركات السعودية Raanzlr؟",
+      whyRaanzlrTitle: "ماذا تقدّم Raanzlr للشركات السعودية؟",
       whyRaanzlr: [
-        "فهم عميق لاحتياجات السوق السعودي ومتطلبات التحول الرقمي",
-        "تطوير حلول ذكاء اصطناعي وأنظمة أعمال مخصصة",
-        "دعم كامل للغة العربية والإنجليزية في جميع الحلول",
-        "تكامل مرن مع الأنظمة والمنصات المستخدمة داخل المؤسسات",
-        "تنفيذ المشاريع وفق أعلى معايير الجودة والأمان",
-        "شراكة طويلة المدى تشمل التطوير والدعم والتحسين المستمر"
+        "واجهات ومحتوى نكتبها بالعربية أولاً ثم بالإنجليزية",
+        "متطلبات نظامية مكتوبة معك قبل بدء التصميم",
+        "اجتماعات عبر الاتصال ضمن ساعات العمل في الرياض",
+        "ربط مع منصات مثل سلة وزد حين تغطي واجهتها البرمجية المنشورة ما تحتاجه",
+        "نقاش وتوثيق ودعم بالعربية أو الإنجليزية",
+        "جواب صريح حين تكون الأداة الجاهزة خياراً أفضل لك"
       ],
+      compliance: {
+        title: "كيف نتعامل مع المتطلبات النظامية في السعودية؟",
+        paragraphs: [
+          "في بداية المشروع نحصر معك المتطلبات التي تنطبق على نشاطك، ونحوّلها إلى قرارات تقنية: ما البيانات التي نحفظها، وأين، وكم مدة حفظها، ومن يطّلع عليها. بعدها يؤكد مستشارك القانوني توافق النتيجة مع هذه المتطلبات. لا تقدم Raanzlr استشارات قانونية ولا تصدر شهادات امتثال.",
+          "نربط المنصات الخارجية عبر واجهاتها البرمجية المنشورة وبالصلاحيات الممنوحة لك. ولا نعدك بأي ربط قبل قراءة توثيق المنصة."
+        ],
+        listTitle: "مصادر رسمية تبدأ منها",
+        sources: [
+          {
+            name: "نظام حماية البيانات الشخصية",
+            note: "يشمل بيانات عملائك مثل الاسم ورقم الجوال. النظام ولائحته التنفيذية منشوران في منصة حوكمة البيانات الوطنية التابعة لسدايا.",
+            url: "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter"
+          },
+          {
+            name: "البنك المركزي السعودي (ساما)",
+            note: "ينظم المؤسسات المالية وأنظمة المدفوعات ويشرف عليها.",
+            url: "https://www.sama.gov.sa/ar-sa/about/pages/samafunction.aspx"
+          },
+          {
+            name: "هيئة الاتصالات والفضاء والتقنية (CST)",
+            note: "الجهة المنظمة لقطاع الاتصالات، وكانت تُعرف سابقاً باسم هيئة الاتصالات وتقنية المعلومات (CITC).",
+            url: "https://www.cst.gov.sa/business/about/who-we-are"
+          }
+        ],
+        asOf: "راجعنا الأسماء والروابط في ديسمبر ٢٠٢٦."
+      },
       faqTitle: "أسئلة شائعة عن أتمتة الذكاء الاصطناعي في السعودية",
       faqs: [
         {
           q: "هل تقدمون خدماتكم للشركات في جميع مناطق المملكة؟",
-          a: "نعم، نقدم خدماتنا للشركات في جميع مدن المملكة، سواء عن بُعد أو من خلال الاجتماعات المباشرة عند الحاجة، مع دعم كامل طوال مراحل المشروع."
+          a: "نعم، وكل العمل عن بُعد لأن Raanzlr ليس لديها مكتب في السعودية. ندير الاستكشاف والتطوير والإطلاق والدعم عبر الاتصال والمستندات المشتركة والعروض العملية، ونحدد الاجتماعات ضمن ساعات العمل في الرياض."
         },
         {
           q: "هل تدعم حلولكم اللغة العربية؟",
-          a: "بالتأكيد، جميع حلولنا تدعم اللغة العربية والإنجليزية، بما في ذلك واجهات الاستخدام، والأنظمة، ووكلاء الذكاء الاصطناعي، وسير العمل."
+          a: "نعم. نبني الواجهات والرسائل والتقارير بالعربية أو بالإنجليزية أو باللغتين معاً. وقبل الإطلاق نختبر النظام على أمثلة فعلية من طريقة كتابة عملائك وفريقك."
         },
         {
-          q: "هل يمكن دمج الحلول مع الأنظمة الحالية في شركتنا؟",
-          a: "نعم، نحرص على تصميم حلول قابلة للتكامل مع أنظمة ERP وCRM والمنصات الأخرى المستخدمة داخل الشركة لضمان انتقال سلس دون التأثير على العمليات الحالية."
+          q: "هل يمكن الربط مع سلة وزد ومدى وأنظمتنا الحالية؟",
+          a: "نربط الأنظمة عبر واجهاتها البرمجية المنشورة. تنشر سلة وزد توثيقاً للمطورين، أما الدفع بالبطاقات ومنها مدى فيمر عبر مزود الدفع الذي تتعامل معه. نقرأ التوثيق قبل الاتفاق على النطاق، ونخبرك بما يمكن ربطه وما لا يمكن."
         },
         {
           q: "كيف تبدأ عملية تنفيذ المشروع؟",
-          a: "نبدأ بجلسة استكشاف لفهم احتياجات الشركة، ثم نقوم بتحليل العمليات الحالية، وتحديد فرص التحسين، وبعدها نقدم خطة تنفيذ واضحة تشمل المراحل والمدة والتكلفة."
+          a: "الخطوة الأولى مكالمة مجانية نراجع فيها عملياتك الحالية ونختار واحدة نبدأ بها. بعدها يصلك عرض مكتوب يوضح النطاق والمدة والتكلفة. المكالمة الأولى لا تلزمك بشيء."
         },
         {
-          q: "هل تراعي الحلول المتطلبات التنظيمية داخل المملكة؟",
-          a: "نعم، نراعي أفضل الممارسات والمتطلبات التنظيمية ذات العلاقة عند تصميم الحلول، مع التركيز على أمن البيانات، والخصوصية، وقابلية التوسع."
+          q: "هل حلولكم متوافقة مع الأنظمة واللوائح السعودية؟",
+          a: "يعتمد التوافق على نشاطك وعلى طريقة استخدامك للنظام، لذلك لا نعلنه من طرفنا. نحصر المتطلبات معك في البداية ونصمم على أساسها، ثم يؤكد مستشارك القانوني التوافق قبل الإطلاق."
         },
         {
           q: "كم يستغرق تنفيذ المشروع؟",
-          a: "تختلف مدة التنفيذ حسب حجم المشروع وتعقيده، ويتم تحديد جدول زمني واضح بعد مرحلة تحليل المتطلبات لضمان تنفيذ المشروع بكفاءة وشفافية."
+          a: "تعتمد المدة على عدد الأنظمة المطلوب ربطها، وجاهزية بياناتك، وسرعة وصول المحتوى والموافقات. أتمتة عملية واحدة أقصر بكثير من بناء منصة كاملة. يصلك جدول زمني مكتوب بعد مرحلة الاستكشاف."
         }
       ],
-      ctaTitle: "ابدأ رحلة التحول الرقمي لشركتك",
-      ctaDescription: "سواء كنت تدير شركة ناشئة أو مؤسسة كبيرة في المملكة العربية السعودية، تساعدك Raanzlr على بناء حلول ذكاء اصطناعي وبرمجيات مخصصة ترفع الكفاءة وتسرّع النمو. تواصل معنا اليوم واحصل على استشارة تساعدك في تحديد أفضل الحلول المناسبة لأعمالك."
+      ctaTitle: "ما أول عملية تريد أتمتتها؟",
+      ctaDescription: "أينما كنت في المملكة، أخبرنا عن العملية التي تأخذ أكثر وقت من فريقك. سنخبرك هل تحتاج أتمتة أو برنامجاً مخصصاً أو أداة جاهزة."
     }
   },
 
@@ -281,11 +332,11 @@ export const MARKET_DETAILS = [
       metaDescription: "AI automation and custom software for UAE businesses. From Dubai to Abu Dhabi, we build intelligent systems for the region's most ambitious companies.",
       keywords: "AI automation UAE, software development Dubai, business automation Abu Dhabi, AI solutions Emirates, custom software UAE, Dubai tech company",
       heroTitle: "AI Automation & Custom Software Development for the UAE",
-      heroDescription: "The UAE is a global technology hub—home to ambitious businesses that move at lightning speed. From Dubai's thriving fintech scene to Abu Dhabi's government digitization initiatives, there's an appetite for intelligent automation that few other markets can match. We work with UAE enterprises, startups, and government entities to build AI-powered systems that handle the complexity of a multilingual, multicultural, hyper-connected market.",
+      heroDescription: "The UAE is a global technology hub—home to ambitious businesses that move at lightning speed. From Dubai's thriving fintech scene to Abu Dhabi's government digitization initiatives, there's an appetite for intelligent automation that few other markets can match. Raanzlr builds AI-powered systems for UAE businesses that serve customers in several languages, and connects them to the tools the team already uses. All work is delivered remotely.",
       whyTitle: "Why UAE Companies Are Leading in AI Adoption",
       whyParagraphs: [
         "The Emirates didn't become a business hub by accident. The government's AI Strategy 2031 aims to make the UAE the world's most AI-ready nation, and that ambition cascades down to every sector. Companies here understand that operational excellence isn't optional—it's the price of entry.",
-        "We see UAE businesses facing unique challenges: multilingual customer bases (Arabic, English, Hindi, Urdu), complex regulatory environments across free zones and mainland jurisdictions, and incredibly high customer expectations shaped by world-class service standards. Manual processes don't scale when you're competing on a global stage.",
+        "UAE businesses often face the same challenges: multilingual customer bases (Arabic, English, Hindi, Urdu), complex regulatory environments across free zones and mainland jurisdictions, and incredibly high customer expectations shaped by world-class service standards. Manual processes don't scale when you're competing on a global stage.",
         "That's where intelligent automation becomes essential. Whether it's an AI agent handling customer inquiries across three languages simultaneously, a workflow that automates compliance reporting for DIFC or ADGM, or a custom dashboard that gives your leadership team real-time visibility into operations across multiple emirates—technology is what separates fast-moving winners from those struggling to keep up."
       ],
       keyAdvantages: [
@@ -293,8 +344,8 @@ export const MARKET_DETAILS = [
         "Designed with UAE regulatory frameworks (DIFC, ADGM, DED, free zones) in mind",
         "Dubai and Abu Dhabi timezone availability",
         "Can integrate with regional and international payment, CRM, and commerce platforms via their APIs",
-        "Understanding of emirate-specific business practices",
-        "Fintech and PropTech domain expertise"
+        "Emirate and free zone requirements listed with you at the start",
+        "Systems for fintech and property workflows"
       ],
       servicesTitle: "Services Built for UAE Businesses",
       services: [
@@ -320,7 +371,7 @@ export const MARKET_DETAILS = [
         },
         {
           title: "API Integrations",
-          description: "Seamless connections between international platforms and UAE-specific systems like Mada, Tabby, and Noon."
+          description: "Connections between international platforms and the payment and marketplace systems you use, through their published APIs."
         }
       ],
       industriesTitle: "Industries We Serve in the UAE",
@@ -364,28 +415,28 @@ export const MARKET_DETAILS = [
           description: "A retail chain across several emirates often has no single view of performance. A real-time dashboard can show sales, inventory and foot traffic by location, side by side."
         }
       ],
-      whyRaanzlrTitle: "Why UAE Companies Choose Raanzlr",
+      whyRaanzlrTitle: "What Raanzlr Offers UAE Businesses",
       whyRaanzlr: [
-        "We understand the UAE's multicultural business environment",
+        "Customer conversations handled in the language the customer writes in",
         "Designed with free zone and mainland regulatory requirements in mind",
         "Multilingual engineering—not just English with translations",
-        "Dubai/Abu Dhabi timezone support and rapid response times",
-        "Integration expertise with UAE-specific platforms and payment systems",
-        "Track record with both scale-ups and established enterprises"
+        "Calls scheduled during UAE business hours",
+        "Integrations through the published APIs of the platforms you use",
+        "Written scope and price before any work starts"
       ],
       faqTitle: "Common Questions About AI Automation in the UAE",
       faqs: [
         {
           q: "Do you work with companies in Dubai and Abu Dhabi?",
-          a: "Yes, we work with companies across all seven emirates, though most demand comes from Dubai and Abu Dhabi. We operate entirely remotely but can meet in person when needed for discovery sessions or stakeholder presentations."
+          a: "Yes. The service is available in all seven emirates and is delivered remotely. Raanzlr has no office in the UAE; discovery, demos and support run through calls and shared documents."
         },
         {
           q: "Can your systems handle multiple languages simultaneously?",
-          a: "Absolutely. This is one of our core strengths. Our AI agents can detect language automatically and respond appropriately in Arabic, English, Hindi, or Urdu. We build systems that serve customers in all four languages."
+          a: "Yes. An AI agent can detect the language of a message and answer in Arabic, English, Hindi, or Urdu. Each language is tested on real sample messages before launch, and you decide which ones go live."
         },
         {
           q: "Do you understand UAE regulatory requirements?",
-          a: "Yes, we've worked with clients operating under DIFC, ADGM, DED, and various free zone authorities. While we're not legal advisors, we design systems with compliance requirements in mind and work with your legal team to ensure proper implementation."
+          a: "Requirements differ between the mainland, DIFC, ADGM and the other free zones. We list the ones that apply to your business with you at the start and design around them. Raanzlr does not give legal advice: your legal adviser confirms compliance."
         },
         {
           q: "Can you integrate with UAE payment systems?",
@@ -495,20 +546,20 @@ export const MARKET_DETAILS = [
           description: "تجميع بيانات جميع الفروع والإدارات في لوحة تحكم موحدة تعرض مؤشرات الأداء بصورة مباشرة وتساعد الإدارة على متابعة الأعمال بكفاءة."
         }
       ],
-      whyRaanzlrTitle: "لماذا تختار الشركات الإماراتية Raanzlr؟",
+      whyRaanzlrTitle: "ماذا تقدّم Raanzlr للشركات الإماراتية؟",
       whyRaanzlr: [
         "تطوير حلول رقمية تناسب طبيعة السوق الإماراتي",
         "حلول تدعم العمل بلغات متعددة لتلبية احتياجات الشركات الدولية",
         "تكامل مرن مع الأنظمة والمنصات المستخدمة داخل المؤسسات",
         "تطوير برمجيات مخصصة تتوافق مع طبيعة كل نشاط",
-        "التزام بأفضل معايير الجودة وأمن البيانات",
+        "نطاق عمل وسعر مكتوبان قبل بدء التنفيذ",
         "شريك تقني يدعمك في جميع مراحل التطوير والتوسع"
       ],
       faqTitle: "الأسئلة الشائعة",
       faqs: [
         {
           q: "هل تقدمون خدماتكم في جميع إمارات الدولة؟",
-          a: "نعم، نقدم خدماتنا للشركات في جميع إمارات الدولة، سواء عن بُعد أو من خلال الاجتماعات المباشرة عند الحاجة، مع دعم مستمر طوال فترة تنفيذ المشروع."
+          a: "نعم، خدماتنا متاحة في جميع إمارات الدولة، ونقدمها عن بُعد لأن Raanzlr ليس لديها مكتب في الإمارات. ندير الاستكشاف والعروض العملية والدعم عبر الاتصال والمستندات المشتركة."
         },
         {
           q: "هل تدعم حلولكم العمل بعدة لغات؟",
@@ -516,7 +567,7 @@ export const MARKET_DETAILS = [
         },
         {
           q: "هل يمكن دمج الحلول مع الأنظمة الحالية؟",
-          a: "بالتأكيد، نحرص على تطوير حلول تتكامل مع أنظمة ERP وCRM وأدوات التشغيل والمنصات المختلفة المستخدمة داخل المؤسسة."
+          a: "نعم، حين توفر أنظمتك واجهة برمجية منشورة. نراجع توثيق كل نظام قبل الاتفاق على النطاق، ونخبرك بما يمكن ربطه وما لا يمكن."
         },
         {
           q: "كيف تبدأون تنفيذ المشروع؟",
@@ -524,7 +575,7 @@ export const MARKET_DETAILS = [
         },
         {
           q: "هل تراعي الحلول المتطلبات التنظيمية داخل الإمارات؟",
-          a: "نعم، نراعي أفضل الممارسات والمتطلبات التنظيمية ذات العلاقة عند تصميم الحلول، مع التركيز على حماية البيانات، وأمن المعلومات، وقابلية التوسع."
+          a: "تختلف المتطلبات بين البر الرئيسي ومركز دبي المالي العالمي وسوق أبوظبي العالمي وبقية المناطق الحرة. نحصر معك ما ينطبق على نشاطك في البداية ونصمم على أساسه، ثم يؤكد مستشارك القانوني التوافق. لا تقدم Raanzlr استشارات قانونية."
         },
         {
           q: "كم تستغرق مشاريع التطوير عادة؟",
@@ -549,7 +600,7 @@ export const MARKET_DETAILS = [
       metaDescription: "AI automation and custom software for Qatar businesses. Building intelligent systems for Doha's rapidly digitizing economy aligned with National Vision 2030.",
       keywords: "AI automation Qatar, software development Doha, business automation Qatar, AI solutions Doha, custom software Qatar, Qatar Vision 2030 technology",
       heroTitle: "AI Automation & Custom Software Development for Qatar",
-      heroDescription: "Qatar's National Vision 2030 has positioned the country as a leader in innovation and digital transformation. From the legacy of hosting the World Cup to government-led digitization initiatives, there's a clear momentum toward intelligent business systems. We work with Qatari enterprises, hospitality groups, educational institutions, and government entities to build AI and automation solutions that match the country's ambition for excellence.",
+      heroDescription: "Qatar's National Vision 2030 has positioned the country as a leader in innovation and digital transformation. From the legacy of hosting the World Cup to government-led digitization initiatives, there's a clear momentum toward intelligent business systems. Raanzlr builds AI and automation systems for companies, hospitality groups and educational institutions in Qatar, in Arabic and English. All work is delivered remotely.",
       whyTitle: "Why Qatar is the Right Market for Intelligent Automation",
       whyParagraphs: [
         "Qatar may be small in size, but its ambitions are global. The country's focus on knowledge economy, education excellence, and world-class services creates unique opportunities for technology that enhances human capabilities rather than just replacing them.",
@@ -557,10 +608,10 @@ export const MARKET_DETAILS = [
         "Our approach recognizes Qatar's distinct business culture: quality matters more than speed, relationships drive decisions, and solutions must work seamlessly in both Arabic and English. We build systems that respect these values while delivering measurable improvements in efficiency and customer experience."
       ],
       keyAdvantages: [
-        "Understanding of Qatar's business culture and decision-making style",
+        "A clear review step before each stage, so every decision is documented",
         "Designed with hospitality, education, and professional services sectors in mind",
         "Bilingual AI systems designed for Qatar's international environment",
-        "Doha timezone support and local market knowledge",
+        "Calls scheduled during Doha business hours",
         "Integration with regional and international platforms",
         "Quality-focused engineering that matches Qatar's standards"
       ],
@@ -631,12 +682,12 @@ export const MARKET_DETAILS = [
           description: "No-shows waste clinical capacity. An automated reminder sequence over SMS and WhatsApp, in Arabic and English, can confirm or release each appointment ahead of time."
         }
       ],
-      whyRaanzlrTitle: "Why Qatari Organizations Choose Raanzlr",
+      whyRaanzlrTitle: "What Raanzlr Offers Organizations in Qatar",
       whyRaanzlr: [
         "We respect Qatar's emphasis on quality and thoroughness",
         "Bilingual engineering that works naturally in Arabic and English",
         "Designed with Qatar's professional services and hospitality sectors in mind",
-        "Understanding of both private sector and government requirements",
+        "Written scope and price before any work starts",
         "Long-term partnership approach, not transactional project work",
         "Doha timezone availability for meetings and support"
       ],
@@ -644,15 +695,15 @@ export const MARKET_DETAILS = [
       faqs: [
         {
           q: "Do you work with organizations in Doha and Qatar?",
-          a: "Yes, we work with Qatari companies, educational institutions, and government entities. We operate remotely but visit when needed for discovery, presentations, or training. We're available during Doha business hours."
+          a: "Yes. The service is available to organizations across Qatar and is delivered remotely. Raanzlr has no office in Qatar; discovery, demos, training and support run through calls during Doha business hours."
         },
         {
           q: "Can you build systems for both Arabic and English users?",
-          a: "Absolutely. All our solutions support Arabic (with proper RTL) and English. We design interfaces and workflows that work naturally in both languages based on user preference."
+          a: "Yes. Interfaces and workflows can be built in Arabic, with full right-to-left support, and in English, and each user picks the language they prefer."
         },
         {
-          q: "Do you understand Qatar's business culture?",
-          a: "Yes, we've worked with Qatari organizations and understand the importance of relationships, quality, and thorough decision-making. We adapt our approach to match your organization's culture and pace."
+          q: "How do you work with an organization in Qatar?",
+          a: "We agree on one contact on your side and a review step at the end of each stage. Nothing moves to the next stage until your team has seen it working and approved it, so larger organizations have time for their internal approvals."
         },
         {
           q: "What's your approach to project timelines in Qatar?",
@@ -660,7 +711,7 @@ export const MARKET_DETAILS = [
         },
         {
           q: "Can you integrate with our existing systems?",
-          a: "Yes, we specialize in integration. Whether you're using international platforms like SAP or Oracle, regional systems, or custom software—we can connect them."
+          a: "Usually, when the system exposes a documented API. That covers many international platforms, and older or custom systems are checked one by one. We confirm what can be connected before agreeing on the scope."
         },
         {
           q: "How do we start?",
@@ -682,7 +733,7 @@ export const MARKET_DETAILS = [
       whyParagraphs: [
         "تشهد قطر تطوراً متسارعاً في مجال التحول الرقمي، مدفوعاً برؤية قطر الوطنية 2030 والاستثمارات المستمرة في التكنولوجيا والابتكار. وتسعى المؤسسات اليوم إلى رفع كفاءة العمليات، وتحسين جودة الخدمات، والاستفادة من البيانات في اتخاذ القرارات بصورة أكثر دقة.",
         "تواجه الشركات تحديات متزايدة مع توسع الأعمال، وتعدد الأنظمة، وارتفاع توقعات العملاء، مما يجعل الأتمتة والذكاء الاصطناعي من أهم الأدوات التي تساعد على تحسين الإنتاجية وتقليل الوقت المستغرق في المهام التشغيلية.",
-        "نعمل مع المؤسسات القطرية على تطوير حلول عملية تتكامل مع الأنظمة الحالية، وتدعم اللغة العربية والإنجليزية، وتوفر بنية تقنية مرنة قابلة للتوسع بما يتناسب مع نمو الأعمال."
+        "نبني للمؤسسات في قطر أنظمة تعمل بالعربية والإنجليزية وترتبط بما تستخدمه اليوم. ننفذ العمل كله عن بُعد وعلى مراحل، ويراجع فريقك كل مرحلة قبل الانتقال إلى التالية."
       ],
       keyAdvantages: [
         "حلول ذكاء اصطناعي تدعم العربية والإنجليزية بصورة متكاملة",
@@ -759,24 +810,24 @@ export const MARKET_DETAILS = [
           description: "تطوير أنظمة لحجز المواعيد وإرسال التذكيرات الآلية وتقليل حالات عدم الحضور، بما يحسن استغلال الموارد ويرفع جودة الخدمة."
         }
       ],
-      whyRaanzlrTitle: "لماذا تختار المؤسسات القطرية Raanzlr؟",
+      whyRaanzlrTitle: "ماذا تقدّم Raanzlr للمؤسسات في قطر؟",
       whyRaanzlr: [
-        "فهم لطبيعة بيئة الأعمال واحتياجات المؤسسات في قطر",
+        "مراجعة واعتماد من فريقك في نهاية كل مرحلة",
         "تطوير حلول ذكاء اصطناعي وبرمجيات مخصصة",
         "دعم كامل للغة العربية والإنجليزية في جميع الأنظمة",
         "تكامل مرن مع الأنظمة والمنصات الحالية",
-        "التزام بأعلى معايير الجودة وأمن البيانات",
+        "نطاق عمل وسعر مكتوبان قبل بدء التنفيذ",
         "شريك تقني يرافقك في جميع مراحل التطوير والنمو"
       ],
       faqTitle: "الأسئلة الشائعة",
       faqs: [
         {
           q: "هل تقدمون خدماتكم للمؤسسات في جميع أنحاء قطر؟",
-          a: "نعم، نقدم خدماتنا للشركات والمؤسسات في مختلف أنحاء دولة قطر، سواء عن بُعد أو من خلال الاجتماعات المباشرة عند الحاجة، مع دعم مستمر خلال جميع مراحل المشروع."
+          a: "نعم، خدماتنا متاحة للمؤسسات في مختلف أنحاء قطر، ونقدمها عن بُعد لأن Raanzlr ليس لديها مكتب هناك. ندير الاستكشاف والعروض العملية والتدريب والدعم عبر الاتصال ضمن ساعات العمل في الدوحة."
         },
         {
           q: "هل تدعم الحلول اللغة العربية والإنجليزية؟",
-          a: "بالتأكيد، جميع حلولنا مصممة لتوفير تجربة استخدام متكاملة باللغتين العربية والإنجليزية، مع إمكانية إضافة لغات أخرى حسب احتياجات المشروع."
+          a: "نعم. نبني الواجهات بالعربية والإنجليزية، ويختار كل مستخدم اللغة التي يفضلها. ويمكن إضافة لغات أخرى حسب المشروع."
         },
         {
           q: "هل يمكن دمج الحلول مع الأنظمة الحالية؟",
@@ -813,7 +864,7 @@ export const MARKET_DETAILS = [
       metaDescription: "AI automation and custom software development for Kuwaiti businesses. Arabic-first agents, workflow automation and platforms, delivered remotely.",
       keywords: "AI automation Kuwait, software development Kuwait City, business automation Kuwait, AI solutions KW, custom software Kuwait",
       heroTitle: "AI Automation & Custom Software Development for Kuwait",
-      heroDescription: "Kuwait's financial services sector, trading companies, and growing tech ecosystem present unique opportunities for intelligent automation. Companies across Kuwait City and beyond are looking for ways to digitize operations, reduce manual work, and compete regionally. We help Kuwaiti businesses build AI-powered systems that streamline workflows, automate customer engagement, and deliver operational intelligence.",
+      heroDescription: "Kuwait's financial services sector, trading companies, and growing tech ecosystem present unique opportunities for intelligent automation. Companies across Kuwait City and beyond are looking for ways to digitize operations, reduce manual work, and compete regionally. Raanzlr builds AI-powered systems for Kuwaiti businesses that take over repetitive steps, answer customers in Arabic and English, and show management the current figures. All work is delivered remotely.",
       whyTitle: "Why Kuwaiti Companies Are Exploring AI & Automation",
       whyParagraphs: [
         "Kuwait has a mature business environment with established enterprises in finance, logistics, retail, and professional services. Many of these companies rely on processes that were efficient a decade ago but struggle to scale today—manual approvals, spreadsheet-based reporting, and fragmented communication across teams.",
@@ -822,7 +873,7 @@ export const MARKET_DETAILS = [
       ],
       keyAdvantages: [
         "Arabic and English bilingual AI systems",
-        "Understanding of Kuwaiti business culture and decision-making",
+        "Written scope and price before any work starts",
         "Kuwait City timezone support for meetings and communication",
         "Designed with GCC regulatory environments in mind",
         "Integration with local and international platforms"
@@ -895,9 +946,9 @@ export const MARKET_DETAILS = [
           description: "Imagine a professional services firm spending hours weekly on invoice creation and approval routing. An automated system could generate invoices based on completed work, route them through the approval chain automatically, and send them to clients—with minimal manual intervention."
         }
       ],
-      whyRaanzlrTitle: "Why Kuwaiti Companies Choose Raanzlr",
+      whyRaanzlrTitle: "What Raanzlr Offers Kuwaiti Businesses",
       whyRaanzlr: [
-        "We understand Kuwaiti business culture and the importance of relationships",
+        "One direct contact from the first call to support after launch",
         "Bilingual engineering—systems that work naturally in Arabic and English",
         "Built around GCC markets and regional business practices",
         "Kuwait City timezone availability for calls and ongoing support",
@@ -908,15 +959,15 @@ export const MARKET_DETAILS = [
       faqs: [
         {
           q: "Do you work with companies in Kuwait remotely?",
-          a: "Yes, we work entirely remotely with Kuwaiti businesses through video calls, screen shares, and collaborative tools. We're available during Kuwait City business hours for meetings and support, and can visit in person for key milestones when needed."
+          a: "Yes, and only remotely. Raanzlr has no office in Kuwait. Meetings, demos and support run through video calls and shared documents during Kuwait City business hours."
         },
         {
           q: "Can your AI systems work in Arabic and English?",
-          a: "Absolutely. All our solutions support Arabic (with proper right-to-left design) and English. Whether it's a chatbot, dashboard interface, or automated workflow, we build for bilingual operation from the start."
+          a: "Yes. Systems can be built in Arabic, with proper right-to-left design, and in English. Whether it's a chatbot, dashboard interface, or automated workflow, we build for bilingual operation from the start."
         },
         {
           q: "Do you integrate with local Kuwaiti systems?",
-          a: "Yes, we can integrate with Kuwaiti banking APIs, local payment processors, and regional platforms. If you use a specific Kuwaiti system, we can usually connect it with your other tools."
+          a: "We integrate through published APIs. If your bank, payment provider or business system offers one, we read its documentation first and tell you what can be connected before agreeing on the scope."
         },
         {
           q: "What's the first step to get started?",
@@ -1024,24 +1075,24 @@ export const MARKET_DETAILS = [
           description: "رقمنة عمليات إنشاء الفواتير، وسير الموافقات، والتقارير الدورية، والإشعارات الداخلية لتقليل الوقت والجهد وتحسين كفاءة التشغيل."
         }
       ],
-      whyRaanzlrTitle: "لماذا تختار الشركات الكويتية Raanzlr؟",
+      whyRaanzlrTitle: "ماذا تقدّم Raanzlr للشركات الكويتية؟",
       whyRaanzlr: [
-        "فهم لطبيعة السوق الكويتي واحتياجات المؤسسات المحلية",
-        "خبرة في تطوير حلول الذكاء الاصطناعي والبرمجيات المخصصة",
+        "جهة تواصل واحدة من أول مكالمة وحتى الدعم بعد الإطلاق",
+        "تطوير حلول ذكاء اصطناعي وبرمجيات مخصصة",
         "دعم كامل للغة العربية والإنجليزية في جميع الأنظمة",
         "تكامل مرن مع الأنظمة والمنصات المستخدمة داخل المؤسسة",
-        "التزام بأعلى معايير الجودة وأمن البيانات",
+        "نطاق عمل وسعر مكتوبان قبل بدء التنفيذ",
         "شريك تقني يدعمك في جميع مراحل التطوير والنمو"
       ],
       faqTitle: "الأسئلة الشائعة",
       faqs: [
         {
           q: "هل تقدمون خدماتكم للشركات في جميع أنحاء الكويت؟",
-          a: "نعم، نقدم خدماتنا للشركات في مختلف مناطق الكويت، سواء عن بُعد أو من خلال الاجتماعات المباشرة عند الحاجة، مع توفير الدعم الفني طوال مراحل تنفيذ المشروع."
+          a: "نعم، خدماتنا متاحة للشركات في مختلف مناطق الكويت، ونقدمها عن بُعد لأن Raanzlr ليس لديها مكتب هناك. ندير الاجتماعات والعروض العملية والدعم عبر الاتصال ضمن ساعات العمل في الكويت."
         },
         {
           q: "هل تدعم حلولكم اللغة العربية والإنجليزية؟",
-          a: "بالتأكيد، جميع الحلول التي نقدمها تدعم اللغتين العربية والإنجليزية بشكل كامل، سواء في واجهات الاستخدام أو التقارير أو وكلاء الذكاء الاصطناعي."
+          a: "نعم. نبني الواجهات والتقارير ووكلاء الذكاء الاصطناعي بالعربية والإنجليزية."
         },
         {
           q: "هل يمكن دمج الحلول مع الأنظمة الحالية؟",
@@ -1086,7 +1137,7 @@ export const MARKET_DETAILS = [
       industries: ["Financial Services & Fintech", "ICT & Digital Services", "Logistics & Trade", "Manufacturing", "Professional Services", "Retail & E-commerce", "Healthcare", "Tourism & Hospitality"],
       useCasesTitle: "Practical Use Cases for Bahrain Teams", useCasesIntro: "Examples of how connected systems can support day-to-day operations:",
       useCases: [{ title: "Client Onboarding Workflows", description: "Collect requested information through a structured portal, route it to the right reviewer, and keep the client informed of the next step." }, { title: "Service Request Triage", description: "Classify incoming email, web, and messaging requests, create a case, and assign it using agreed service rules." }, { title: "Management Reporting", description: "Replace manual report assembly with dashboards that draw from approved operational sources on a defined schedule." }, { title: "Sales Pipeline Coordination", description: "Connect lead forms, CRM records, task assignment, and follow-up reminders so opportunities do not disappear between teams." }, { title: "Document Approval Flows", description: "Route contracts, purchase requests, or internal forms to the appropriate approvers with status visibility and records." }, { title: "Knowledge Assistants", description: "Give staff a controlled way to find answers in approved policies and internal guidance, with escalation when an answer is uncertain." }],
-      whyRaanzlrTitle: "Why Bahrain Teams Choose Raanzlr", whyRaanzlr: ["Arabic and English delivery from discovery through launch", "Systems designed around real operating workflows", "Incremental delivery that reduces implementation risk", "Integration expertise across modern business tools", "Clear documentation and handover for internal teams", "A practical partnership focused on useful outcomes"],
+      whyRaanzlrTitle: "What Raanzlr Offers Teams in Bahrain", whyRaanzlr: ["Arabic and English delivery from discovery through launch", "Systems designed around real operating workflows", "Incremental delivery that reduces implementation risk", "Integrations across modern business tools", "Clear documentation and handover for internal teams", "A practical partnership focused on useful outcomes"],
       faqTitle: "Common Questions About AI Automation in Bahrain",
       faqs: [{ q: "Do you work with teams in Bahrain remotely?", a: "Yes. We run discovery, design, delivery, and support remotely, with structured workshops and regular checkpoints suited to Bahrain business hours." }, { q: "Can you build Arabic and English interfaces?", a: "Yes. We plan language, right-to-left layouts, content, and user journeys from the start rather than treating Arabic as a late translation." }, { q: "Can you connect our current systems?", a: "Often, yes. We first review the available APIs, data ownership, and operational constraints, then recommend the safest integration approach." }, { q: "Do you provide legal or regulatory advice?", a: "No. We can design around requirements supplied by your legal, compliance, and security teams, who remain the right advisers for those decisions." }, { q: "How do you start a project?", a: "We begin with a focused discovery session to understand the process, users, data, and success criteria before proposing scope and phases." }, { q: "Can we begin with one workflow?", a: "Yes. A focused workflow or dashboard is often the best way to validate value before extending the platform." }],
       ctaTitle: "Build More Connected Operations in Bahrain", ctaDescription: "Talk with Raanzlr about a practical AI, automation, or software initiative shaped around your Bahrain team's real work."
@@ -1105,7 +1156,7 @@ export const MARKET_DETAILS = [
       industriesTitle: "القطاعات التي نخدمها في البحرين", industries: ["الخدمات المالية والتقنية المالية", "تقنية المعلومات والخدمات الرقمية", "اللوجستيات والتجارة", "التصنيع", "الخدمات المهنية", "التجزئة والتجارة الإلكترونية", "الرعاية الصحية", "السياحة والضيافة"],
       useCasesTitle: "كيف يمكن للأتمتة أن تدعم الشركات في البحرين؟", useCasesIntro: "",
       useCases: [{ title: "تنظيم إجراءات استقبال العملاء", description: "استقبال البيانات من نموذج أو بريد إلكتروني أو قناة تواصل، ثم توجيهها تلقائياً إلى الفريق المختص مع متابعة حالة الطلب حتى اكتماله." }, { title: "إدارة طلبات الدعم", description: "تجميع الطلبات الواردة من مختلف القنوات، وتصنيفها، وتوزيعها على الموظفين المناسبين وفق قواعد عمل واضحة." }, { title: "التقارير الإدارية", description: "جمع البيانات من الأنظمة المختلفة وإعداد لوحات معلومات مباشرة بدلاً من الاعتماد على التقارير اليدوية المتكررة." }, { title: "متابعة دورة المبيعات", description: "ربط نماذج الموقع، وأنظمة CRM، ورسائل المتابعة، وتوزيع العملاء المحتملين لضمان عدم فقدان أي فرصة." }, { title: "أتمتة الموافقات", description: "إدارة مسارات اعتماد العقود أو طلبات الشراء أو النماذج الداخلية مع تسجيل جميع الإجراءات وإشعار الأطراف المعنية." }, { title: "مساعد معرفة داخلي", description: "توفير مساعد ذكي يساعد الموظفين على الوصول بسرعة إلى السياسات والإجراءات والوثائق الداخلية مع تحويل الحالات غير الواضحة إلى المختصين." }],
-      whyRaanzlrTitle: "لماذا تختار الشركات في البحرين Raanzlr؟", whyRaanzlr: ["حلول تُصمم بما يتوافق مع طريقة عمل فريقك", "تطوير يدعم العربية والإنجليزية منذ البداية", "تنفيذ تدريجي يقلل أثر التغيير على العمليات", "ربط الأنظمة الحديثة بالأنظمة القائمة", "توثيق واضح يسهل تسليم المشروع وتشغيله", "شراكة تركز على تحسين العمليات وتحقيق نتائج قابلة للقياس"],
+      whyRaanzlrTitle: "ماذا تقدّم Raanzlr للشركات في البحرين؟", whyRaanzlr: ["حلول تُصمم بما يتوافق مع طريقة عمل فريقك", "تطوير يدعم العربية والإنجليزية منذ البداية", "تنفيذ تدريجي يقلل أثر التغيير على العمليات", "ربط الأنظمة الحديثة بالأنظمة القائمة", "توثيق واضح يسهل تسليم المشروع وتشغيله", "شراكة تركز على تحسين العمليات وتحقيق نتائج قابلة للقياس"],
       faqTitle: "الأسئلة الشائعة",
       faqs: [{ q: "هل يمكن تنفيذ المشاريع بالكامل عن بُعد؟", a: "نعم. ندير جميع مراحل المشروع، من جلسات الاستكشاف وحتى الإطلاق والدعم، عبر اجتماعات منظمة وأدوات تعاون تتيح التواصل المستمر مع فريقك." }, { q: "هل تدعم حلولكم العربية والإنجليزية؟", a: "نعم. نصمم الواجهات وتجربة الاستخدام لتعمل باللغتين بصورة طبيعية، مع مراعاة اتجاه الكتابة وتجربة المستخدم منذ بداية المشروع." }, { q: "هل يمكن ربط الأنظمة الحالية؟", a: "في معظم الحالات نعم. نبدأ بمراجعة الأنظمة المستخدمة وطرق تبادل البيانات بينها، ثم نقترح أسلوب التكامل الأنسب بما يتوافق مع احتياجات العمل." }, { q: "هل تقدمون استشارات قانونية أو تنظيمية؟", a: "لا. نحن مسؤولون عن تصميم وتنفيذ الحلول التقنية، بينما تعتمد المتطلبات القانونية والتنظيمية على الجهات المختصة داخل مؤسستكم أو مستشاريكم القانونيين." }, { q: "كيف تبدأ المشاريع؟", a: "تبدأ بجلسة استكشاف لفهم أهداف المشروع، والإجراءات الحالية، والتحديات التي تواجه الفريق، ثم نقدم تصوراً واضحاً للنطاق، وخطة التنفيذ، والجدول الزمني." }, { q: "هل يمكن البدء بمشروع صغير ثم التوسع لاحقاً؟", a: "بالتأكيد. يفضل كثير من عملائنا البدء بأتمتة إجراء واحد أو تطوير نظام محدد، ثم التوسع تدريجياً بعد التأكد من تحقيق النتائج المرجوة." }],
       ctaTitle: "هل ترغب في تطوير عمليات شركتك في البحرين؟", ctaDescription: "إذا كنت تبحث عن طريقة أكثر كفاءة لإدارة العمليات، أو ربط الأنظمة، أو الاستفادة من الذكاء الاصطناعي في أعمالك، يسعدنا مناقشة احتياجاتك واقتراح الحل الأنسب لفريقك."
@@ -1123,8 +1174,8 @@ export const MARKET_DETAILS = [
       services: [{ title: "Operational Automation", description: "Automate requests, approvals, notifications, and recurring updates across operational teams." }, { title: "Custom Platforms", description: "Create tailored portals and applications for customers, partners, field teams, or internal operations." }, { title: "AI Service Assistants", description: "Deploy assistants that handle routine enquiries and direct people to the appropriate team or next step." }, { title: "Logistics & Workflow Systems", description: "Coordinate tasks, documents, statuses, and handoffs across supply and service operations." }, { title: "Dashboards & Data Products", description: "Turn approved data into useful operational views without relying on manual report consolidation." }, { title: "API & System Integration", description: "Connect core business applications so information moves with the work." }],
       industriesTitle: "Industries We Serve in Oman", industries: ["Logistics & Transportation", "Manufacturing", "Tourism & Hospitality", "ICT & Digital Services", "Renewable Energy", "Healthcare", "Education & Training", "Professional Services"],
       useCasesTitle: "Use Cases for Omani Organisations", useCasesIntro: "Practical starting points for improving everyday operations:", useCases: [{ title: "Service Operations Portal", description: "Give customers and internal teams one place to submit requests, follow progress, and receive updates." }, { title: "Multi-site Task Coordination", description: "Assign tasks across sites, track completion, and surface exceptions for the teams responsible." }, { title: "Supplier Document Workflows", description: "Standardise the intake, review, and approval of supplier documents with clear ownership and status." }, { title: "Visitor and Booking Management", description: "Coordinate enquiries, bookings, confirmations, and follow-up for tourism or service operations." }, { title: "Operational Performance Dashboard", description: "Combine selected data from existing systems into a shared view of agreed operating measures." }, { title: "Internal Knowledge Assistant", description: "Help staff locate approved procedures and service information while preserving review and escalation paths." }],
-      whyRaanzlrTitle: "Why Omani Teams Choose Raanzlr", whyRaanzlr: ["Arabic-first product thinking with professional English delivery", "Systems that account for real handoffs and teams", "Modular work that can grow with priorities", "Integration before unnecessary replacement", "Practical documentation and training support", "A delivery approach focused on usability"], faqTitle: "Common Questions About AI Automation in Oman",
-      faqs: [{ q: "Do you serve organisations across Oman?", a: "Yes. We work remotely with teams in Muscat and across Oman through workshops, shared planning, and regular delivery reviews." }, { q: "Can a solution support Arabic and English?", a: "Yes. We build bilingual experiences with suitable right-to-left behaviour, content, and interface design." }, { q: "Can you work with our existing ERP or CRM?", a: "We assess the systems, available interfaces, and data requirements first, then design an integration plan suited to the project." }, { q: "Do you build for industrial and logistics teams?", a: "Yes. We can build operational workflows, portals, dashboards, and integrations for the processes your teams define." }, { q: "What happens during discovery?", a: "We document the current process, users, data sources, constraints, and priorities, then propose a focused delivery path." }, { q: "Can implementation be phased?", a: "Yes. Phased delivery lets you validate a useful capability with users before extending it to further processes." }], ctaTitle: "Move Oman Operations Forward with Practical Technology", ctaDescription: "Explore an AI, automation, or custom software initiative that gives your Omani team clearer, more connected ways to work."
+      whyRaanzlrTitle: "What Raanzlr Offers Teams in Oman", whyRaanzlr: ["Arabic-first product thinking with professional English delivery", "Systems that account for real handoffs and teams", "Modular work that can grow with priorities", "Integration before unnecessary replacement", "Practical documentation and training support", "A delivery approach focused on usability"], faqTitle: "Common Questions About AI Automation in Oman",
+      faqs: [{ q: "Do you serve organisations across Oman?", a: "Yes. The service is available in Muscat and across Oman, delivered remotely through workshops, shared planning, and regular delivery reviews." }, { q: "Can a solution support Arabic and English?", a: "Yes. We build bilingual experiences with suitable right-to-left behaviour, content, and interface design." }, { q: "Can you work with our existing ERP or CRM?", a: "We assess the systems, available interfaces, and data requirements first, then design an integration plan suited to the project." }, { q: "Do you build for industrial and logistics teams?", a: "Yes. We can build operational workflows, portals, dashboards, and integrations for the processes your teams define." }, { q: "What happens during discovery?", a: "We document the current process, users, data sources, constraints, and priorities, then propose a focused delivery path." }, { q: "Can implementation be phased?", a: "Yes. Phased delivery lets you validate a useful capability with users before extending it to further processes." }], ctaTitle: "Move Oman Operations Forward with Practical Technology", ctaDescription: "Explore an AI, automation, or custom software initiative that gives your Omani team clearer, more connected ways to work."
     },
     ar: {
       name: "عُمان", region: "دول الخليج", cities: "مسقط • صحار • صلالة • الدقم", metaDescription: "حلول ذكاء اصطناعي وتطوير برمجيات للشركات في عُمان. نساعد المؤسسات على ربط الأنظمة، أتمتة العمليات، وبناء أدوات تدعم الكفاءة التشغيلية.", keywords: "أتمتة ذكاء اصطناعي عُمان، تطوير برمجيات مسقط، تكامل أنظمة عُمان، حلول تقنية للشركات العُمانية",
@@ -1134,7 +1185,7 @@ export const MARKET_DETAILS = [
       services: [{ title: "أتمتة العمليات", description: "أتمتة الطلبات، والموافقات، والإشعارات، والإجراءات المتكررة بين الأقسام بما يقلل الوقت المستغرق في الأعمال اليومية." }, { title: "تطوير البرمجيات المخصصة", description: "بناء منصات داخلية، وبوابات للعملاء والشركاء، وتطبيقات مصممة وفق احتياجات المؤسسة وطبيعة أعمالها." }, { title: "مساعدو الذكاء الاصطناعي", description: "مساعدون ذكيون للإجابة عن الاستفسارات المتكررة، وتوجيه المستخدمين، وتحويل الحالات التي تحتاج إلى تدخل بشري." }, { title: "أنظمة إدارة العمليات", description: "تنظيم المهام، والمستندات، وسير العمل بين الفرق المختلفة بما يضمن وضوح المسؤوليات ومتابعة التنفيذ." }, { title: "لوحات البيانات", description: "تجميع البيانات من مصادر متعددة في لوحة معلومات واحدة تساعد الإدارة على متابعة الأداء واتخاذ القرارات بسرعة." }, { title: "تكامل الأنظمة", description: "ربط أنظمة الأعمال المختلفة عبر واجهات برمجة التطبيقات (APIs) لضمان انتقال البيانات بسلاسة بين التطبيقات." }],
       industriesTitle: "القطاعات التي نخدمها في عُمان", industries: ["اللوجستيات والنقل", "التصنيع", "السياحة والضيافة", "تقنية المعلومات والخدمات الرقمية", "الطاقة المتجددة", "الرعاية الصحية", "التعليم والتدريب", "الخدمات المهنية"],
       useCasesTitle: "كيف يمكن للأتمتة أن تدعم المؤسسات في عُمان؟", useCasesIntro: "", useCases: [{ title: "بوابة موحدة للخدمات", description: "توفير منصة واحدة يستقبل من خلالها العملاء أو الفرق الداخلية الطلبات، مع إمكانية متابعة حالة كل طلب حتى اكتماله." }, { title: "تنسيق العمل بين المواقع", description: "إدارة توزيع المهام بين الفروع أو المواقع المختلفة، ومتابعة التنفيذ، وإبراز الحالات التي تحتاج إلى تدخل سريع." }, { title: "إدارة مستندات الموردين", description: "تنظيم استقبال مستندات الموردين، ومراجعتها، واعتمادها، مع تتبع واضح لجميع مراحل العمل." }, { title: "إدارة الحجوزات والخدمات", description: "تنظيم طلبات الحجز والاستفسارات ورسائل المتابعة للقطاعات التي تعتمد على تقديم الخدمات أو استقبال العملاء." }, { title: "لوحة معلومات تشغيلية", description: "جمع البيانات من الأنظمة المختلفة في لوحة موحدة تعرض مؤشرات الأداء بصورة مباشرة وموثوقة." }, { title: "مساعد معرفة داخلي", description: "تمكين الموظفين من الوصول بسرعة إلى السياسات والإجراءات والوثائق الداخلية مع إمكانية تحويل الحالات غير الواضحة إلى المختصين." }],
-      whyRaanzlrTitle: "لماذا تختار المؤسسات في عُمان Raanzlr؟", whyRaanzlr: ["حلول تُبنى بما يتوافق مع طريقة عمل المؤسسة", "دعم كامل للعربية والإنجليزية في الواجهات وتجربة الاستخدام", "تنفيذ تدريجي يقلل أثر التغيير على فرق العمل", "تكامل الأنظمة والمنصات المختلفة", "توثيق واضح يسهل تشغيل النظام وتطويره مستقبلاً", "تركيز على بناء حلول عملية قابلة للتوسع"], faqTitle: "الأسئلة الشائعة",
+      whyRaanzlrTitle: "ماذا تقدّم Raanzlr للمؤسسات في عُمان؟", whyRaanzlr: ["حلول تُبنى بما يتوافق مع طريقة عمل المؤسسة", "دعم كامل للعربية والإنجليزية في الواجهات وتجربة الاستخدام", "تنفيذ تدريجي يقلل أثر التغيير على فرق العمل", "تكامل الأنظمة والمنصات المختلفة", "توثيق واضح يسهل تشغيل النظام وتطويره مستقبلاً", "تركيز على بناء حلول عملية قابلة للتوسع"], faqTitle: "الأسئلة الشائعة",
       faqs: [{ q: "هل تعملون مع مؤسسات في مختلف مناطق عُمان؟", a: "نعم. ندير جميع مراحل المشروع عن بُعد من خلال ورش عمل واجتماعات دورية وأدوات تعاون تتيح تنفيذ المشاريع بكفاءة أينما كان فريقك." }, { q: "هل تدعم حلولكم العربية والإنجليزية؟", a: "نعم. نصمم الواجهات وتجربة الاستخدام لتعمل باللغتين بصورة طبيعية، مع مراعاة اتجاه الكتابة وتجربة المستخدم منذ بداية المشروع." }, { q: "هل يمكن ربط الحلول بالأنظمة الحالية؟", a: "في معظم الحالات نعم. نراجع الأنظمة المستخدمة وطرق تبادل البيانات بينها، ثم نقترح أسلوب التكامل الذي يحقق أفضل نتيجة للمشروع." }, { q: "هل تطورون حلولاً لقطاعات مثل الصناعة أو اللوجستيات؟", a: "نعم. يمكن تصميم أنظمة ولوحات معلومات وتكاملات وأتمتة تتوافق مع الإجراءات والمتطلبات الخاصة بكل مؤسسة." }, { q: "ماذا تتضمن مرحلة الاستكشاف؟", a: "تشمل فهم سير العمل الحالي، والأنظمة المستخدمة، ومصادر البيانات، والتحديات، ثم إعداد تصور واضح لنطاق المشروع وخطة التنفيذ." }, { q: "هل يمكن تنفيذ المشروع على مراحل؟", a: "بالتأكيد. نوصي غالباً بالبدء بجزء محدد يحقق قيمة مباشرة، ثم التوسع تدريجياً وفق احتياجات المؤسسة ونتائج المرحلة الأولى." }], ctaTitle: "طوّر عمليات مؤسستك في عُمان", ctaDescription: "إذا كنت تبحث عن طريقة أكثر كفاءة لإدارة العمليات، أو ربط الأنظمة، أو الاستفادة من الذكاء الاصطناعي في أعمالك، يسعدنا مناقشة احتياجاتك واقتراح الحل الأنسب لفريقك."
     }
   },
@@ -1146,14 +1197,14 @@ export const MARKET_DETAILS = [
       name: "Syria", region: "Levant", cities: "Damascus, Aleppo, Homs, and distributed teams", metaDescription: "AI automation and custom software development for organisations operating in Syria. Arabic-first systems built for constrained infrastructure.", keywords: "software development Syria, AI automation Syria, Syrian business operations, Arabic software teams, operational transformation Syria", heroTitle: "Practical Digital Systems for Syrian Organisations and Teams", heroDescription: "Syria's operating environment calls for careful, adaptable technology work. Raanzlr supports organisations, distributed teams, and diaspora-led initiatives with software and automation that strengthen continuity, organise work, and improve access to reliable operational information.",
       whyTitle: "Technology for Continuity, Coordination, and Practical Progress", whyParagraphs: ["Syria has experienced profound disruption to infrastructure, services, institutions, and livelihoods. Useful digital work must start with the realities of teams and communities, not assumptions about a uniform market or operating environment.", "Organisations may need to coordinate distributed staff, maintain service records, manage requests, or preserve institutional knowledge despite changing conditions. Focused systems can make responsibilities and information clearer while retaining human judgement.", "We begin by understanding users, access constraints, data sensitivity, and the operating process. We do not make claims about legal, financial, security, or regulatory outcomes; those require appropriate local and specialist advice."], keyAdvantages: ["Arabic-native user experiences", "Workflows for distributed teams", "Modular systems that can evolve", "Clear data ownership and access design", "Human review in sensitive processes"], servicesTitle: "Services for Syrian Organisations and Teams",
       services: [{ title: "Operational Workflow Design", description: "Document and improve how requests, cases, tasks, and approvals move through a team." }, { title: "Custom Internal Tools", description: "Build focused systems for programmes, operations, records, and team coordination." }, { title: "Knowledge & Document Systems", description: "Organise approved guidance and documents so teams can find, update, and review information." }, { title: "Service Request Portals", description: "Create structured intake and follow-up experiences for users, partners, or internal departments." }, { title: "Reporting Dashboards", description: "Provide a clear view of selected operational data with appropriate roles and review steps." }, { title: "Automation & Integrations", description: "Reduce repetitive handoffs between approved tools while retaining visibility and human control." }], industriesTitle: "Organisations and Sectors We Support", industries: ["Civil Society Organisations", "Education & Training", "Healthcare Service Operations", "Professional Services", "Humanitarian and Development Programmes", "Social Enterprises", "Distributed Business Teams", "Diaspora-led Initiatives"],
-      useCasesTitle: "Practical Use Cases for Syrian Contexts", useCasesIntro: "These examples focus on operational support rather than promises about external conditions:", useCases: [{ title: "Distributed Team Coordination", description: "Create a shared task and update space so teams across locations can see ownership, progress, and open issues." }, { title: "Programme Case Management", description: "Structure intake, status tracking, notes, and review for programme or service cases according to your operating policy." }, { title: "Training Operations", description: "Manage participant records, schedules, learning materials, and follow-up in one controlled workflow." }, { title: "Document and Policy Library", description: "Give authorised staff a current source for approved procedures, templates, and versioned documents." }, { title: "Partner Request Management", description: "Capture partner requests consistently, route them to the right owner, and maintain a transparent response history." }, { title: "Operational Reporting", description: "Bring selected data into simple dashboards that help leadership identify workload, bottlenecks, and follow-up needs." }], whyRaanzlrTitle: "Why Teams Choose Raanzlr for Practical Transformation", whyRaanzlr: ["Arabic-first product and content design", "Careful treatment of data sensitivity and access", "Small, useful releases over speculative programmes", "Systems that support people rather than replace judgement", "Clear documentation for continuity", "Collaboration suited to distributed stakeholders"], faqTitle: "Common Questions About AI & Software Work in Syrian Contexts",
+      useCasesTitle: "Practical Use Cases for Syrian Contexts", useCasesIntro: "These examples focus on operational support rather than promises about external conditions:", useCases: [{ title: "Distributed Team Coordination", description: "Create a shared task and update space so teams across locations can see ownership, progress, and open issues." }, { title: "Programme Case Management", description: "Structure intake, status tracking, notes, and review for programme or service cases according to your operating policy." }, { title: "Training Operations", description: "Manage participant records, schedules, learning materials, and follow-up in one controlled workflow." }, { title: "Document and Policy Library", description: "Give authorised staff a current source for approved procedures, templates, and versioned documents." }, { title: "Partner Request Management", description: "Capture partner requests consistently, route them to the right owner, and maintain a transparent response history." }, { title: "Operational Reporting", description: "Bring selected data into simple dashboards that help leadership identify workload, bottlenecks, and follow-up needs." }], whyRaanzlrTitle: "What Raanzlr Offers for Practical Transformation", whyRaanzlr: ["Arabic-first product and content design", "Careful treatment of data sensitivity and access", "Small, useful releases over speculative programmes", "Systems that support people rather than replace judgement", "Clear documentation for continuity", "Collaboration suited to distributed stakeholders"], faqTitle: "Common Questions About AI & Software Work in Syrian Contexts",
       faqs: [{ q: "Who can you work with in relation to Syria?", a: "We may work with organisations, distributed teams, and diaspora-led initiatives following a project review and with due regard to applicable legal requirements, sanctions, and trade controls. This is not legal advice." }, { q: "Do you make regulatory or security guarantees?", a: "No. We do not provide legal, financial, regulatory, or security assurances. Relevant specialists should review your specific context." }, { q: "Can a system support teams in different locations?", a: "Yes. We can design role-based workflows, shared records, notifications, and reporting around the access conditions your organisation identifies." }, { q: "How do you approach sensitive data?", a: "We identify what data is needed, who should access it, how long it should be retained, and which safeguards your organisation requires." }, { q: "Can we start with a small internal process?", a: "Yes. A focused workflow, document system, or reporting need is often a responsible starting point." }, { q: "Will the interface work in Arabic?", a: "Yes. Arabic content and right-to-left interface behaviour are planned as part of the product, alongside required additional languages." }], ctaTitle: "Build a More Resilient Way of Working", ctaDescription: "Discuss a carefully scoped software or automation initiative that supports your team's continuity, coordination, and day-to-day delivery."
     },
     ar: {
       name: "سوريا", region: "بلاد الشام", cities: "دمشق • حلب • حمص • والفرق الموزعة", metaDescription: "برمجيات عملية وأتمتة وذكاء اصطناعي للمؤسسات والفرق المرتبطة بسوريا، تركز على استمرارية الأعمال وتنظيم العمليات وتقديم الخدمات.", keywords: "تطوير برمجيات سوريا، أتمتة الذكاء الاصطناعي سوريا، عمليات المؤسسات السورية، برمجيات عربية للفرق، تحول تشغيلي سوريا", heroTitle: "أنظمة رقمية عملية للمؤسسات والفرق المرتبطة بسوريا", heroDescription: "تتطلب بيئة العمل في سوريا تعاملاً تقنياً حذراً وقابلاً للتكيف. تدعم Raanzlr المؤسسات والفرق الموزعة والمبادرات التي يقودها سوريون في المهجر بأنظمة برمجية وأتمتة تعزز استمرارية العمل وتنظم الإجراءات وتحسن الوصول إلى معلومات تشغيلية موثوقة.",
       whyTitle: "تقنية لاستمرارية العمل والتنسيق والتقدم العملي", whyParagraphs: ["تأثرت البنية التحتية والخدمات والمؤسسات وسبل العيش في سوريا باضطرابات عميقة. لذلك يبدأ العمل الرقمي المفيد من واقع الفرق والمجتمعات، لا من افتراض وجود سوق أو بيئة تشغيلية واحدة.", "قد تحتاج المؤسسات إلى تنسيق فرق موزعة أو حفظ سجلات الخدمات أو إدارة الطلبات أو صون المعرفة المؤسسية مع تغير الظروف. ويمكن للأنظمة المركزة أن توضح المسؤوليات والمعلومات مع الإبقاء على التقدير البشري.", "نبدأ بفهم المستخدمين وقيود الوصول وحساسية البيانات وسير العمل. ولا نقدم وعوداً قانونية أو مالية أو أمنية أو تنظيمية، فهذه تتطلب مشورة محلية ومتخصصة مناسبة."], keyAdvantages: ["تجارب مستخدم تبدأ من العربية", "إجراءات ملائمة للفرق الموزعة", "أنظمة مرنة تنمو مع الاحتياجات", "وضوح في ملكية البيانات والصلاحيات", "مراجعة بشرية في الإجراءات الحساسة"], servicesTitle: "خدماتنا للمؤسسات والفرق المرتبطة بسوريا",
       services: [{ title: "تصميم إجراءات التشغيل", description: "توثيق وتحسين انتقال الطلبات والحالات والمهام والموافقات داخل الفريق." }, { title: "أدوات داخلية مخصصة", description: "بناء أنظمة مركزة للبرامج والعمليات والسجلات وتنسيق الفرق." }, { title: "أنظمة المعرفة والمستندات", description: "تنظيم الإرشادات والمستندات المعتمدة كي تتمكن الفرق من العثور عليها وتحديثها ومراجعتها." }, { title: "بوابات طلب الخدمات", description: "إنشاء مسارات منظمة لاستقبال الطلبات ومتابعتها للمستخدمين أو الشركاء أو الإدارات الداخلية." }, { title: "لوحات التقارير", description: "تقديم رؤية واضحة لبيانات تشغيلية مختارة مع صلاحيات وخطوات مراجعة مناسبة." }, { title: "الأتمتة والتكامل", description: "تقليل نقاط التسليم المتكررة بين الأدوات المعتمدة مع الحفاظ على الرؤية والتحكم البشري." }], industriesTitle: "المؤسسات والقطاعات التي ندعمها", industries: ["منظمات المجتمع المدني", "التعليم والتدريب", "عمليات خدمات الرعاية الصحية", "الخدمات المهنية", "برامج العمل الإنساني والتنمية", "المشروعات الاجتماعية", "فرق الأعمال الموزعة", "مبادرات يقودها سوريون في المهجر"],
-      useCasesTitle: "حالات استخدام عملية في السياق السوري", useCasesIntro: "تركز هذه الأمثلة على دعم العمليات، لا على وعود تتعلق بالظروف الخارجية:", useCases: [{ title: "تنسيق الفرق الموزعة", description: "إنشاء مساحة مشتركة للمهام والتحديثات كي ترى الفرق العاملة من مواقع مختلفة المسؤوليات والتقدم والمسائل المفتوحة." }, { title: "إدارة حالات البرامج", description: "تنظيم الاستقبال وتتبع الحالة والملاحظات والمراجعة لحالات البرامج أو الخدمات وفق سياسة عملكم." }, { title: "عمليات التدريب", description: "إدارة سجلات المشاركين والجداول والمواد التعليمية والمتابعة ضمن إجراء مضبوط." }, { title: "مكتبة المستندات والسياسات", description: "منح الموظفين المخولين مصدراً حديثاً للإجراءات والنماذج والمستندات ذات الإصدارات الواضحة." }, { title: "إدارة طلبات الشركاء", description: "تسجيل طلبات الشركاء بصورة موحدة وتوجيهها للمالك المناسب والحفاظ على سجل استجابة واضح." }, { title: "التقارير التشغيلية", description: "جمع بيانات مختارة في لوحات بسيطة تساعد الإدارة على ملاحظة عبء العمل ونقاط التعثر واحتياجات المتابعة." }], whyRaanzlrTitle: "لماذا تختار الفرق Raanzlr للتحول العملي؟", whyRaanzlr: ["تصميم للمنتج والمحتوى يبدأ من العربية", "تعامل حذر مع حساسية البيانات والصلاحيات", "إصدارات صغيرة ومفيدة بدلاً من برامج افتراضية", "أنظمة تدعم البشر ولا تستبدل تقديرهم", "توثيق واضح للتسليم والاستمرارية", "تعاون مناسب لأصحاب المصلحة الموزعين"], faqTitle: "أسئلة شائعة عن أعمال الذكاء الاصطناعي والبرمجيات في السياق السوري",
+      useCasesTitle: "حالات استخدام عملية في السياق السوري", useCasesIntro: "تركز هذه الأمثلة على دعم العمليات، لا على وعود تتعلق بالظروف الخارجية:", useCases: [{ title: "تنسيق الفرق الموزعة", description: "إنشاء مساحة مشتركة للمهام والتحديثات كي ترى الفرق العاملة من مواقع مختلفة المسؤوليات والتقدم والمسائل المفتوحة." }, { title: "إدارة حالات البرامج", description: "تنظيم الاستقبال وتتبع الحالة والملاحظات والمراجعة لحالات البرامج أو الخدمات وفق سياسة عملكم." }, { title: "عمليات التدريب", description: "إدارة سجلات المشاركين والجداول والمواد التعليمية والمتابعة ضمن إجراء مضبوط." }, { title: "مكتبة المستندات والسياسات", description: "منح الموظفين المخولين مصدراً حديثاً للإجراءات والنماذج والمستندات ذات الإصدارات الواضحة." }, { title: "إدارة طلبات الشركاء", description: "تسجيل طلبات الشركاء بصورة موحدة وتوجيهها للمالك المناسب والحفاظ على سجل استجابة واضح." }, { title: "التقارير التشغيلية", description: "جمع بيانات مختارة في لوحات بسيطة تساعد الإدارة على ملاحظة عبء العمل ونقاط التعثر واحتياجات المتابعة." }], whyRaanzlrTitle: "ماذا تقدّم Raanzlr للتحول العملي؟", whyRaanzlr: ["تصميم للمنتج والمحتوى يبدأ من العربية", "تعامل حذر مع حساسية البيانات والصلاحيات", "إصدارات صغيرة ومفيدة بدلاً من برامج افتراضية", "أنظمة تدعم البشر ولا تستبدل تقديرهم", "توثيق واضح للتسليم والاستمرارية", "تعاون مناسب لأصحاب المصلحة الموزعين"], faqTitle: "أسئلة شائعة عن أعمال الذكاء الاصطناعي والبرمجيات في السياق السوري",
       faqs: [{ q: "مع من يمكنكم العمل في ما يتعلق بسوريا؟", a: "قد نعمل مع المؤسسات والفرق الموزعة والمبادرات التي يقودها سوريون في المهجر، بعد مراجعة المشروع ومع مراعاة المتطلبات القانونية والعقوبات والضوابط التجارية السارية. لا يعد ذلك استشارة قانونية." }, { q: "هل تقدمون ضمانات تنظيمية أو أمنية؟", a: "لا. لا نقدم ضمانات قانونية أو مالية أو تنظيمية أو أمنية. ينبغي مراجعة متطلبات السياق المحدد مع المختصين المناسبين." }, { q: "هل يدعم النظام فرقاً في مواقع مختلفة؟", a: "نعم. يمكننا تصميم إجراءات بحسب الصلاحيات وسجلات مشتركة وإشعارات وتقارير ضمن ظروف الوصول التي تحددها مؤسستكم." }, { q: "كيف تتعاملون مع البيانات الحساسة؟", a: "نحدد البيانات اللازمة ومن يحق له الوصول إليها ومدة الاحتفاظ بها والضوابط التي تتطلبها مؤسستكم." }, { q: "هل يمكن البدء بإجراء داخلي صغير؟", a: "نعم. يكون سير عمل محدود النطاق أو نظام مستندات أو حاجة تقريرية بداية مسؤولة في كثير من الحالات." }, { q: "هل تعمل الواجهة بالعربية؟", a: "نعم. نخطط للمحتوى العربي واتجاه الواجهة من اليمين إلى اليسار كجزء من المنتج، إلى جانب أي لغات أخرى مطلوبة." }], ctaTitle: "هل تبحثون عن أنظمة تدعم استمرارية العمل؟", ctaDescription: "إذا كنتم تديرون مؤسسة أو فريقاً يحتاج إلى أنظمة أكثر وضوحاً وتنسيقاً، يسعدنا مناقشة احتياجاتكم وتصميم حل يناسب واقع عملكم وظروفه."
     }
   },
@@ -1165,15 +1216,15 @@ export const MARKET_DETAILS = [
       name: "Türkiye", region: "Europe & Asia", cities: "Istanbul, Ankara, Izmir, Bursa", metaDescription: "AI automation and custom software development for companies in Türkiye. Turkish, Arabic and English support, delivered remotely.", keywords: "AI automation Türkiye, software development Istanbul, Turkish AI systems, business automation Turkey, custom software Türkiye", heroTitle: "AI Automation & Custom Software Development for Türkiye", heroDescription: "Türkiye combines a large domestic market, regional connectivity, and active industries spanning ICT, manufacturing, logistics, financial services, tourism, and startups. Raanzlr builds multilingual systems that help teams simplify operations and serve customers consistently.",
       whyTitle: "Why Türkiye Businesses Are Building Smarter Operations", whyParagraphs: ["Türkiye's Investment Office identifies ICT, automotive, machinery, logistics, financial investments and startups, life sciences, energy, and tourism as important sectors. These organisations commonly work across suppliers, locations, channels, and customer segments.", "That complexity makes disconnected processes costly in time and attention. Better workflow design, shared operational data, and useful customer tools can reduce friction without removing teams from important decisions.", "We identify an achievable first improvement, build it around the languages and systems your team uses, and create a foundation that can be extended when it proves useful."], keyAdvantages: ["Turkish, Arabic, and English experiences where needed", "Cross-border product and workflow design", "Integration for multi-system operations", "Practical tools for service and industrial teams", "Focused, staged delivery"], servicesTitle: "Services for Businesses in Türkiye",
       services: [{ title: "AI Workflow Automation", description: "Automate routine coordination, data movement, notifications, and task routing across business systems." }, { title: "Custom Software Development", description: "Build tailored operational platforms, client portals, and internal applications." }, { title: "Multilingual Customer Systems", description: "Design support and intake experiences for Turkish-speaking and international audiences." }, { title: "Operations Dashboards", description: "Give teams useful visibility into agreed operational data and service performance." }, { title: "Integration Engineering", description: "Connect CRM, ERP, e-commerce, communications, and approved business tools." }, { title: "AI Assistants", description: "Create controlled assistants for internal knowledge, service triage, and routine requests." }], industriesTitle: "Industries We Serve in Türkiye", industries: ["ICT & Digital Services", "Manufacturing", "Logistics & Transportation", "Financial Services & Startups", "Tourism & Hospitality", "Retail & E-commerce", "Professional Services", "Education & Training"],
-      useCasesTitle: "Use Cases for Türkiye Businesses", useCasesIntro: "Examples of systems that can reduce operational friction:", useCases: [{ title: "Multi-language Lead Intake", description: "Capture enquiries in the relevant language, create structured records, and route them to the appropriate team." }, { title: "Factory and Field Task Tracking", description: "Coordinate routine tasks, exceptions, and handoffs between operational teams." }, { title: "Order Operations Dashboard", description: "Bring selected order, inventory, and service data together for timely operational visibility." }, { title: "Partner Portal", description: "Give distributors, suppliers, or clients a controlled place to submit information and track requests." }, { title: "Customer Service Triage", description: "Classify support requests, suggest approved answers for routine cases, and escalate exceptions." }, { title: "Approval Workflow Automation", description: "Route internal requests through agreed review steps and retain an accessible status and decision record." }], whyRaanzlrTitle: "Why Türkiye Teams Choose Raanzlr", whyRaanzlr: ["Multilingual product experiences built deliberately", "A process-first approach to automation", "Practical integrations across business systems", "Clear scope and staged delivery", "User-centred internal and customer tools", "Cross-cultural communication for regional teams"], faqTitle: "Common Questions About AI Automation in Türkiye",
-      faqs: [{ q: "Do you work with companies across Türkiye?", a: "Yes. We work remotely with teams across Türkiye through structured discovery, collaborative delivery, and regular project reviews." }, { q: "Can you support Turkish-language systems?", a: "Yes. We can design Turkish-language experiences and add Arabic or English where users require it." }, { q: "Can you connect our existing tools?", a: "We review the technical interfaces, data, and process requirements before defining a practical integration scope." }, { q: "Do you serve manufacturers and logistics companies?", a: "Yes. We build workflow, task, reporting, portal, and integration solutions around defined operational processes." }, { q: "Do you provide legal compliance advice?", a: "No. We can implement requirements provided by your legal and compliance advisers, who remain responsible for legal guidance." }, { q: "How do we begin?", a: "We start with a discovery conversation to define the process, users, constraints, and a useful first outcome." }], ctaTitle: "Build Connected, Multilingual Operations in Türkiye", ctaDescription: "Discuss an AI, automation, or custom software initiative that supports your Türkiye team's next operational improvement."
+      useCasesTitle: "Use Cases for Türkiye Businesses", useCasesIntro: "Examples of systems that can reduce operational friction:", useCases: [{ title: "Multi-language Lead Intake", description: "Capture enquiries in the relevant language, create structured records, and route them to the appropriate team." }, { title: "Factory and Field Task Tracking", description: "Coordinate routine tasks, exceptions, and handoffs between operational teams." }, { title: "Order Operations Dashboard", description: "Bring selected order, inventory, and service data together for timely operational visibility." }, { title: "Partner Portal", description: "Give distributors, suppliers, or clients a controlled place to submit information and track requests." }, { title: "Customer Service Triage", description: "Classify support requests, suggest approved answers for routine cases, and escalate exceptions." }, { title: "Approval Workflow Automation", description: "Route internal requests through agreed review steps and retain an accessible status and decision record." }], whyRaanzlrTitle: "What Raanzlr Offers Teams in Türkiye", whyRaanzlr: ["Multilingual product experiences built deliberately", "A process-first approach to automation", "Practical integrations across business systems", "Clear scope and staged delivery", "User-centred internal and customer tools", "Cross-cultural communication for regional teams"], faqTitle: "Common Questions About AI Automation in Türkiye",
+      faqs: [{ q: "Do you work with companies across Türkiye?", a: "Yes. The service is available across Türkiye, delivered remotely through structured discovery, collaborative delivery, and regular project reviews." }, { q: "Can you support Turkish-language systems?", a: "Yes. We can design Turkish-language experiences and add Arabic or English where users require it." }, { q: "Can you connect our existing tools?", a: "We review the technical interfaces, data, and process requirements before defining a practical integration scope." }, { q: "Do you serve manufacturers and logistics companies?", a: "Yes. We build workflow, task, reporting, portal, and integration solutions around defined operational processes." }, { q: "Do you provide legal compliance advice?", a: "No. We can implement requirements provided by your legal and compliance advisers, who remain responsible for legal guidance." }, { q: "How do we begin?", a: "We start with a discovery conversation to define the process, users, constraints, and a useful first outcome." }], ctaTitle: "Build Connected, Multilingual Operations in Türkiye", ctaDescription: "Discuss an AI, automation, or custom software initiative that supports your Türkiye team's next operational improvement."
     },
     ar: {
       name: "تركيا", region: "أوروبا وآسيا", cities: "إسطنبول • أنقرة • إزمير • بورصة", metaDescription: "حلول الذكاء الاصطناعي وتطوير البرمجيات للشركات في تركيا. نبني أنظمة متعددة اللغات للتقنية والتصنيع واللوجستيات والخدمات والفرق المتنامية.", keywords: "أتمتة الذكاء الاصطناعي تركيا، تطوير برمجيات إسطنبول، أنظمة ذكاء اصطناعي تركية، أتمتة الأعمال تركيا، برمجيات مخصصة تركيا", heroTitle: "حلول الذكاء الاصطناعي وتطوير البرمجيات للشركات في تركيا", heroDescription: "تجمع تركيا بين سوق محلية واسعة وموقع يربط مناطق متعددة وقطاعات نشطة تشمل التقنية والتصنيع واللوجستيات والخدمات المالية والسياحة والشركات الناشئة. تبني Raanzlr أنظمة متعددة اللغات تساعد الفرق على تبسيط العمليات وخدمة العملاء باتساق أكبر.",
       whyTitle: "لماذا تبني الشركات في تركيا عمليات أكثر ذكاءً؟", whyParagraphs: ["تشمل القطاعات التي تبرزها جهة الاستثمار في تركيا تقنية المعلومات والاتصالات والسيارات والآلات واللوجستيات والنقل والاستثمارات المالية والشركات الناشئة وعلوم الحياة والطاقة والسياحة. وغالباً ما تعمل المؤسسات فيها عبر موردين ومواقع وقنوات متعددة.", "يجعل هذا التعقيد الإجراءات المنفصلة مكلفة في الوقت والانتباه. ويساعد تصميم سير العمل الأفضل والبيانات التشغيلية المشتركة وأدوات العملاء المفيدة على تقليل الاحتكاك من دون إبعاد الفرق عن القرارات المهمة.", "نحدد تحسناً أولياً قابلاً للتنفيذ، ونبنيه وفق اللغات والأنظمة التي يستخدمها فريقكم، ثم نؤسس قاعدة يمكن توسيعها عند ثبوت فائدتها."], keyAdvantages: ["تجارب بالتركية والعربية والإنجليزية عند الحاجة", "تصميم للعمل العابر للحدود", "تكاملات لعمليات متعددة الأنظمة", "أدوات عملية لفرق الخدمات والصناعة", "تنفيذ يبدأ بحالة استخدام محددة"], servicesTitle: "خدماتنا للشركات في تركيا",
       services: [{ title: "أتمتة سير العمل بالذكاء الاصطناعي", description: "أتمتة التنسيق المتكرر وانتقال البيانات والإشعارات وتوجيه المهام بين أنظمة الأعمال." }, { title: "تطوير البرمجيات المخصصة", description: "بناء منصات تشغيلية وبوابات للعملاء وتطبيقات داخلية مصممة حسب الاحتياج." }, { title: "أنظمة عملاء متعددة اللغات", description: "تصميم تجارب للدعم واستقبال الطلبات للعملاء الناطقين بالتركية والعملاء الدوليين." }, { title: "لوحات العمليات", description: "منح الفرق رؤية مفيدة للبيانات التشغيلية المتفق عليها وأداء الخدمة." }, { title: "هندسة التكامل", description: "ربط CRM وERP والتجارة الإلكترونية والاتصالات وأدوات الأعمال المعتمدة." }, { title: "مساعدو الذكاء الاصطناعي", description: "إنشاء مساعدين مضبوطين للمعرفة الداخلية وفرز الخدمة والطلبات الروتينية." }], industriesTitle: "القطاعات التي نخدمها في تركيا", industries: ["تقنية المعلومات والخدمات الرقمية", "التصنيع", "اللوجستيات والنقل", "الخدمات المالية والشركات الناشئة", "السياحة والضيافة", "التجزئة والتجارة الإلكترونية", "الخدمات المهنية", "التعليم والتدريب"],
-      useCasesTitle: "حالات استخدام للشركات في تركيا", useCasesIntro: "أمثلة على أنظمة تقلل الاحتكاك في العمليات:", useCases: [{ title: "استقبال العملاء المحتملين بلغات متعددة", description: "استقبال الاستفسارات باللغة المناسبة وإنشاء سجلات منظمة وتوجيهها إلى الفريق المناسب." }, { title: "تتبع مهام المصنع والفرق الميدانية", description: "تنسيق المهام الروتينية والحالات الاستثنائية ونقاط التسليم بين فرق التشغيل." }, { title: "لوحة عمليات الطلبات", description: "جمع بيانات مختارة عن الطلبات والمخزون والخدمة لرؤية حديثة للعمليات." }, { title: "بوابة للشركاء", description: "توفير مساحة مضبوطة للموزعين أو الموردين أو العملاء لتقديم المعلومات ومتابعة الطلبات." }, { title: "فرز خدمة العملاء", description: "تصنيف طلبات الدعم واقتراح إجابات معتمدة للحالات الروتينية وتصعيد الاستثناءات." }, { title: "أتمتة مسارات الموافقة", description: "توجيه الطلبات الداخلية عبر خطوات مراجعة متفق عليها مع سجل واضح للحالة والقرار." }], whyRaanzlrTitle: "لماذا تختار فرق تركيا Raanzlr؟", whyRaanzlr: ["تجارب متعددة اللغات مصممة عن قصد", "منهج يبدأ من الإجراء قبل الأتمتة", "تكاملات عملية بين أنظمة الأعمال", "نطاق واضح وتنفيذ على مراحل", "أدوات تركز على المستخدم", "تواصل يفهم الفرق الإقليمية"], faqTitle: "أسئلة شائعة عن أتمتة الذكاء الاصطناعي في تركيا",
-      faqs: [{ q: "هل تعملون مع شركات في جميع أنحاء تركيا؟", a: "نعم. نعمل عن بعد مع فرق في أنحاء تركيا عبر استكشاف منظم وتنفيذ تشاركي ومراجعات منتظمة." }, { q: "هل تدعمون الأنظمة باللغة التركية؟", a: "نعم. يمكننا تصميم تجارب باللغة التركية وإضافة العربية أو الإنجليزية حين يتطلب المستخدمون ذلك." }, { q: "هل يمكن ربط أدواتنا الحالية؟", a: "نراجع الواجهات التقنية والبيانات ومتطلبات الإجراء قبل تحديد نطاق تكامل عملي." }, { q: "هل تخدمون شركات التصنيع واللوجستيات؟", a: "نعم. نبني حلول الإجراءات والمهام والتقارير والبوابات والتكامل حول عملياتكم." }, { q: "هل تقدمون استشارات امتثال قانوني؟", a: "لا. يمكننا تنفيذ المتطلبات التي يقدمها مستشاروكم القانونيون والامتثال، لكنهم مسؤولون عن الإرشاد القانوني." }, { q: "كيف نبدأ؟", a: "نبدأ بمحادثة استكشافية لتحديد الإجراء والمستخدمين والقيود والنتيجة الأولى المفيدة." }], ctaTitle: "ابنوا عمليات مترابطة ومتعددة اللغات في تركيا", ctaDescription: "ناقشوا مبادرة في الذكاء الاصطناعي أو الأتمتة أو البرمجيات المخصصة تدعم التحسين التشغيلي التالي لفريقكم في تركيا."
+      useCasesTitle: "حالات استخدام للشركات في تركيا", useCasesIntro: "أمثلة على أنظمة تقلل الاحتكاك في العمليات:", useCases: [{ title: "استقبال العملاء المحتملين بلغات متعددة", description: "استقبال الاستفسارات باللغة المناسبة وإنشاء سجلات منظمة وتوجيهها إلى الفريق المناسب." }, { title: "تتبع مهام المصنع والفرق الميدانية", description: "تنسيق المهام الروتينية والحالات الاستثنائية ونقاط التسليم بين فرق التشغيل." }, { title: "لوحة عمليات الطلبات", description: "جمع بيانات مختارة عن الطلبات والمخزون والخدمة لرؤية حديثة للعمليات." }, { title: "بوابة للشركاء", description: "توفير مساحة مضبوطة للموزعين أو الموردين أو العملاء لتقديم المعلومات ومتابعة الطلبات." }, { title: "فرز خدمة العملاء", description: "تصنيف طلبات الدعم واقتراح إجابات معتمدة للحالات الروتينية وتصعيد الاستثناءات." }, { title: "أتمتة مسارات الموافقة", description: "توجيه الطلبات الداخلية عبر خطوات مراجعة متفق عليها مع سجل واضح للحالة والقرار." }], whyRaanzlrTitle: "ماذا تقدّم Raanzlr للفرق في تركيا؟", whyRaanzlr: ["تجارب متعددة اللغات مصممة عن قصد", "منهج يبدأ من الإجراء قبل الأتمتة", "تكاملات عملية بين أنظمة الأعمال", "نطاق واضح وتنفيذ على مراحل", "أدوات تركز على المستخدم", "تواصل يفهم الفرق الإقليمية"], faqTitle: "أسئلة شائعة عن أتمتة الذكاء الاصطناعي في تركيا",
+      faqs: [{ q: "هل تعملون مع شركات في جميع أنحاء تركيا؟", a: "نعم. خدماتنا متاحة في أنحاء تركيا، ونقدمها عن بُعد عبر استكشاف منظم وتنفيذ تشاركي ومراجعات منتظمة." }, { q: "هل تدعمون الأنظمة باللغة التركية؟", a: "نعم. يمكننا تصميم تجارب باللغة التركية وإضافة العربية أو الإنجليزية حين يتطلب المستخدمون ذلك." }, { q: "هل يمكن ربط أدواتنا الحالية؟", a: "نراجع الواجهات التقنية والبيانات ومتطلبات الإجراء قبل تحديد نطاق تكامل عملي." }, { q: "هل تخدمون شركات التصنيع واللوجستيات؟", a: "نعم. نبني حلول الإجراءات والمهام والتقارير والبوابات والتكامل حول عملياتكم." }, { q: "هل تقدمون استشارات امتثال قانوني؟", a: "لا. يمكننا تنفيذ المتطلبات التي يقدمها مستشاروكم القانونيون والامتثال، لكنهم مسؤولون عن الإرشاد القانوني." }, { q: "كيف نبدأ؟", a: "نبدأ بمحادثة استكشافية لتحديد الإجراء والمستخدمين والقيود والنتيجة الأولى المفيدة." }], ctaTitle: "ابنوا عمليات مترابطة ومتعددة اللغات في تركيا", ctaDescription: "ناقشوا مبادرة في الذكاء الاصطناعي أو الأتمتة أو البرمجيات المخصصة تدعم التحسين التشغيلي التالي لفريقكم في تركيا."
     }
   },
 
@@ -1184,15 +1235,15 @@ export const MARKET_DETAILS = [
       name: "Europe", region: "Europe", cities: "Multi-market and multilingual delivery", metaDescription: "AI automation and custom software for European teams working across multiple markets and languages. Delivered remotely, bilingual by default.", keywords: "AI automation Europe, custom software European markets, multilingual software, GDPR-conscious product design, cross-border operations", heroTitle: "AI Automation & Custom Software for European Markets", heroDescription: "Europe is a region of connected but distinct markets, languages, operating practices, and legal frameworks. Raanzlr helps organisations build practical multilingual software and automation that supports teams, customers, and cross-border operations without treating the region as a single country.",
       whyTitle: "Why European Operations Need Context-Aware Systems", whyParagraphs: ["European organisations often serve multiple markets, languages, and teams through shared platforms. A useful system must handle local content and operating differences while keeping core processes understandable and maintainable.", "The GDPR regulates the processing of personal data in the EU and EEA where it applies. Product design can support privacy-conscious practices through data minimisation, access controls, clear records, and review with the organisation's own legal advisers; it does not by itself establish legal compliance.", "We begin with users, data flows, and operational decisions. From there, we build a focused improvement that can work across markets and be extended without losing clarity for local teams."], keyAdvantages: ["Multilingual product and workflow design", "Cross-market operating models", "Privacy-conscious technical choices", "Integration for distributed business systems", "Clear separation of global and local processes"], servicesTitle: "Services for European Market Operations",
       services: [{ title: "Multilingual Product Development", description: "Build customer and employee systems designed for language, content, and regional workflow needs." }, { title: "AI Workflow Automation", description: "Automate repeatable coordination while preserving review points for people and local teams." }, { title: "Custom Operations Platforms", description: "Create portals, internal tools, and service systems that support multiple markets." }, { title: "Data & Reporting Systems", description: "Provide shared operational visibility with role-aware access to selected data." }, { title: "Integration Engineering", description: "Connect CRM, ERP, support, communications, and approved local or global tools." }, { title: "Privacy-Conscious Design", description: "Implement technical patterns that support your privacy and governance requirements, alongside specialist review." }], industriesTitle: "Industries We Serve Across Europe", industries: ["Professional Services", "SaaS & Technology", "Manufacturing", "Logistics & Trade", "Retail & E-commerce", "Financial Services", "Healthcare Operations", "Education & Training"],
-      useCasesTitle: "Use Cases for Multi-Market European Teams", useCasesIntro: "Examples of practical systems for regional operations:", useCases: [{ title: "Multilingual Customer Intake", description: "Provide consistent forms and service journeys while routing requests to the right language or market team." }, { title: "Regional Operations Hub", description: "Give distributed teams a shared view of tasks, service levels, and exceptions while retaining local ownership." }, { title: "Privacy-Aware Data Workflows", description: "Design collection, access, retention, and review steps around requirements defined by your organisation and advisers." }, { title: "Partner and Supplier Portal", description: "Offer a controlled place for regional partners to submit documents, track requests, and access current information." }, { title: "Cross-System Reporting", description: "Combine selected data from approved systems into operating views without manual spreadsheet consolidation." }, { title: "Internal Knowledge Assistant", description: "Help employees find approved, market-relevant guidance and route uncertain requests to an owner." }], whyRaanzlrTitle: "Why European Teams Choose Raanzlr", whyRaanzlr: ["Europe treated as a multi-market region, not one country", "Multilingual design planned from the start", "Practical privacy-conscious engineering", "Clear scope across global and local needs", "Integration expertise for distributed operations", "Collaborative delivery with internal and external advisers"], faqTitle: "Common Questions About AI Automation in Europe",
-      faqs: [{ q: "Do you work across multiple European countries?", a: "Yes. We work with distributed teams and plan language, local workflow, and stakeholder needs as part of discovery." }, { q: "Can you build multilingual systems?", a: "Yes. We design language structure, content workflows, interfaces, and support processes around the audiences you serve." }, { q: "Are your products GDPR compliant?", a: "Compliance depends on the full context of processing, governance, and legal assessment. We can build privacy-conscious technical controls, while your legal and privacy advisers determine compliance." }, { q: "Can you integrate with our existing platforms?", a: "We assess APIs, data flows, ownership, and security requirements before defining an integration approach." }, { q: "Can one system support global and local teams?", a: "Yes. We can design shared foundations with local roles, content, permissions, and process variations where needed." }, { q: "How do projects start?", a: "We start with discovery to understand users, markets, data, dependencies, and the most useful first delivery." }], ctaTitle: "Build for Europe Without Losing Local Context", ctaDescription: "Discuss an AI, automation, or custom software initiative designed for the languages, teams, and operating realities of your European markets."
+      useCasesTitle: "Use Cases for Multi-Market European Teams", useCasesIntro: "Examples of practical systems for regional operations:", useCases: [{ title: "Multilingual Customer Intake", description: "Provide consistent forms and service journeys while routing requests to the right language or market team." }, { title: "Regional Operations Hub", description: "Give distributed teams a shared view of tasks, service levels, and exceptions while retaining local ownership." }, { title: "Privacy-Aware Data Workflows", description: "Design collection, access, retention, and review steps around requirements defined by your organisation and advisers." }, { title: "Partner and Supplier Portal", description: "Offer a controlled place for regional partners to submit documents, track requests, and access current information." }, { title: "Cross-System Reporting", description: "Combine selected data from approved systems into operating views without manual spreadsheet consolidation." }, { title: "Internal Knowledge Assistant", description: "Help employees find approved, market-relevant guidance and route uncertain requests to an owner." }], whyRaanzlrTitle: "What Raanzlr Offers European Teams", whyRaanzlr: ["Europe treated as a multi-market region, not one country", "Multilingual design planned from the start", "Practical privacy-conscious engineering", "Clear scope across global and local needs", "Integrations for distributed operations", "Collaborative delivery with internal and external advisers"], faqTitle: "Common Questions About AI Automation in Europe",
+      faqs: [{ q: "Do you work across multiple European countries?", a: "Yes. The service suits distributed teams: we plan language, local workflow, and stakeholder needs as part of discovery." }, { q: "Can you build multilingual systems?", a: "Yes. We design language structure, content workflows, interfaces, and support processes around the audiences you serve." }, { q: "Are your products GDPR compliant?", a: "Compliance depends on the full context of processing, governance, and legal assessment. We can build privacy-conscious technical controls, while your legal and privacy advisers determine compliance." }, { q: "Can you integrate with our existing platforms?", a: "We assess APIs, data flows, ownership, and security requirements before defining an integration approach." }, { q: "Can one system support global and local teams?", a: "Yes. We can design shared foundations with local roles, content, permissions, and process variations where needed." }, { q: "How do projects start?", a: "We start with discovery to understand users, markets, data, dependencies, and the most useful first delivery." }], ctaTitle: "Build for Europe Without Losing Local Context", ctaDescription: "Discuss an AI, automation, or custom software initiative designed for the languages, teams, and operating realities of your European markets."
     },
     ar: {
       name: "أوروبا", region: "أوروبا", cities: "تنفيذ متعدد الأسواق واللغات", metaDescription: "حلول الذكاء الاصطناعي وتطوير البرمجيات للمؤسسات العاملة في الأسواق الأوروبية. نبني أنظمة متعددة اللغات تراعي الخصوصية للفرق والخدمات المترابطة.", keywords: "أتمتة الذكاء الاصطناعي أوروبا، برمجيات مخصصة للأسواق الأوروبية، برمجيات متعددة اللغات، تصميم يراعي GDPR، عمليات عابرة للحدود", heroTitle: "حلول الذكاء الاصطناعي والبرمجيات المخصصة للأسواق الأوروبية", heroDescription: "أوروبا منطقة تضم أسواقاً ولغات وممارسات تشغيلية وأطراً قانونية مترابطة لكنها مختلفة. تساعد Raanzlr المؤسسات على بناء برمجيات وأتمتة متعددة اللغات تدعم الفرق والعملاء والعمليات العابرة للحدود، دون التعامل مع المنطقة باعتبارها دولة واحدة.",
       whyTitle: "لماذا تحتاج العمليات الأوروبية إلى أنظمة تراعي السياق؟", whyParagraphs: ["تخدم المؤسسات الأوروبية غالباً أسواقاً ولغات وفرقاً متعددة عبر منصات مشتركة. ويجب أن يستوعب النظام المفيد اختلاف المحتوى والإجراءات المحلية مع الحفاظ على عمليات أساسية مفهومة وقابلة للصيانة.", "تنظم اللائحة العامة لحماية البيانات (GDPR) معالجة البيانات الشخصية في الاتحاد الأوروبي والمنطقة الاقتصادية الأوروبية في الحالات التي تنطبق فيها. ويمكن للتصميم التقني أن يدعم ممارسات تراعي الخصوصية، مثل تقليل البيانات والصلاحيات والسجلات الواضحة، لكنه لا يثبت الامتثال القانوني بذاته.", "نبدأ بالمستخدمين وتدفقات البيانات والقرارات التشغيلية. ثم نبني تحسناً مركزاً يمكن أن يعمل عبر الأسواق ويتوسع دون فقدان الوضوح لدى الفرق المحلية."], keyAdvantages: ["تصميم منتجات وإجراءات متعددة اللغات", "نماذج تشغيل عبر أسواق متعددة", "اختيارات تقنية تراعي الخصوصية", "تكامل للأنظمة الموزعة", "فصل واضح بين العمليات العامة والمحلية"], servicesTitle: "خدماتنا للعمليات في الأسواق الأوروبية",
       services: [{ title: "تطوير منتجات متعددة اللغات", description: "بناء أنظمة للعملاء والموظفين تراعي اللغة والمحتوى واحتياجات الإجراءات الإقليمية." }, { title: "أتمتة سير العمل بالذكاء الاصطناعي", description: "أتمتة التنسيق المتكرر مع الحفاظ على نقاط مراجعة للموظفين والفرق المحلية." }, { title: "منصات عمليات مخصصة", description: "إنشاء بوابات وأدوات داخلية وأنظمة خدمات تدعم أسواقاً متعددة." }, { title: "أنظمة البيانات والتقارير", description: "تقديم رؤية تشغيلية مشتركة مع صلاحيات مناسبة للوصول إلى البيانات المختارة." }, { title: "هندسة التكامل", description: "ربط CRM وERP والدعم والاتصالات والأدوات المحلية أو العالمية المعتمدة." }, { title: "تصميم يراعي الخصوصية", description: "تطبيق أنماط تقنية تدعم متطلبات الخصوصية والحوكمة لديكم، إلى جانب المراجعة المتخصصة." }], industriesTitle: "القطاعات التي نخدمها في أوروبا", industries: ["الخدمات المهنية", "البرمجيات كخدمة والتقنية", "التصنيع", "اللوجستيات والتجارة", "التجزئة والتجارة الإلكترونية", "الخدمات المالية", "عمليات الرعاية الصحية", "التعليم والتدريب"],
-      useCasesTitle: "حالات استخدام للفرق الأوروبية متعددة الأسواق", useCasesIntro: "أمثلة على أنظمة عملية للعمليات الإقليمية:", useCases: [{ title: "استقبال العملاء بلغات متعددة", description: "تقديم نماذج وتجارب خدمة متسقة مع توجيه الطلبات إلى فريق اللغة أو السوق المناسب." }, { title: "مركز عمليات إقليمي", description: "منح الفرق الموزعة رؤية مشتركة للمهام ومستويات الخدمة والاستثناءات مع الحفاظ على الملكية المحلية." }, { title: "إجراءات بيانات تراعي الخصوصية", description: "تصميم خطوات الجمع والوصول والاحتفاظ والمراجعة وفق المتطلبات التي تحددها مؤسستكم ومستشاروكم." }, { title: "بوابة للشركاء والموردين", description: "توفير مكان مضبوط للشركاء الإقليميين لتقديم المستندات ومتابعة الطلبات والوصول إلى المعلومات الحديثة." }, { title: "تقارير بين الأنظمة", description: "جمع بيانات مختارة من الأنظمة المعتمدة في رؤى تشغيلية دون تجميع يدوي لجداول البيانات." }, { title: "مساعد معرفة داخلي", description: "مساعدة الموظفين في الوصول إلى إرشادات معتمدة وملائمة للسوق وتوجيه الطلبات غير الواضحة إلى المسؤول." }], whyRaanzlrTitle: "لماذا تختار الفرق الأوروبية Raanzlr؟", whyRaanzlr: ["التعامل مع أوروبا كمنطقة متعددة الأسواق لا كدولة واحدة", "تخطيط التعدد اللغوي منذ البداية", "هندسة عملية تراعي الخصوصية", "نطاق واضح للاحتياجات العامة والمحلية", "خبرة تكامل للعمليات الموزعة", "تنفيذ تشاركي مع الفرق والمستشارين"], faqTitle: "أسئلة شائعة عن أتمتة الذكاء الاصطناعي في أوروبا",
-      faqs: [{ q: "هل تعملون في دول أوروبية متعددة؟", a: "نعم. نعمل مع فرق موزعة ونخطط للغة والإجراءات المحلية واحتياجات أصحاب المصلحة ضمن مرحلة الاستكشاف." }, { q: "هل تبنون أنظمة متعددة اللغات؟", a: "نعم. نصمم بنية اللغة وإجراءات المحتوى والواجهات والدعم وفق الجماهير التي تخدمونها." }, { q: "هل منتجاتكم متوافقة مع GDPR؟", a: "يعتمد الامتثال على سياق المعالجة والحوكمة والتقييم القانوني كاملاً. نبني ضوابط تقنية تراعي الخصوصية، بينما يحدد مستشاروكم القانونيون والخصوصية الامتثال." }, { q: "هل يمكنكم ربط منصاتنا الحالية؟", a: "نقيّم واجهات API وتدفقات البيانات والملكية ومتطلبات الأمان قبل تحديد أسلوب التكامل." }, { q: "هل يدعم نظام واحد الفرق العامة والمحلية؟", a: "نعم. يمكننا تصميم أسس مشتركة مع أدوار ومحتوى وصلاحيات واختلافات إجرائية محلية عند الحاجة." }, { q: "كيف تبدأ المشاريع؟", a: "نبدأ بالاكتشاف لفهم المستخدمين والأسواق والبيانات والاعتمادات وأفضل تسليم أولي مفيد." }], ctaTitle: "ابنوا لأوروبا مع الحفاظ على السياق المحلي", ctaDescription: "ناقشوا مبادرة في الذكاء الاصطناعي أو الأتمتة أو البرمجيات المخصصة مصممة للغات والفرق وواقع التشغيل في أسواقكم الأوروبية."
+      useCasesTitle: "حالات استخدام للفرق الأوروبية متعددة الأسواق", useCasesIntro: "أمثلة على أنظمة عملية للعمليات الإقليمية:", useCases: [{ title: "استقبال العملاء بلغات متعددة", description: "تقديم نماذج وتجارب خدمة متسقة مع توجيه الطلبات إلى فريق اللغة أو السوق المناسب." }, { title: "مركز عمليات إقليمي", description: "منح الفرق الموزعة رؤية مشتركة للمهام ومستويات الخدمة والاستثناءات مع الحفاظ على الملكية المحلية." }, { title: "إجراءات بيانات تراعي الخصوصية", description: "تصميم خطوات الجمع والوصول والاحتفاظ والمراجعة وفق المتطلبات التي تحددها مؤسستكم ومستشاروكم." }, { title: "بوابة للشركاء والموردين", description: "توفير مكان مضبوط للشركاء الإقليميين لتقديم المستندات ومتابعة الطلبات والوصول إلى المعلومات الحديثة." }, { title: "تقارير بين الأنظمة", description: "جمع بيانات مختارة من الأنظمة المعتمدة في رؤى تشغيلية دون تجميع يدوي لجداول البيانات." }, { title: "مساعد معرفة داخلي", description: "مساعدة الموظفين في الوصول إلى إرشادات معتمدة وملائمة للسوق وتوجيه الطلبات غير الواضحة إلى المسؤول." }], whyRaanzlrTitle: "ماذا تقدّم Raanzlr للفرق الأوروبية؟", whyRaanzlr: ["التعامل مع أوروبا كمنطقة متعددة الأسواق لا كدولة واحدة", "تخطيط التعدد اللغوي منذ البداية", "هندسة عملية تراعي الخصوصية", "نطاق واضح للاحتياجات العامة والمحلية", "تكامل الأنظمة للعمليات الموزعة", "تنفيذ تشاركي مع الفرق والمستشارين"], faqTitle: "أسئلة شائعة عن أتمتة الذكاء الاصطناعي في أوروبا",
+      faqs: [{ q: "هل تعملون في دول أوروبية متعددة؟", a: "نعم. تناسب خدماتنا الفرق الموزعة، ونخطط للغة والإجراءات المحلية واحتياجات أصحاب المصلحة ضمن مرحلة الاستكشاف." }, { q: "هل تبنون أنظمة متعددة اللغات؟", a: "نعم. نصمم بنية اللغة وإجراءات المحتوى والواجهات والدعم وفق الجماهير التي تخدمونها." }, { q: "هل منتجاتكم متوافقة مع GDPR؟", a: "يعتمد الامتثال على سياق المعالجة والحوكمة والتقييم القانوني كاملاً. نبني ضوابط تقنية تراعي الخصوصية، بينما يحدد مستشاروكم القانونيون والخصوصية الامتثال." }, { q: "هل يمكنكم ربط منصاتنا الحالية؟", a: "نقيّم واجهات API وتدفقات البيانات والملكية ومتطلبات الأمان قبل تحديد أسلوب التكامل." }, { q: "هل يدعم نظام واحد الفرق العامة والمحلية؟", a: "نعم. يمكننا تصميم أسس مشتركة مع أدوار ومحتوى وصلاحيات واختلافات إجرائية محلية عند الحاجة." }, { q: "كيف تبدأ المشاريع؟", a: "نبدأ بالاكتشاف لفهم المستخدمين والأسواق والبيانات والاعتمادات وأفضل تسليم أولي مفيد." }], ctaTitle: "ابنوا لأوروبا مع الحفاظ على السياق المحلي", ctaDescription: "ناقشوا مبادرة في الذكاء الاصطناعي أو الأتمتة أو البرمجيات المخصصة مصممة للغات والفرق وواقع التشغيل في أسواقكم الأوروبية."
     }
   },
 
