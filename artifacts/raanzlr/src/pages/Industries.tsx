@@ -27,8 +27,8 @@ const INDUSTRIES = [
   {
     icon: Heart,
     key: "healthcare",
-    en: { title: "Healthcare", desc: "Patient intake automation, appointment scheduling bots, medical record summarization, and HIPAA-compliant AI tools for clinics and hospitals across the region.", tags: ["Appointment Bots", "Record Summarization", "Patient Intake", "Compliance"] },
-    ar: { title: "الرعاية الصحية", desc: "أتمتة استقبال المرضى، روبوتات جدولة المواعيد، تلخيص السجلات الطبية، وأدوات ذكاء اصطناعي متوافقة للعيادات والمستشفيات.", tags: ["روبوتات المواعيد", "تلخيص السجلات", "استقبال المرضى", "الامتثال"] },
+    en: { title: "Healthcare", desc: "Patient intake automation, appointment scheduling bots, medical record summarization, and AI tools for clinics and hospitals across the region.", tags: ["Appointment Bots", "Record Summarization", "Patient Intake", "Compliance"] },
+    ar: { title: "الرعاية الصحية", desc: "أتمتة استقبال المرضى، روبوتات جدولة المواعيد، تلخيص السجلات الطبية، وأدوات ذكاء اصطناعي للعيادات والمستشفيات.", tags: ["روبوتات المواعيد", "تلخيص السجلات", "استقبال المرضى", "الامتثال"] },
     image: "/industries/healthcare.webp",
   },
   {
