@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
+import HeroIn from "./HeroIn";
 
 /**
  * Rotating hero headline — typewriter.
  *
- * Types a phrase out character by character, holds, deletes it, then types the
- * next one. The `lead` renders in metallic chrome and the emphasized `accent`
+ * The first phrase is complete in the prerendered HTML and paints with the
+ * page. After a pause it is deleted, and the next one is typed character by
+ * character, then held. The `lead` renders in metallic chrome and the emphasized `accent`
  * carries the animated gradient sweep + glow (`.hero-accent` in index.css). A
  * blinking caret (`.type-caret`) trails the text.
  *
@@ -36,10 +38,12 @@ const PHRASES_EN: Phrase[] = [
 
 const TYPE_MS = 55; // per-character while typing
 const DELETE_MS = 26; // per-character while deleting
-const HOLD_FULL_MS = 1800; // pause once a phrase is fully typed
+const HOLD_FULL_MS = 2600; // pause while a finished phrase is on screen
 const HOLD_EMPTY_MS = 360; // pause once cleared, before the next phrase
 const REDUCED_ROTATE_MS = 3600; // plain crossfade interval when motion is reduced
 const SEP = " ";
+
+const fullText = (p: Phrase) => `${p.lead}${SEP}${p.accent}`;
 
 type Phase = "typing" | "hold" | "deleting";
 
@@ -67,18 +71,20 @@ export default function HeroHeadline({
   const reduce = useReducedMotion();
 
   const [pIdx, setPIdx] = useState(0);
-  const [count, setCount] = useState(0);
-  const [phase, setPhase] = useState<Phase>("typing");
+  // Starts on the finished first phrase, not on an empty line: the headline has
+  // to be readable before any JavaScript runs.
+  const [count, setCount] = useState(() => fullText(phrases[0]).length);
+  const [phase, setPhase] = useState<Phase>("hold");
 
   const phrase = phrases[pIdx] ?? phrases[0];
   const leadLen = phrase.lead.length;
-  const full = `${phrase.lead}${SEP}${phrase.accent}`;
+  const full = fullText(phrase);
 
   // Restart cleanly when the language switches.
   useEffect(() => {
     setPIdx(0);
-    setCount(0);
-    setPhase("typing");
+    setCount(fullText((isAr ? PHRASES_AR : PHRASES_EN)[0]).length);
+    setPhase("hold");
   }, [isAr]);
 
   // Reduced motion: no typing — just cycle phrases on a gentle interval.
@@ -132,12 +138,7 @@ export default function HeroHeadline({
   const accentShown = shown.length > leadLen ? shown.slice(leadLen) : "";
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, delay: 0.1 }}
-      className={size === "compact" ? "mt-3" : "mt-6"}
-    >
+    <HeroIn className={size === "compact" ? "mt-3" : "mt-6"}>
       {/*
         Every phrase is rendered invisibly into the same grid cell, so the
         container is permanently as tall as the tallest phrase wraps at the
@@ -198,6 +199,6 @@ export default function HeroHeadline({
           />
         ))}
       </div>
-    </motion.div>
+    </HeroIn>
   );
 }

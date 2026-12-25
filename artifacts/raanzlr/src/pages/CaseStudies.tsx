@@ -1,9 +1,9 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { ArrowUpRight, TrendingUp } from "lucide-react";
 import { Link } from "../components/LocalizedLink";
 import { useLang } from "../contexts/LanguageContext";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import SEO from "../components/SEO";
@@ -35,20 +35,17 @@ export default function CaseStudies() {
         <div className="absolute inset-0 bg-radial-fade" />
         <div className="noise absolute inset-0" />
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8 w-full py-16 sm:py-20">
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300">
+          <HeroIn className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300">
             <TrendingUp className="h-3.5 w-3.5" /> {isAr ? "سيناريوهات الحلول" : "SOLUTION SCENARIOS"}
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}
-            className="mt-6 max-w-4xl font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.04] tracking-tighter text-chrome">
+          </HeroIn>
+          <HeroIn as="h1" delay={0.1} className="mt-6 max-w-4xl font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.04] tracking-tighter text-chrome">
             {isAr ? "سيناريوهات حلول لمشكلات تشغيلية شائعة" : "Solution scenarios for common business problems"}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25 }}
-            className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65">
+          </HeroIn>
+          <HeroIn as="p" delay={0.25} className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65">
             {isAr
               ? "هذه سيناريوهات توضيحية، ولا تصف مشاريع نفذناها لعملاء. يأخذ كل سيناريو مشكلة تشغيلية شائعة، ويشرح كيف نصمم لها نظاماً ومتى يتدخل الموظف."
               : "These are illustrative scenarios, not client projects. Each one takes a common operations problem and explains how we would design a system for it, and when a person steps in."}
-          </motion.p>
+          </HeroIn>
         </div>
       </section>
 

@@ -1,10 +1,10 @@
 import React from "react";
 import { useParams } from "react-router-dom";
 import { Link, Navigate } from "../components/LocalizedLink";
-import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, TrendingUp } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import SEO from "../components/SEO";
@@ -55,11 +55,7 @@ export default function CaseStudyDetail() {
         <div className="noise absolute inset-0" />
 
         <div className="relative mx-auto max-w-5xl px-6 lg:px-8 w-full">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <HeroIn>
             <Link
               to="/case-studies"
               className="inline-flex items-center gap-2 text-xs font-mono-accent uppercase tracking-[0.18em] text-foreground/50 hover:text-cyan-300 transition-colors mb-6"
@@ -67,14 +63,9 @@ export default function CaseStudyDetail() {
               <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
               {isAr ? "العودة إلى سيناريوهات الحلول" : "Back to solution scenarios"}
             </Link>
-          </motion.div>
+          </HeroIn>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex flex-wrap items-center gap-3 mb-5"
-          >
+          <HeroIn delay={0.1} className="flex flex-wrap items-center gap-3 mb-5">
             <span className="text-[10px] font-mono-accent uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-cyan-400/40 text-cyan-300 bg-cyan-400/10">
               {isAr ? study.tag.ar : study.tag.en}
             </span>
@@ -84,16 +75,11 @@ export default function CaseStudyDetail() {
             <span className="text-[10px] font-mono-accent uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-foreground/15 text-foreground/70">
               {isAr ? "سيناريو توضيحي" : "Illustrative scenario"}
             </span>
-          </motion.div>
+          </HeroIn>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight text-chrome max-w-4xl"
-          >
+          <HeroIn as="h1" delay={0.15} className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight text-chrome max-w-4xl">
             {isAr ? study.title.ar : study.title.en}
-          </motion.h1>
+          </HeroIn>
         </div>
       </section>
 

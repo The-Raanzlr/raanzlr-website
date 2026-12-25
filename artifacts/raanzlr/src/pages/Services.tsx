@@ -1,9 +1,9 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { Link } from "../components/LocalizedLink";
 import { Bot, Workflow, Globe2, Smartphone, Sparkles, PlugZap, LayoutDashboard, PenTool, ShieldCheck, ArrowUpRight } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import Heartbeat from "../components/Heartbeat";
@@ -69,22 +69,18 @@ export default function Services() {
         <div className="absolute -top-20 right-0 h-[420px] w-[420px] rounded-full bg-blue-600/10 blur-[120px]" />
         <div className="noise absolute inset-0" />
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8 w-full py-16 sm:py-20">
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300">
+          <HeroIn className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300">
             {t.services.eyebrow}
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}
-            className="mt-6 max-w-4xl font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-tighter text-chrome">
+          </HeroIn>
+          <HeroIn as="h1" delay={0.1} className="mt-6 max-w-4xl font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-tighter text-chrome">
             {t.services.title}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25 }}
-            className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65">
+          </HeroIn>
+          <HeroIn as="p" delay={0.25} className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65">
             {t.services.sub}
-          </motion.p>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.35 }}
-            className="mt-4 max-w-2xl text-sm md:text-base text-foreground/50 leading-relaxed">
+          </HeroIn>
+          <HeroIn as="p" delay={0.35} className="mt-4 max-w-2xl text-sm md:text-base text-foreground/50 leading-relaxed">
             {t.services.intro}
-          </motion.p>
+          </HeroIn>
         </div>
       </section>
 

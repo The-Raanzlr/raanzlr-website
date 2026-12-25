@@ -28,6 +28,7 @@ import {
 import { useLang } from "../contexts/LanguageContext";
 import { translations } from "../lib/translations";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import SEO from "../components/SEO";
@@ -136,11 +137,7 @@ export default function ServiceDetail() {
         <div className="noise absolute inset-0" />
 
         <div className="relative mx-auto max-w-6xl px-6 lg:px-8 w-full py-16 sm:py-20">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <HeroIn>
             <Link
               to="/services"
               className="inline-flex items-center gap-2 text-xs font-mono-accent uppercase tracking-[0.18em] text-foreground/50 hover:text-cyan-300 transition-colors mb-8"
@@ -148,7 +145,7 @@ export default function ServiceDetail() {
               <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
               {isAr ? "العودة إلى الخدمات" : "Back to Services"}
             </Link>
-          </motion.div>
+          </HeroIn>
 
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -159,12 +156,7 @@ export default function ServiceDetail() {
             <Icon className="h-8 w-8 text-cyan-300" />
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.12 }}
-            className="mb-4"
-          >
+          <HeroIn delay={0.12} className="mb-4">
             <span
               className={`inline-flex items-center gap-1.5 text-[10px] font-mono-accent uppercase tracking-[0.2em] px-2.5 py-1 rounded-full border ${
                 service.tier === "high"
@@ -180,39 +172,24 @@ export default function ServiceDetail() {
                 ? "متاح"
                 : t.services.standard}
             </span>
-          </motion.div>
+          </HeroIn>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.18 }}
-            className="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.04] tracking-tighter text-chrome max-w-3xl"
-          >
+          <HeroIn as="h1" delay={0.18} className="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.04] tracking-tighter text-chrome max-w-3xl">
             {service.title}
-          </motion.h1>
+          </HeroIn>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65 leading-relaxed"
-          >
+          <HeroIn as="p" delay={0.3} className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65 leading-relaxed">
             {rich?.tagline ?? service.desc}
-          </motion.p>
+          </HeroIn>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            className="mt-8 flex flex-wrap gap-4"
-          >
+          <HeroIn delay={0.45} className="mt-8 flex flex-wrap gap-4">
             <MagneticButton to={`/contact?service=${encodeURIComponent(service.title)}`}>
               {t.cta.requestService}
             </MagneticButton>
             <MagneticButton to="/case-studies" variant="ghost">
               {isAr ? "سيناريوهات الحلول" : "Solution scenarios"}
             </MagneticButton>
-          </motion.div>
+          </HeroIn>
         </div>
       </section>
 

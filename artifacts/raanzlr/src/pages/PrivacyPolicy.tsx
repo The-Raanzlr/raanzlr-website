@@ -1,8 +1,8 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { Shield, Eye, Lock, UserCheck, Mail } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
 import { Reveal } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import SEO from "../components/SEO";
@@ -39,14 +39,12 @@ export default function PrivacyPolicy() {
       <section className="relative pt-36 pb-16 overflow-hidden">
         <div className="absolute inset-0 bg-grid opacity-40" />
         <div className="relative mx-auto max-w-4xl px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300 mb-6">
+          <HeroIn className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300 mb-6">
             <Shield className="h-3.5 w-3.5" /> {isAr ? "سياسة الخصوصية" : "PRIVACY POLICY"}
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-chrome">
+          </HeroIn>
+          <HeroIn as="h1" delay={0.1} className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-chrome">
             {isAr ? "سياسة الخصوصية" : "Privacy Policy"}
-          </motion.h1>
+          </HeroIn>
           <p className="mt-4 text-sm text-foreground/40 font-mono-accent">
             {isAr ? "آخر تحديث:" : "Last updated:"} {lastUpdated}
           </p>

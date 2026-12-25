@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import Heartbeat from "../components/Heartbeat";
@@ -113,11 +114,7 @@ export default function MarketDetail() {
         <div className="absolute -top-20 right-1/4 h-[500px] w-[500px] rounded-full bg-cyan-400/10 blur-[120px]" />
 
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8 w-full py-16 sm:py-20">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <HeroIn>
             <Link
               to={localizedPath("/markets")}
               className="inline-flex items-center gap-2 text-xs font-mono-accent uppercase tracking-[0.18em] text-foreground/50 hover:text-cyan-300 transition-colors mb-6"
@@ -125,17 +122,12 @@ export default function MarketDetail() {
               <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
               {isAr ? "العودة إلى الأسواق" : "Back to Markets"}
             </Link>
-          </motion.div>
+          </HeroIn>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300"
-          >
+          <HeroIn delay={0.1} className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300">
             <Globe2 className="h-3.5 w-3.5" /> 
             {content.region}
-          </motion.div>
+          </HeroIn>
 
           <div className="mt-6 flex items-center gap-5">
             <motion.div
@@ -150,56 +142,31 @@ export default function MarketDetail() {
                 <div className="absolute inset-0 bg-gradient-to-t from-background/25 via-transparent to-white/10 pointer-events-none" aria-hidden />
               </div>
             </motion.div>
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.25 }}
-              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-tighter text-chrome"
-            >
+            <HeroIn as="h1" delay={0.25} className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-tighter text-chrome">
               {content.heroTitle}
-            </motion.h1>
+            </HeroIn>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            className="mt-6 flex items-center gap-2 text-foreground/50"
-          >
+          <HeroIn delay={0.35} className="mt-6 flex items-center gap-2 text-foreground/50">
             <MapPin className="h-4 w-4 text-cyan-400" />
             <span className="text-sm">{content.cities}</span>
-          </motion.div>
+          </HeroIn>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.45 }}
-            className="mt-6 max-w-3xl text-base md:text-lg text-foreground/65 leading-relaxed"
-          >
+          <HeroIn as="p" delay={0.45} className="mt-6 max-w-3xl text-base md:text-lg text-foreground/65 leading-relaxed">
             {content.heroDescription}
-          </motion.p>
+          </HeroIn>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.55 }}
-            className="mt-10 flex flex-wrap gap-4"
-          >
+          <HeroIn delay={0.55} className="mt-10 flex flex-wrap gap-4">
             <MagneticButton to="/contact" ctaLocation="market_hero">
               {isAr ? "تواصل معنا" : "Get Started"}
             </MagneticButton>
             <MagneticButton to="/contact" variant="ghost">
               {isAr ? "تواصل معنا" : "Get in Touch"}
             </MagneticButton>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.7 }}
-            className="mt-10"
-          >
+          </HeroIn>
+          <HeroIn delay={0.7} className="mt-10">
             <Heartbeat className="w-48 h-8" />
-          </motion.div>
+          </HeroIn>
         </div>
       </section>
 

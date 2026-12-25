@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { MapPin, Rocket, ShieldCheck, Headphones } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
 import { Link } from "../components/LocalizedLink";
+import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
 import Heartbeat from "../components/Heartbeat";
@@ -46,21 +47,18 @@ export default function About() {
         <div className="absolute inset-0 bg-grid opacity-30" />
 
         <motion.div style={{ y: textY, opacity }} className="relative mx-auto max-w-7xl px-6 lg:px-8 w-full py-28 md:py-32">
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300">
+          <HeroIn className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300">
             {t.about.eyebrow}
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.12 }}
-            className="mt-6 max-w-4xl font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-tighter text-chrome">
+          </HeroIn>
+          <HeroIn as="h1" delay={0.12} className="mt-6 max-w-4xl font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-tighter text-chrome">
             {t.about.title}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.3 }}
-            className="mt-6 max-w-2xl text-base md:text-lg text-foreground/75 leading-relaxed">
+          </HeroIn>
+          <HeroIn as="p" delay={0.3} className="mt-6 max-w-2xl text-base md:text-lg text-foreground/75 leading-relaxed">
             {t.about.sub}
-          </motion.p>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.5 }} className="mt-10">
+          </HeroIn>
+          <HeroIn delay={0.5} className="mt-10">
             <Heartbeat className="w-56 sm:w-64 h-10" />
-          </motion.div>
+          </HeroIn>
         </motion.div>
       </section>
 

@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { Mail, MapPin, Activity, ChevronDown } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
+import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import { Reveal } from "../components/Reveal";
 import Heartbeat from "../components/Heartbeat";
@@ -180,20 +181,16 @@ export default function Contact() {
         <div className="absolute inset-0 bg-radial-fade" />
         <div className="absolute -top-40 right-1/4 h-[460px] w-[460px] rounded-full bg-cyan-400/10 blur-[110px]" />
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8 w-full">
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300">
+          <HeroIn className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300">
             {t.contact.eyebrow}
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.12 }}
-            className="mt-6 max-w-4xl font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-tighter text-chrome">
+          </HeroIn>
+          <HeroIn as="h1" delay={0.12} className="mt-6 max-w-4xl font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-tighter text-chrome">
             {t.contact.title}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.28 }}
-            className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65">
+          </HeroIn>
+          <HeroIn as="p" delay={0.28} className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65">
             {t.contact.sub}
-          </motion.p>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.4 }}
-            className="mt-8 max-w-3xl space-y-5">
+          </HeroIn>
+          <HeroIn delay={0.4} className="mt-8 max-w-3xl space-y-5">
             {/* The page was 206 words with no h2 at all. These two blocks
                 answer the questions a buyer actually has before writing:
                 what happens next, and what to include. */}
@@ -217,7 +214,7 @@ export default function Contact() {
                   : "The problem you are trying to solve, the systems you run today, and any deadline the project has to meet. You do not need a written specification — a description of the current situation is enough to start a useful conversation."}
               </p>
             </div>
-          </motion.div>
+          </HeroIn>
         </div>
       </section>
 

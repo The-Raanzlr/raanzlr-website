@@ -1,5 +1,4 @@
 import React, { useId, useState } from "react";
-import { motion } from "framer-motion";
 import { Bot, Workflow, Globe2, Smartphone, Sparkles, PlugZap, LayoutDashboard, PenTool, ShieldCheck, Clock, TrendingUp, Award, Languages, ArrowRight, ChevronDown } from "lucide-react";
 import { Link } from "../components/LocalizedLink";
 import { useLang } from "../contexts/LanguageContext";
@@ -8,6 +7,7 @@ import HeroHeadline from "../components/HeroHeadline";
 import AgentConsole from "../components/AgentConsole";
 import MagneticButton from "../components/MagneticButton";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import Heartbeat from "../components/Heartbeat";
 import SEO from "../components/SEO";
@@ -102,10 +102,9 @@ export default function Home() {
               <div className="mt-3">
                 <HeroHeadline isAr={isAr} size="compact" />
               </div>
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25 }}
-                className="mt-7 max-w-xl text-base md:text-lg leading-relaxed text-foreground/65">
+              <HeroIn as="p" delay={0.25} className="mt-7 max-w-xl text-base md:text-lg leading-relaxed text-foreground/65">
                 {t.home.heroSub}
-              </motion.p>
+              </HeroIn>
               <div className="mt-7 hidden flex-wrap items-center gap-x-3 gap-y-2 font-mono-accent text-xs uppercase tracking-[0.22em] text-foreground/50 sm:flex">
                 {t.home.heroChips.map((c, i) => (
                   <React.Fragment key={i}>
@@ -115,8 +114,7 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }}
-              className="flex flex-col gap-5 lg:items-end">
+            <HeroIn delay={0.4} className="flex flex-col gap-5 lg:items-end">
               <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                 <MagneticButton to="/contact" testId="hero-cta-getstarted" ctaLocation="home_hero">
                   {isAr ? "احصل على استشارة مجانية" : t.cta.getStarted} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
@@ -125,7 +123,7 @@ export default function Home() {
                   {t.cta.learnMore}
                 </MagneticButton>
               </div>
-            </motion.div>
+            </HeroIn>
           </div>
 
           <p className="mt-10 max-w-2xl text-sm leading-relaxed text-foreground/55">

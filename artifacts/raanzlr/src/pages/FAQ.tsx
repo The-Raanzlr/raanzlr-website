@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from "react";
-import { motion } from "framer-motion";
 import { HelpCircle, Search, ChevronDown } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import SEO from "../components/SEO";
@@ -125,19 +125,16 @@ export default function FAQ() {
         <div className="absolute inset-0 bg-radial-fade" />
         <div className="noise absolute inset-0" />
         <div className="relative mx-auto max-w-5xl px-6 lg:px-8 w-full py-16 sm:py-20">
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300">
+          <HeroIn className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300">
             <HelpCircle className="h-3.5 w-3.5" /> {isAr ? "الأسئلة الشائعة" : "FAQ"}
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}
-            className="mt-6 max-w-3xl font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.04] tracking-tighter text-chrome">
+          </HeroIn>
+          <HeroIn as="h1" delay={0.1} className="mt-6 max-w-3xl font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.04] tracking-tighter text-chrome">
             {isAr ? "الأسئلة الشائعة" : "Frequently Asked Questions"}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25 }}
-            className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65">
+          </HeroIn>
+          <HeroIn as="p" delay={0.25} className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65">
             {isAr ? "إجابات واضحة على أكثر الأسئلة التي نتلقاها. إذا لم تجد الإجابة التي تبحث عنها، يسعدنا مناقشة احتياجاتك مباشرة ومساعدتك في اختيار الحل الأنسب." : "Quick, clear answers to the most common questions about our services, pricing, process, and support."}
-          </motion.p>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }} className="mt-8 max-w-xl">
+          </HeroIn>
+          <HeroIn delay={0.4} className="mt-8 max-w-xl">
             <div className="relative">
               <Search className="absolute left-4 rtl:left-auto rtl:right-4 top-1/2 -translate-y-1/2 h-5 w-5 text-foreground/40" />
               <input
@@ -148,7 +145,7 @@ export default function FAQ() {
                 className="w-full rounded-full border border-foreground/15 bg-foreground/[0.02] px-12 py-4 text-foreground placeholder:text-foreground/40 focus:border-cyan-400/50 focus:outline-none transition-colors"
               />
             </div>
-          </motion.div>
+          </HeroIn>
         </div>
       </section>
 

@@ -376,12 +376,13 @@ export default function AgentConsole() {
           ))}
         </div>
 
-        {/* transcript */}
+        {/* transcript. Fixed height on phones, like the trace below: both used to
+            grow as the demo played and pushed the rest of the page down. */}
         <div className="flex min-w-0 flex-col">
           <div
             ref={chatRef}
             aria-live="polite"
-            className="flex min-h-[260px] flex-1 flex-col gap-3 overflow-y-auto p-4 lg:max-h-[430px] lg:min-h-[380px] lg:p-5"
+            className="flex h-[360px] flex-col gap-3 overflow-y-auto p-4 lg:h-auto lg:max-h-[430px] lg:min-h-[380px] lg:flex-1 lg:p-5"
           >
             {messages.map(({ step, key }) => {
               const body = step[locale] ?? step.en ?? "";
@@ -452,7 +453,7 @@ export default function AgentConsole() {
         {/* execution trace */}
         <div
           ref={traceRef}
-          className="flex max-h-[250px] flex-col overflow-y-auto border-t border-foreground/10 bg-foreground/[0.02] p-3.5 lg:max-h-[430px] lg:border-t-0 lg:border-s"
+          className="flex h-[250px] flex-col overflow-y-auto border-t border-foreground/10 bg-foreground/[0.02] p-3.5 lg:h-auto lg:max-h-[430px] lg:border-t-0 lg:border-s"
         >
           <span className={`mb-2.5 ${eyebrow}`}>
             {isAr ? "// سجل التنفيذ" : "// execution trace"}
