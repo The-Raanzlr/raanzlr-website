@@ -18,7 +18,7 @@
  * Output layout is directory-index style — dist/en/faq/index.html — which
  * Vercel serves at /en/faq under `"trailingSlash": false`.
  */
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -140,6 +140,26 @@ function postsPayload(posts) {
   return `<script>window.__RAANZLR_POSTS__=${json}</script>`;
 }
 
+/**
+ * Fonts each locale paints above the fold. Preloading them lets the first paint
+ * use the real typeface instead of reflowing the page when it arrives.
+ */
+const FIRST_PAINT_FONTS = {
+  en: ["manrope-latin", "space-grotesk-latin"],
+  ar: ["tajawal-arabic-400", "tajawal-arabic-700"],
+};
+
+function fontPreloads(locale) {
+  const assets = readdirSync(join(DIST, "assets"));
+  return FIRST_PAINT_FONTS[locale]
+    .map((name) => {
+      const file = assets.find((f) => f.startsWith(`${name}-`) && /^[\w-]{8}\.woff2$/.test(f.slice(name.length + 1)));
+      if (!file) throw new Error(`prerender: font ${name} not found in dist/assets — aborting.`);
+      return `\n    <link rel="preload" as="font" type="font/woff2" href="/assets/${file}" crossorigin />`;
+    })
+    .join("");
+}
+
 async function main() {
   const { render, ROUTES, LOCALES, localeUrl, loadPosts, makeRoutes, relatedPosts, toCardPost } =
     await import(SSR_ENTRY);
@@ -171,10 +191,12 @@ async function main() {
     }
   }
 
-  const compose = (rendered, payload = "") =>
+  const preloads = Object.fromEntries(LOCALES.map((locale) => [locale, fontPreloads(locale)]));
+
+  const compose = (rendered, payload = "", locale = "en") =>
     template
       .replace(HTML_TAG_RE, literal(`<html ${rendered.htmlAttributes}>`))
-      .replace(SEO_BLOCK_RE, literal(rendered.head))
+      .replace(SEO_BLOCK_RE, literal(rendered.head + preloads[locale]))
       .replace(
         ROOT_RE,
         literal(`<div id="root" data-ssr="true">${rendered.html}</div>${payload}`),
@@ -232,7 +254,7 @@ async function main() {
 
       writeFile(
         join(locale, route.path === "/" ? "" : route.path, "index.html"),
-        compose(rendered, payloadFor(route.path)),
+        compose(rendered, payloadFor(route.path), locale),
       );
       written++;
     }
