@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Link, Navigate } from "../components/LocalizedLink";
-import { motion } from "framer-motion";
 import { ArrowLeft, Clock, CalendarDays, ArrowRight, ChevronDown } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
 import { Reveal } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
+import CoverImage from "../components/CoverImage";
 import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import SEO from "../components/SEO";
@@ -442,11 +443,11 @@ export default function InsightPost() {
       {/* Hero */}
       <section className="relative min-h-[55vh] flex items-end overflow-hidden pt-28 sm:pt-32 pb-14">
         <div className="absolute inset-0">
-          <img
-            src={post.image}
+          <CoverImage
+            priority
+            url={post.image}
             alt={isAr ? post.title.ar : post.title.en}
-            loading="eager"
-            fetchPriority="high"
+            sizes="100vw"
             className="w-full h-full object-cover opacity-40"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background/75 via-background/55 to-background/20 dark:from-background dark:via-background/80 dark:to-background/40" />
@@ -455,11 +456,7 @@ export default function InsightPost() {
         <div className="noise absolute inset-0" />
 
         <div className="relative mx-auto max-w-4xl px-6 lg:px-8 w-full">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <HeroIn>
             <Link
               to="/insights"
               className="inline-flex items-center gap-2 text-xs font-mono-accent uppercase tracking-[0.18em] text-foreground/50 hover:text-cyan-300 transition-colors mb-6"
@@ -467,14 +464,9 @@ export default function InsightPost() {
               <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
               {isAr ? "العودة إلى المدونة" : "Back to Insights"}
             </Link>
-          </motion.div>
+          </HeroIn>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex flex-wrap items-center gap-3 mb-5"
-          >
+          <HeroIn delay={0.1} className="flex flex-wrap items-center gap-3 mb-5">
             <span className="text-[10px] font-mono-accent uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-cyan-400/40 text-cyan-300 bg-cyan-400/10">
               {isAr ? post.tag.ar : post.tag.en}
             </span>
@@ -486,25 +478,15 @@ export default function InsightPost() {
               <CalendarDays className="h-3.5 w-3.5" />
               {fmt(post.date)}
             </span>
-          </motion.div>
+          </HeroIn>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight text-chrome"
-          >
+          <HeroIn as="h1" delay={0.15} className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight text-chrome">
             {isAr ? post.title.ar : post.title.en}
-          </motion.h1>
+          </HeroIn>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.28 }}
-            className="mt-4 text-lg text-foreground/65 leading-relaxed max-w-3xl"
-          >
+          <HeroIn as="p" delay={0.28} className="mt-4 text-lg text-foreground/65 leading-relaxed max-w-3xl">
             {isAr ? post.excerpt.ar : post.excerpt.en}
-          </motion.p>
+          </HeroIn>
         </div>
       </section>
 
@@ -716,11 +698,10 @@ export default function InsightPost() {
                     className="group relative overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/[0.02] hover:border-cyan-400/25 transition-colors h-full flex flex-col block"
                   >
                     <div className="relative h-40 overflow-hidden">
-                      <img
-                        loading="lazy"
-                        decoding="async"
-                        src={p.image}
+                      <CoverImage
+                        url={p.image}
                         alt={isAr ? p.title.ar : p.title.en}
+                        sizes="(min-width: 640px) 33vw, 100vw"
                         className="w-full h-full object-cover opacity-100 group-hover:scale-105 transition-all duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background hidden dark:block" />

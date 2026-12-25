@@ -5,6 +5,8 @@ import { useParams } from "react-router-dom";
 import { Link } from "../components/LocalizedLink";
 import { useLang } from "../contexts/LanguageContext";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
+import CoverImage from "../components/CoverImage";
 import PulseDivider from "../components/PulseDivider";
 import SEO from "../components/SEO";
 import { itemListSchema } from "../lib/pageSchema";
@@ -387,20 +389,17 @@ export default function Insights() {
         <div className="absolute inset-0 bg-radial-fade" />
         <div className="noise absolute inset-0" />
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8 w-full py-16 sm:py-20">
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300">
+          <HeroIn className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300">
             <BookOpen className="h-3.5 w-3.5" /> {isAr ? "المدونة والرؤى" : "INSIGHTS & BLOG"}
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}
-            className="mt-6 max-w-3xl font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.04] tracking-tighter text-chrome">
+          </HeroIn>
+          <HeroIn as="h1" delay={0.1} className="mt-6 max-w-3xl font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.04] tracking-tighter text-chrome">
             {isAr ? "المدونة والرؤى" : "Blog & Insights"}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25 }}
-            className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65">
+          </HeroIn>
+          <HeroIn as="p" delay={0.25} className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65">
             {isAr
               ? "نشارك في هذه المدونة مقالات ورؤى حول الذكاء الاصطناعي، وأتمتة الأعمال، وتطوير البرمجيات، وتكامل الأنظمة. هدفنا تبسيط المفاهيم التقنية، واستعراض أفضل الممارسات، ومناقشة الأفكار التي تساعد الشركات على الاستفادة من التقنيات الحديثة في أعمالها."
               : "We share articles and insights on artificial intelligence, business automation, software development, and systems integration. Our goal is to simplify technical concepts, review best practices, and discuss ideas that help companies leverage modern technologies in their operations."}
-          </motion.p>
+          </HeroIn>
         </div>
       </section>
 
@@ -410,11 +409,11 @@ export default function Insights() {
       {featured && pageSafe === 1 && (
         <section className="relative py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
-            <Reveal>
+            <HeroIn delay={0.35}>
               <Link to={`/insights/${featured.slug}`} className="group relative overflow-hidden rounded-3xl border border-foreground/10 bg-foreground/[0.02] hover:border-cyan-400/20 transition-colors block">
                 <div className="grid lg:grid-cols-2">
                   <div className="relative h-64 lg:h-auto overflow-hidden">
-                    <img src={featured.image} alt={isAr ? featured.title.ar : featured.title.en} className="w-full h-full object-cover opacity-100 group-hover:scale-105 transition-all duration-700"  loading="lazy" decoding="async" />
+                    <CoverImage priority url={featured.image} alt={isAr ? featured.title.ar : featured.title.en} sizes="(min-width: 1024px) 50vw, 100vw" className="w-full h-full object-cover opacity-100 group-hover:scale-105 transition-all duration-700" />
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent to-background/60 dark:to-background/80 lg:bg-gradient-to-b hidden dark:block" />
                   </div>
                   <div className="p-8 sm:p-10 flex flex-col justify-center">
@@ -438,7 +437,7 @@ export default function Insights() {
                   </div>
                 </div>
               </Link>
-            </Reveal>
+            </HeroIn>
           </div>
         </section>
       )}
@@ -451,7 +450,7 @@ export default function Insights() {
               <StaggerItem key={post.slug}>
                 <Link to={`/insights/${post.slug}`} className="group relative overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/[0.02] hover:border-cyan-400/25 transition-colors h-full flex flex-col block">
                   <div className="relative h-44 overflow-hidden">
-                    <img src={post.image} alt={isAr ? post.title.ar : post.title.en} className="w-full h-full object-cover opacity-100 group-hover:scale-105 transition-all duration-500"  loading="lazy" decoding="async" />
+                    <CoverImage url={post.image} alt={isAr ? post.title.ar : post.title.en} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="w-full h-full object-cover opacity-100 group-hover:scale-105 transition-all duration-500" />
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background hidden dark:block" />
                     <div className="absolute top-3 left-3 rtl:left-auto rtl:right-3">
                       <span className="text-[10px] font-mono-accent uppercase tracking-[0.15em] px-2.5 py-1 rounded-full border border-cyan-400/35 text-cyan-300 bg-cyan-400/10">
