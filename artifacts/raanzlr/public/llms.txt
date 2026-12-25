@@ -9,6 +9,7 @@ Languages: Arabic (including RTL interfaces), English, Turkish.
 ## Services
 
 - [AI Agents & Chatbots](https://raanzlr.com/en/services/ai-chatbots): Multilingual agents for WhatsApp, web and Instagram that answer questions, qualify leads, book appointments, and hand over to a person when they should.
+- [WhatsApp Bot for Businesses in Saudi Arabia](https://raanzlr.com/en/whatsapp-bot-saudi-arabia): What a custom WhatsApp bot does, when a ready-made platform is enough, how the cost is worked out, and what Meta's terms allow.
 - [Workflow Automation](https://raanzlr.com/en/services/workflow-automation): Business process automation built on n8n, Make and custom pipelines.
 - [Custom Software & Web Applications](https://raanzlr.com/en/services/web-development): Custom software, full-stack web platforms and SaaS applications.
 - [Mobile Apps](https://raanzlr.com/en/services/mobile-apps): iOS and Android applications, including AI features.
@@ -55,6 +56,7 @@ Every page above exists in Arabic at the same path under `/ar` instead of `/en`,
 - [الرئيسية](https://raanzlr.com/ar): Homepage in Arabic.
 - [الخدمات](https://raanzlr.com/ar/services): Services in Arabic.
 - [السعودية](https://raanzlr.com/ar/markets/saudi-arabia): The Saudi Arabia page in Arabic.
+- [بوت واتساب للشركات في السعودية](https://raanzlr.com/ar/whatsapp-bot-saudi-arabia): The WhatsApp bot page in Arabic.
 - [الأسئلة الشائعة](https://raanzlr.com/ar/faq): FAQ in Arabic.
 
 ## Notes for citation
