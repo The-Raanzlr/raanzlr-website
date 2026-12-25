@@ -6,12 +6,13 @@ import { useLang } from "../contexts/LanguageContext";
 import { trackCta, trackEmailClick, trackSocialClick } from "../lib/analytics";
 import Heartbeat from "./Heartbeat";
 import ParticlesHero from "./ParticlesHero";
-import { MARKET_LINKS } from "../data/relatedLinks";
+import { MARKET_LINKS, WHATSAPP_BOT_LINK } from "../data/relatedLinks";
 
 const LINKS = {
   company: [
     { href: "/", en: "Home", ar: "الرئيسية" },
     { href: "/services", en: "Services", ar: "الخدمات" },
+    WHATSAPP_BOT_LINK,
     { href: "/about", en: "About Us", ar: "من نحن" },
     { href: "/case-studies", en: "Solution Scenarios", ar: "سيناريوهات الحلول" },
     { href: "/insights", en: "Insights", ar: "المدونة" },

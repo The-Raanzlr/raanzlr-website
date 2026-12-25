@@ -261,6 +261,13 @@ export default function Home() {
               </Link>
               .
             </p>
+            <p>
+              {isAr ? "وإذا كانت طلبات عملائك تصل على واتساب، فاقرأ عن " : "If your customers order on WhatsApp, read about a "}
+              <Link to="/whatsapp-bot-saudi-arabia" className="text-cyan-300 hover:underline">
+                {isAr ? "بوت واتساب للشركات في السعودية" : "WhatsApp bot for businesses in Saudi Arabia"}
+              </Link>
+              .
+            </p>
           </AnswerBlock>
         </div>
       </section>

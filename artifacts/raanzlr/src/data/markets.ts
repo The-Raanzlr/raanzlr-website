@@ -27,6 +27,7 @@ export const MARKET_DETAILS = [
         "Written scope and price before any work starts"
       ],
       servicesTitle: "Services for Saudi Businesses",
+      serviceLink: { label: "WhatsApp bot for businesses in Saudi Arabia: how it works and when you need one", href: "/whatsapp-bot-saudi-arabia" },
       services: [
         {
           title: "AI Automation Solutions",
@@ -183,6 +184,7 @@ export const MARKET_DETAILS = [
         "نطاق عمل وسعر مكتوبان قبل بدء التنفيذ"
       ],
       servicesTitle: "خدماتنا للمنشآت في السعودية",
+      serviceLink: { label: "بوت واتساب للشركات في السعودية: كيف يعمل ومتى تحتاجه", href: "/whatsapp-bot-saudi-arabia" },
       services: [
         {
           title: "حلول أتمتة الذكاء الاصطناعي",

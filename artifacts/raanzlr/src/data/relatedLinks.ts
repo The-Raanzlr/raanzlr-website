@@ -33,9 +33,17 @@ const SAUDI: RelatedLink = {
   ar: "كيف نعمل مع المنشآت في السعودية",
 };
 
-/** Two or three links per service page: the Saudi page, then what fits the service. */
+/** The Saudi WhatsApp bot page. Linked from the footer and the chatbots service. */
+export const WHATSAPP_BOT_LINK: RelatedLink = {
+  href: "/whatsapp-bot-saudi-arabia",
+  en: "WhatsApp bot for Saudi businesses",
+  ar: "بوت واتساب للشركات في السعودية",
+};
+
+/** Two to four links per service page: the Saudi page and what fits the service. */
 export const SERVICE_LINKS: Record<string, RelatedLink[]> = {
   "ai-chatbots": [
+    WHATSAPP_BOT_LINK,
     SAUDI,
     { href: "/case-studies/uae-retail-whatsapp-ai-agent", en: "Scenario: a WhatsApp agent for a retail store", ar: "سيناريو: وكيل واتساب لمتجر تجزئة" },
     { href: "/industries/hospitality", en: "Guest messages and bookings in hospitality", ar: "رسائل الضيوف والحجوزات في قطاع الضيافة" },

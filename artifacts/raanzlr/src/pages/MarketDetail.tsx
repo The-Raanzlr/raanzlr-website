@@ -37,6 +37,12 @@ export default function MarketDetail() {
       ? (content.answerBlock as { q: string; a: string })
       : null;
 
+  // One page about a single service in this market (currently Saudi Arabia).
+  const serviceLink =
+    "serviceLink" in content
+      ? (content.serviceLink as { label: string; href: string })
+      : null;
+
   // Regulatory section: only markets whose regulators were checked on their
   // official sites define one (currently Saudi Arabia).
   const compliance =
@@ -252,6 +258,18 @@ export default function MarketDetail() {
               </StaggerItem>
             ))}
           </Stagger>
+
+          {serviceLink && (
+            <Reveal>
+              <Link
+                to={serviceLink.href}
+                className="mt-5 flex items-center justify-between gap-4 rounded-2xl border border-cyan-400/25 bg-cyan-400/[0.04] px-6 py-5 font-display font-semibold text-foreground hover:border-cyan-400/50 hover:text-cyan-300 transition-colors"
+              >
+                {serviceLink.label}
+                <ArrowRight className="h-4 w-4 shrink-0 text-cyan-400 rtl:rotate-180" />
+              </Link>
+            </Reveal>
+          )}
 
           <Reveal delay={0.3}>
             <div className="mt-10 text-center">

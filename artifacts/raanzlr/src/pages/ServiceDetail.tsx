@@ -499,7 +499,7 @@ export default function ServiceDetail() {
               <h2 className="text-xs font-mono-accent uppercase tracking-[0.22em] text-foreground/40 mb-6">
                 {isAr ? "// اقرأ أيضاً" : "// Related pages"}
               </h2>
-              <ul className="grid sm:grid-cols-3 gap-4">
+              <ul className={`grid gap-4 ${relatedLinks.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
                 {relatedLinks.map((l) => (
                   <li key={l.href}>
                     <Link
