@@ -18,7 +18,10 @@ export default function CaseStudyDetail() {
   const study = CASES.find((c) => c.slug === slug);
   if (!study) return <Navigate to="/case-studies" replace />;
 
-  const others = CASES.filter((c) => c.slug !== slug).slice(0, 2);
+  // The next two scenarios, wrapping at the end. Always taking the first two
+  // left the later scenarios linked from the list page only.
+  const index = CASES.indexOf(study);
+  const others = [1, 2].map((step) => CASES[(index + step) % CASES.length]);
 
   return (
     <div className="relative">

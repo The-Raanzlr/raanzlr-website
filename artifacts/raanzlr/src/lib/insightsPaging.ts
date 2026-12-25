@@ -78,20 +78,17 @@ export function relatedPosts(
   const index = posts.findIndex((p) => p.slug === slug);
   if (index < 0) return others.slice(0, count);
 
-  // Walk outwards from the article's position, newer first, wrapping at the
-  // ends so the first and last articles still get a full set.
+  // Walk outwards from the article's position, wrapping at the ends. The wrap
+  // gives every article at least two "read next" links besides its archive
+  // card; without it the newest article had only one.
   const picked: Post[] = [];
-  for (let step = 1; picked.length < count && step <= others.length; step++) {
-    for (const candidate of [posts[index + step], posts[index - step]]) {
-      if (candidate && picked.length < count && !picked.some((p) => p.slug === candidate.slug)) {
+  const at = (i: number) => posts[(i + posts.length) % posts.length];
+  for (let step = 1; picked.length < count; step++) {
+    for (const candidate of [at(index + step), at(index - step)]) {
+      if (picked.length < count && !picked.some((p) => p.slug === candidate.slug)) {
         picked.push(candidate);
       }
     }
-  }
-  // Wrap-around top-up for articles at either end of the archive.
-  for (const candidate of others) {
-    if (picked.length >= count) break;
-    if (!picked.some((p) => p.slug === candidate.slug)) picked.push(candidate);
   }
   return picked;
 }

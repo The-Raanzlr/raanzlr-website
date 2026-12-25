@@ -32,6 +32,7 @@ import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import SEO from "../components/SEO";
 import { getServiceRich } from "../data/servicesRich";
+import { SERVICE_LINKS } from "../data/relatedLinks";
 
 const icons: Record<string, React.ElementType> = {
   "ai-chatbots": Bot,
@@ -58,6 +59,7 @@ export default function ServiceDetail() {
 
   const Icon = icons[service.key] ?? Sparkles;
   const others = t.services.items.filter((s: any) => s.key !== slug).slice(0, 3);
+  const relatedLinks = SERVICE_LINKS[service.key] ?? [];
   const rich = getServiceRich(isAr ? "ar" : "en", service.key);
 
   const L = (en: string, ar: string) => (isAr ? ar : en);
@@ -511,6 +513,32 @@ export default function ServiceDetail() {
           </Reveal>
         </div>
       </section>
+
+      {/* Related markets, scenarios and industries */}
+      {relatedLinks.length > 0 && (
+        <section className="relative pb-12 pt-4">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <Reveal>
+              <h2 className="text-xs font-mono-accent uppercase tracking-[0.22em] text-foreground/40 mb-6">
+                {isAr ? "// اقرأ أيضاً" : "// Related pages"}
+              </h2>
+              <ul className="grid sm:grid-cols-3 gap-4">
+                {relatedLinks.map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      to={l.href}
+                      className="group flex h-full items-center justify-between gap-4 rounded-2xl border border-foreground/10 bg-foreground/[0.02] px-5 py-4 text-sm text-foreground/75 hover:border-cyan-400/25 hover:text-cyan-300 transition-colors"
+                    >
+                      {isAr ? l.ar : l.en}
+                      <ArrowRight className="h-4 w-4 shrink-0 text-cyan-400 rtl:rotate-180" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* Other services */}
       {others.length > 0 && (

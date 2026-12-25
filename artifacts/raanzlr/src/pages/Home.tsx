@@ -236,7 +236,7 @@ export default function Home() {
             }
             answer={
               isAr
-                ? "البرمجيات المخصصة تطبيق يُبنى وفق عملية الشركة نفسها — بوابة أو لوحة بيانات أو أداة داخلية — حيث يكون المنطق محدداً ومتوقعاً. أتمتة الذكاء الاصطناعي تضيف نماذج ذكاء اصطناعي لمعالجة الخطوات غير المتوقعة تماماً: فهم رسالة، أو تصنيف طلب، أو استخراج بيانات من مستند. ومعظم المشاريع الفعلية تستخدم الاثنين — البرمجيات المخصصة للبنية، والذكاء الاصطناعي للتقدير."
+                ? "البرمجيات المخصصة تطبيق يُبنى وفق طريقة عمل المنشأة، مثل بوابة للعملاء أو لوحة بيانات، ويكون منطقه محدداً ومتوقعاً. أما أتمتة الذكاء الاصطناعي فتضيف نماذج تتعامل مع الخطوات التي يصعب توقعها، كفهم رسالة أو استخراج بيانات من مستند. ومعظم المشاريع تجمع بينهما: البرمجيات للبنية، والذكاء الاصطناعي للتقدير."
                 : "Custom software is an application built to a business's own process — a portal, dashboard, or internal tool — where the logic is defined and predictable. AI automation adds AI models to handle steps that are not fully predictable: understanding a message, classifying a request, extracting data from a document. Most real projects use both — custom software for structure, AI for judgement."
             }
           >
@@ -245,13 +245,21 @@ export default function Home() {
               <Link to="/services" className="text-cyan-300 hover:underline">
                 {isAr ? "استعرض الخدمات" : "Explore services"}
               </Link>
-              {isAr ? "، أو اطّلع على الخدمات المتاحة لـ" : ", or see what's available for "}
+              {isAr ? "، أو اطّلع على ما نقدمه للشركات في " : ", or see what's available for businesses in "}
+              <Link to="/markets/saudi-arabia" className="text-cyan-300 hover:underline">
+                {isAr ? "السعودية" : "Saudi Arabia"}
+              </Link>
+              {isAr ? " و" : ", "}
+              <Link to="/markets/uae" className="text-cyan-300 hover:underline">
+                {isAr ? "الإمارات" : "the UAE"}
+              </Link>
+              {isAr ? "، وفي " : ", "}
               <Link to="/markets/united-states" className="text-cyan-300 hover:underline">
-                {isAr ? "الشركات الأمريكية" : "US"}
+                {isAr ? "الولايات المتحدة" : "the US"}
               </Link>
               {isAr ? " و" : " and "}
               <Link to="/markets/canada" className="text-cyan-300 hover:underline">
-                {isAr ? "الشركات الكندية" : "Canadian businesses"}
+                {isAr ? "كندا" : "Canada"}
               </Link>
               .
             </p>

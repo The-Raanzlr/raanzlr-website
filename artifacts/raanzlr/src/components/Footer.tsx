@@ -6,6 +6,7 @@ import { useLang } from "../contexts/LanguageContext";
 import { trackCta, trackEmailClick, trackSocialClick } from "../lib/analytics";
 import Heartbeat from "./Heartbeat";
 import ParticlesHero from "./ParticlesHero";
+import { MARKET_LINKS } from "../data/relatedLinks";
 
 const LINKS = {
   company: [
@@ -164,6 +165,22 @@ export default function Footer() {
               </Link>
             </div>
           </div>
+        </div>
+
+        {/* Markets */}
+        <div className="mt-12">
+          <h4 className="text-[10px] font-section-label uppercase text-foreground/40 mb-4">
+            {isAr ? "الأسواق التي نخدمها" : "Markets we serve"}
+          </h4>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2.5">
+            {MARKET_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link to={localizedPath(l.href)} className="text-sm text-foreground/55 hover:text-foreground transition-colors">
+                  {isAr ? l.ar : l.en}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Bottom */}
