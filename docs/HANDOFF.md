@@ -111,7 +111,7 @@ Ordered the way Google's own guidance orders it: ordinary SEO first, GEO/AEO as 
 2. **Every number needs a named, dated, checked source** or it does not ship.
 3. **Case studies are labelled scenarios** ("Solution Scenarios"). Do not promote a scenario to a case study.
 4. **Do not invent entity facts.** Registered address (Casper, Wyoming) is the only confirmed one. No founder, no team photos, no phone.
-5. **WhatsApp CTA stays off** until `VITE_WHATSAPP_NUMBER` holds a real number.
+5. **WhatsApp buttons stay off** until `VITE_WHATSAPP_NUMBER` holds a real number. They live in `src/components/WhatsAppButton.tsx`: a floating button on phones (every page except contact), and a button in the contact page and on `/whatsapp-bot-saudi-arabia`.
 6. **Canada invoicing model is unconfirmed:** no invoicing detail in public copy. French Canada: bilingual builds and client-provided French only.
 7. **Brand:** Raanzlr stays off the AldalatiUX palette and type. The supplied logo raster is used unmodified; never redraw it.
 
@@ -132,12 +132,12 @@ Ordered the way Google's own guidance orders it: ordinary SEO first, GEO/AEO as 
 |---|---|---|
 | 1 | Search Console | Verify `raanzlr.com`, submit `sitemap.xml`, request indexing for the new pages, watch Pages + Performance and the Generative AI performance report |
 | 2 | Bing Webmaster Tools | Verify, submit sitemap |
-| 3 | GA4 Key Events | Mark `contact_form_submit`, `service_form_submit`, `cta_click`, `newsletter_subscribe` |
+| 3 | GA4 Key Events | Mark `contact_form_submit`, `service_form_submit`, `whatsapp_click`, `cta_click`, `newsletter_subscribe` |
 | 4 | GA4 custom dimensions | Event-scoped: `cta_location`, `source_page`, `form_name`, `service`, `locale`, **`first_utm_source`, `first_utm_medium`, `first_utm_campaign`** |
 | 5 | GA4 filters | Internal-traffic filter and known-bot exclusion (the older audit found bot pollution) |
 | 6 | Supabase | Unpublish test row id 1 and the 22 retired posts (list in Appendix D, Part 1). Each already has a 301 in `vercel.json` |
 | 7 | External profiles | LinkedIn company, Crunchbase, GitHub org, Clutch, DesignRush, with details identical to the schema. Add each to `Organization.sameAs` once live |
-| 8 | WhatsApp | Set `VITE_WHATSAPP_NUMBER` only if a real business number exists |
+| 8 | WhatsApp | Set `VITE_WHATSAPP_NUMBER` in Vercel only if a real business number exists: digits only, country code first, no `+` or leading zeros. Redeploy after setting it, because the value is read at build time |
 | 9 | Company facts | Confirm phone, and whether "Riyadh - Istanbul" may be published |
 
 **Measurement rule:** judge the work on Search Console impressions, clicks and index coverage, and on GA4 form and CTA events. A schema validator pass or a Lighthouse score is a correctness check, not a result. GSC "discovered" is not "indexed".
