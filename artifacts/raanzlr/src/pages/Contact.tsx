@@ -9,6 +9,7 @@ import PulseDivider from "../components/PulseDivider";
 import { Reveal } from "../components/Reveal";
 import Heartbeat from "../components/Heartbeat";
 import SEO from "../components/SEO";
+import { WhatsAppButton } from "../components/WhatsAppButton";
 import PhoneInput from "../components/PhoneInputWithSearch";
 import Turnstile from "../components/Turnstile";
 import {
@@ -228,6 +229,7 @@ export default function Contact() {
               <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-6">
                 <div className="text-xs font-mono-accent uppercase tracking-[0.22em] text-foreground/40 mb-4">{t.contact.emailUs}</div>
                 <a href="mailto:info@raanzlr.com" onClick={() => trackEmailClick("contact_page", lang)} className="text-foreground hover:text-cyan-300 transition-colors font-display text-lg font-semibold">info@raanzlr.com</a>
+                <WhatsAppButton pageName={isAr ? "تواصل معنا" : "Contact"} location="contact_page" className="mt-4" />
                 <div className="mt-4 flex items-start gap-2 text-sm text-foreground/55">
                   <MapPin className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
                   <span dir="ltr">{t.about.address}</span>

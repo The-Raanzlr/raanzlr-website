@@ -8,6 +8,7 @@ import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import AnswerBlock from "../components/AnswerBlock";
 import SEO from "../components/SEO";
+import { WhatsAppButton } from "../components/WhatsAppButton";
 import { marketServiceSchema } from "../lib/pageSchema";
 import { trackEmailClick } from "../lib/analytics";
 import { WHATSAPP_BOT, WHATSAPP_BOT_PATH, type PageLink } from "../data/whatsappBotSaudi";
@@ -308,6 +309,7 @@ export default function WhatsAppBotSaudi() {
                   <MagneticButton to={CONTACT_PATH} ctaLocation="whatsapp_bot_contact">
                     {c.contact.cta}
                   </MagneticButton>
+                  <WhatsAppButton pageName={c.h1} location="whatsapp_bot_contact" />
                   <p className="flex flex-wrap items-center gap-2 text-sm text-foreground/70">
                     <Mail className="h-4 w-4 text-cyan-400" aria-hidden />
                     {c.contact.emailLabel}

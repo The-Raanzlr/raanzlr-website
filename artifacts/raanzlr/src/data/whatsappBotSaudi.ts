@@ -277,7 +277,7 @@ const en: WhatsappBotContent = {
     title: "Which question do your customers repeat most?",
     desc: "Tell us what it is and where you record your orders today. We will tell you whether you need a custom bot or a ready-made tool will do.",
     cta: "Contact us",
-    emailLabel: "Or write to us:",
+    emailLabel: "Or by email:",
   },
 };
 
@@ -496,7 +496,7 @@ const ar: WhatsappBotContent = {
     title: "ما أكثر سؤال يكرره عملاؤك؟",
     desc: "أخبرنا به وأين تسجل طلباتك اليوم. سنخبرك هل تحتاج إلى بوت مخصص أم تكفيك أداة جاهزة.",
     cta: "تواصل معنا",
-    emailLabel: "أو راسلنا على:",
+    emailLabel: "أو عبر البريد:",
   },
 };
 

@@ -5,6 +5,7 @@ import { LanguageProvider } from "./contexts/LanguageContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
+import { WhatsAppFloatingButton } from "./components/WhatsAppButton";
 
 const Home = lazy(() => import("./pages/Home"));
 const Services = lazy(() => import("./pages/Services"));
@@ -143,6 +144,7 @@ function AppContent() {
         </Suspense>
       </main>
       {!isAdmin && <Footer />}
+      {!isAdmin && <WhatsAppFloatingButton />}
       <Toaster position="bottom-right" />
     </div>
   );
