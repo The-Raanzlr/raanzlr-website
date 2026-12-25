@@ -162,10 +162,10 @@ export default function HeroHeadline({
         <h1 className={`col-start-1 row-start-1 font-display font-bold leading-[1.1] tracking-tighter ${scale}`}>
           {/* Full phrase for crawlers and screen readers — the animated spans below are aria-hidden. */}
           <span className="sr-only">{full}</span>
-          <span aria-hidden className="text-chrome">
+          <span aria-hidden className="gradient-text-room text-chrome">
             {leadShown}
           </span>
-          <span aria-hidden className="hero-accent glow-text">
+          <span aria-hidden className="gradient-text-room hero-accent glow-text">
             {accentShown}
           </span>
           {!reduce && (

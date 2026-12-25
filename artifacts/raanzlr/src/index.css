@@ -166,6 +166,16 @@
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+/* Room above the first line, or the hamza on a leading أ is cut at the box edge. */
+[dir="rtl"] .text-chrome:not(.gradient-text-room) { padding-block-start: 0.12em; }
+/* Gradient text is only painted inside its own box, and an inline box is shorter
+   than Arabic letters with a hamza or tanween, which were cut off. Inline
+   padding widens the painted area without moving the layout. */
+.gradient-text-room {
+  padding-block: 0.35em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 .glow-text { text-shadow: 0 0 40px hsl(186 100% 50% / var(--glow-strength)), 0 0 80px hsl(186 100% 50% / calc(var(--glow-strength) * 0.45)); }
 
 /* Brand-accent text stays readable on light surfaces.

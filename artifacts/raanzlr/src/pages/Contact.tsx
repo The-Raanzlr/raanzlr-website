@@ -230,7 +230,7 @@ export default function Contact() {
                 <a href="mailto:info@raanzlr.com" onClick={() => trackEmailClick("contact_page", lang)} className="text-foreground hover:text-cyan-300 transition-colors font-display text-lg font-semibold">info@raanzlr.com</a>
                 <div className="mt-4 flex items-start gap-2 text-sm text-foreground/55">
                   <MapPin className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
-                  <span>{t.about.address}</span>
+                  <span dir="ltr">{t.about.address}</span>
                 </div>
               </div>
             </Reveal>

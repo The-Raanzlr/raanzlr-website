@@ -65,7 +65,7 @@ export default function Footer() {
               </a>
               <div className="flex items-start gap-2 text-xs text-foreground/45">
                 <MapPin className="h-3.5 w-3.5 text-cyan-400 shrink-0 mt-0.5" />
-                <span>{t.about.address}</span>
+                <span dir="ltr">{t.about.address}</span>
               </div>
             </div>
             {/* Social Media */}
