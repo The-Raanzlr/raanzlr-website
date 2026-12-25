@@ -105,7 +105,7 @@ export default function Services() {
             question={isAr ? "ماذا تفعل شركة أتمتة الذكاء الاصطناعي؟" : "What does an AI automation company do?"}
             answer={
               isAr
-                ? "شركة أتمتة الذكاء الاصطناعي تصمم وتبني وتصون أنظمة تجمع نماذج الذكاء الاصطناعي مع أتمتة سير العمل والتكاملات لتقليل العمل اليدوي. يشمل ذلك تحديد المهام المناسبة للأتمتة، وبناء الوكلاء والمسارات، وربطها بأنظمة إدارة العلاقات وأدوات الدعم وقواعد البيانات، ودعم النتيجة بعد الإطلاق. تقدّم راانزلر ذلك كخدمة عن بُعد."
+                ? "شركة أتمتة الذكاء الاصطناعي تصمم وتبني وتصون أنظمة تجمع نماذج الذكاء الاصطناعي مع أتمتة سير العمل والتكاملات لتقليل العمل اليدوي. يشمل ذلك تحديد المهام المناسبة للأتمتة، وبناء الوكلاء والمسارات، وربطها بأنظمة إدارة العلاقات وأدوات الدعم وقواعد البيانات، ودعم النتيجة بعد الإطلاق. تقدّم رانزلر ذلك كخدمة عن بُعد."
                 : "An AI automation company designs, builds, and maintains systems that combine AI models with workflow automation and integrations to reduce manual work in a business. That means scoping which tasks to automate, building AI agents and pipelines, connecting them to CRMs, support tools, and databases, and supporting the result after launch. Raanzlr does this as a remote service."
             }
           >

@@ -18,42 +18,42 @@ const MARKETS = [
     code: "US",
     slug: "united-states",
     en: { name: "United States", region: "North America", sub: "Remote, US-wide", desc: "Remote AI automation and custom software services for US businesses — AI agents, workflow automation, dashboards, and integrations. Raanzlr is registered in Wyoming and delivers every engagement online.", highlights: ["Wyoming-registered company", "Calls in your US time zone", "You own the code and accounts"] },
-    ar: { name: "الولايات المتحدة", region: "أمريكا الشمالية", sub: "عن بُعد، جميع الولايات", desc: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد لشركات الولايات المتحدة — وكلاء ذكاء اصطناعي وأتمتة عمليات ولوحات بيانات وتكاملات. راانزلر مسجّلة في وايومنغ وتنفّذ كل مشروع عبر الإنترنت.", highlights: ["شركة مسجّلة في وايومنغ", "مكالمات ضمن منطقتكم الزمنية", "تملكون الشيفرة والحسابات"] },
+    ar: { name: "الولايات المتحدة", region: "أمريكا الشمالية", sub: "عن بُعد، جميع الولايات", desc: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد لشركات الولايات المتحدة — وكلاء ذكاء اصطناعي وأتمتة عمليات ولوحات بيانات وتكاملات. رانزلر مسجّلة في وايومنغ وتنفّذ كل مشروع عبر الإنترنت.", highlights: ["شركة مسجّلة في وايومنغ", "مكالمات ضمن منطقتكم الزمنية", "تملكون الشيفرة والحسابات"] },
   },
   {
     flag: "🇨🇦",
     code: "CA",
     slug: "canada",
     en: { name: "Canada", region: "North America", sub: "Remote, Canada-wide", desc: "Remote AI automation and custom software services available for Canadian businesses. Raanzlr has no Canadian office; data-handling and storage-location decisions are made with the client.", highlights: ["No Canadian office — fully remote", "PIPEDA-aware technical controls", "English/French bilingual systems"] },
-    ar: { name: "كندا", region: "أمريكا الشمالية", sub: "عن بُعد، جميع أنحاء كندا", desc: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد متاحة للشركات الكندية. لا يوجد لراانزلر مكتب في كندا، وتُحدَّد خيارات التعامل مع البيانات ومكان تخزينها مع العميل.", highlights: ["لا مكتب في كندا — عن بُعد بالكامل", "ضوابط تقنية تراعي PIPEDA", "أنظمة ثنائية اللغة إنجليزي/فرنسي"] },
+    ar: { name: "كندا", region: "أمريكا الشمالية", sub: "عن بُعد، جميع أنحاء كندا", desc: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد متاحة للشركات الكندية. لا يوجد لرانزلر مكتب في كندا، وتُحدَّد خيارات التعامل مع البيانات ومكان تخزينها مع العميل.", highlights: ["لا مكتب في كندا — عن بُعد بالكامل", "ضوابط تقنية تراعي PIPEDA", "أنظمة ثنائية اللغة إنجليزي/فرنسي"] },
   },
   {
     flag: "🇸🇦",
     code: "SA",
     slug: "saudi-arabia",
     en: { name: "Saudi Arabia", region: "GCC", sub: "Riyadh & KSA", desc: "Saudi Vision 2030 is driving strong demand for AI and automation. Raanzlr offers remote AI and custom software services for Saudi enterprises, government entities, and startups looking to embed intelligent technology into core operations.", highlights: ["Arabic-first AI systems", "Vision 2030 alignment", "Riyadh-hours scheduling"] },
-    ar: { name: "المملكة العربية السعودية", region: "الخليج", sub: "الرياض والمملكة", desc: "رؤية السعودية 2030 ترفع الطلب على الذكاء الاصطناعي والأتمتة. تقدّم راانزلر خدمات ذكاء اصطناعي وبرمجيات مخصصة عن بُعد للمؤسسات السعودية والجهات الحكومية والشركات الناشئة الراغبة في إدخال التقنية الذكية إلى عملياتها الأساسية.", highlights: ["أنظمة ذكية مصممة للعربية", "توافق مع رؤية 2030", "جدولة بتوقيت الرياض"] },
+    ar: { name: "المملكة العربية السعودية", region: "الخليج", sub: "الرياض والمملكة", desc: "رؤية السعودية 2030 ترفع الطلب على الذكاء الاصطناعي والأتمتة. تقدّم رانزلر خدمات ذكاء اصطناعي وبرمجيات مخصصة عن بُعد للمؤسسات السعودية والجهات الحكومية والشركات الناشئة الراغبة في إدخال التقنية الذكية إلى عملياتها الأساسية.", highlights: ["أنظمة ذكية مصممة للعربية", "توافق مع رؤية 2030", "جدولة بتوقيت الرياض"] },
   },
   {
     flag: "🇦🇪",
     code: "AE",
     slug: "uae",
     en: { name: "UAE", region: "GCC", sub: "Dubai & Abu Dhabi", desc: "The UAE's AI national strategy and active startup ecosystem make it a fast-moving market for tech adoption. Raanzlr offers remote AI and software services for Dubai and Abu Dhabi enterprises pushing for operational excellence.", highlights: ["UAE AI Strategy alignment", "Fintech & PropTech focus", "Multilingual (Arabic/English) systems"] },
-    ar: { name: "الإمارات العربية المتحدة", region: "الخليج", sub: "دبي وأبوظبي", desc: "الاستراتيجية الوطنية للذكاء الاصطناعي في الإمارات، مع بيئة الشركات الناشئة النشطة، تجعل السوق سريع التبنّي للتقنية. تقدّم راانزلر خدمات ذكاء اصطناعي وبرمجيات عن بُعد لشركات دبي وأبوظبي.", highlights: ["توافق مع استراتيجية الإمارات للذكاء الاصطناعي", "تركيز على التقنية المالية والعقارية", "أنظمة متعددة اللغات (عربي/إنجليزي)"] },
+    ar: { name: "الإمارات العربية المتحدة", region: "الخليج", sub: "دبي وأبوظبي", desc: "الاستراتيجية الوطنية للذكاء الاصطناعي في الإمارات، مع بيئة الشركات الناشئة النشطة، تجعل السوق سريع التبنّي للتقنية. تقدّم رانزلر خدمات ذكاء اصطناعي وبرمجيات عن بُعد لشركات دبي وأبوظبي.", highlights: ["توافق مع استراتيجية الإمارات للذكاء الاصطناعي", "تركيز على التقنية المالية والعقارية", "أنظمة متعددة اللغات (عربي/إنجليزي)"] },
   },
   {
     flag: "🇶🇦",
     code: "QA",
     slug: "qatar",
     en: { name: "Qatar", region: "GCC", sub: "Doha", desc: "Qatar's National Vision 2030 and strong investment climate are accelerating enterprise technology. Raanzlr offers remote AI and software services for Qatari corporates, government, and hospitality organisations.", highlights: ["NV2030 tech alignment", "Hospitality & events use cases", "Arabic-first products"] },
-    ar: { name: "قطر", region: "الخليج", sub: "الدوحة", desc: "الرؤية الوطنية القطرية 2030 ومناخ الاستثمار القوي يدفعان تحديث الأنظمة المؤسسية. تقدّم راانزلر خدمات ذكاء اصطناعي وبرمجيات عن بُعد للشركات القطرية والجهات الحكومية ومؤسسات الضيافة.", highlights: ["توافق تقني مع الرؤية 2030", "حالات استخدام للضيافة والفعاليات", "منتجات مصممة للعربية"] },
+    ar: { name: "قطر", region: "الخليج", sub: "الدوحة", desc: "الرؤية الوطنية القطرية 2030 ومناخ الاستثمار القوي يدفعان تحديث الأنظمة المؤسسية. تقدّم رانزلر خدمات ذكاء اصطناعي وبرمجيات عن بُعد للشركات القطرية والجهات الحكومية ومؤسسات الضيافة.", highlights: ["توافق تقني مع الرؤية 2030", "حالات استخدام للضيافة والفعاليات", "منتجات مصممة للعربية"] },
   },
   {
     flag: "🇰🇼",
     code: "KW",
     slug: "kuwait",
     en: { name: "Kuwait", region: "GCC", sub: "Kuwait City", desc: "Kuwait's financial services and logistics sectors present opportunities for AI transformation. Raanzlr offers remote services to help Kuwaiti businesses automate complex workflows and launch multilingual digital products.", highlights: ["Financial services use cases", "Arabic/English bilingual systems", "Gulf-hours scheduling"] },
-    ar: { name: "الكويت", region: "الخليج", sub: "الكويت العاصمة", desc: "تفتح قطاعات الخدمات المالية واللوجستية في الكويت مجالاً واسعاً للأتمتة الذكية. تقدّم راانزلر خدمات عن بُعد لمساعدة الشركات الكويتية على تبسيط سير العمل المعقد وإطلاق منتجات رقمية متعددة اللغات.", highlights: ["حالات استخدام للخدمات المالية", "أنظمة عربية وإنجليزية", "جدولة بتوقيت الخليج"] },
+    ar: { name: "الكويت", region: "الخليج", sub: "الكويت العاصمة", desc: "تفتح قطاعات الخدمات المالية واللوجستية في الكويت مجالاً واسعاً للأتمتة الذكية. تقدّم رانزلر خدمات عن بُعد لمساعدة الشركات الكويتية على تبسيط سير العمل المعقد وإطلاق منتجات رقمية متعددة اللغات.", highlights: ["حالات استخدام للخدمات المالية", "أنظمة عربية وإنجليزية", "جدولة بتوقيت الخليج"] },
   },
   {
     flag: "🇧🇭",
@@ -108,7 +108,7 @@ export default function Markets() {
             name: isAr ? m.ar.name : m.en.name,
             path: `/markets/${m.slug}`,
           })),
-          isAr ? "أسواق تقدّم فيها راانزلر خدماتها عن بُعد" : "Markets where Raanzlr offers remote services",
+          isAr ? "أسواق تقدّم فيها رانزلر خدماتها عن بُعد" : "Markets where Raanzlr offers remote services",
         )}
       />
 

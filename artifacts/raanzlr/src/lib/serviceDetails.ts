@@ -377,7 +377,7 @@ const webDevelopment: LocalizedDetail = {
       title: "جاهزية البناء مقابل موقع قالب جاهز",
       caption: "تقييم من 0 إلى 100 عبر الأبعاد التي تحدد أداء الموقع.",
       seriesA: "موقع قالب / جاهز",
-      seriesB: "بناء راانزلر",
+      seriesB: "بناء رانزلر",
       data: [
         { metric: "الأداء", a: 55, b: 98 },
         { metric: "SEO", a: 50, b: 95 },
@@ -388,10 +388,10 @@ const webDevelopment: LocalizedDetail = {
       ],
     },
     bars: {
-      title: "نتائج Lighthouse — قالب معتاد مقابل راانزلر",
+      title: "نتائج Lighthouse — قالب معتاد مقابل رانزلر",
       caption: "تدقيق الجودة الآلي من Google، من 100. الأعلى أفضل.",
       seriesA: "قالب معتاد",
-      seriesB: "بناء راانزلر",
+      seriesB: "بناء رانزلر",
       data: [
         { name: "الأداء", a: 62, b: 98 },
         { name: "SEO", a: 70, b: 100 },

@@ -241,7 +241,7 @@ export default function Home() {
             }
           >
             <p>
-              {isAr ? "تقدّم راانزلر الاثنين كخدمة عن بُعد. " : "Raanzlr offers both as a remote service. "}
+              {isAr ? "تقدّم رانزلر الاثنين كخدمة عن بُعد. " : "Raanzlr offers both as a remote service. "}
               <Link to="/services" className="text-cyan-300 hover:underline">
                 {isAr ? "استعرض الخدمات" : "Explore services"}
               </Link>
