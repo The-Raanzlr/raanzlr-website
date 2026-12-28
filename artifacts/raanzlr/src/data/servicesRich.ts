@@ -183,7 +183,7 @@ const en: RichMap = {
       { title: "Cross-platform", desc: "One React Native or Flutter codebase to both stores, which can shorten time to launch." },
       { title: "Offline-first", desc: "Local sync, caching, and conflict resolution so the app works on weak or no connectivity." },
       { title: "Push & re-engagement", desc: "Segmented, behavior-triggered notifications via FCM and APNs that bring users back." },
-      { title: "In-app payments", desc: "Apple/Google purchases plus Gulf gateways — mada, STC Pay, Tap, HyperPay, Apple Pay." },
+      { title: "In-app payments", desc: "Apple/Google purchases plus Gulf gateways — mada, STC Bank, Tap, HyperPay, Apple Pay." },
       { title: "Security & data protection", desc: "Encryption, biometric auth, and secure storage to meet GDPR and PDPL." },
       { title: "ASO & store compliance", desc: "Listing optimization and passing Apple App Review and Google Play policy." },
       { title: "Mobile CI/CD + RTL", desc: "Automated build/test/release pipelines plus full right-to-left Arabic layouts." },
@@ -220,7 +220,7 @@ const en: RichMap = {
       { title: "QA & store submission", desc: "Device testing, security review, ASO assets, and Apple/Google compliance." },
       { title: "Launch & iterate", desc: "Phased rollout, crash and analytics monitoring, updates, and rating management." },
     ],
-    stack: ["Swift · SwiftUI", "Kotlin · Compose", "React Native", "Flutter", "Firebase · Supabase", "FCM · APNs", "mada · STC Pay · Tap", "Fastlane · EAS"],
+    stack: ["Swift · SwiftUI", "Kotlin · Compose", "React Native", "Flutter", "Firebase · Supabase", "FCM · APNs", "mada · STC Bank · Tap", "Fastlane · EAS"],
   },
 
   "custom-ai": {
@@ -573,7 +573,7 @@ const ar: RichMap = {
       { title: "تطوير متعدد المنصات", desc: "نستخدم React Native أو Flutter عند الحاجة إلى إطلاق أسرع للتطبيق على iOS وAndroid من قاعدة تطوير واحدة." },
       { title: "العمل دون اتصال", desc: "نجهّز التطبيق ليعمل حتى مع ضعف الإنترنت أو انقطاعه، من خلال التخزين المحلي والمزامنة التلقائية عند عودة الاتصال." },
       { title: "الإشعارات وإعادة التفاعل", desc: "نفعّل إشعارات ذكية ومخصصة حسب سلوك المستخدم، عبر FCM وAPNs، لزيادة التفاعل والعودة إلى التطبيق." },
-      { title: "المدفوعات داخل التطبيق", desc: "نربط التطبيق بخيارات دفع مناسبة مثل Apple Pay وGoogle Pay والشراء داخل التطبيق وبوابات دفع مثل Tap وHyperPay وSTC Pay عند الحاجة." },
+      { title: "المدفوعات داخل التطبيق", desc: "نربط التطبيق بخيارات دفع مناسبة مثل Apple Pay وGoogle Pay والشراء داخل التطبيق وبوابات دفع مثل Tap وHyperPay وSTC Bank عند الحاجة." },
       { title: "الأمان وحماية البيانات", desc: "نطبّق التشفير وتسجيل الدخول الآمن والمصادقة الحيوية والتخزين الآمن لحماية بيانات المستخدمين." },
       { title: "تحسين المتجر والامتثال", desc: "نجهّز صفحة التطبيق والصور والوصف والكلمات المناسبة، ونساعدك على تلبية متطلبات App Store وGoogle Play." },
       { title: "النشر والتحديثات", desc: "نُعدّ مسارات بناء واختبار ونشر تساعد على إصدار التطبيق وتحديثه بشكل منظم، مع دعم اللغات واتجاهات الكتابة المختلفة." },
@@ -610,7 +610,7 @@ const ar: RichMap = {
       { title: "الاختبار وتجهيز المتاجر", desc: "نختبر التطبيق على أجهزة مختلفة، نراجع الأداء والأمان، ونجهز الصور والوصف والملفات المطلوبة للنشر على App Store وGoogle Play." },
       { title: "الإطلاق والتحسين", desc: "نطلق التطبيق بشكل منظم، نراقب الأعطال والتحليلات والتقييمات، ثم نطوّر التحديثات بناءً على الاستخدام الفعلي وملاحظات المستخدمين." },
     ],
-    stack: ["Swift", "SwiftUI", "Kotlin", "Compose", "React Native", "Flutter", "Firebase", "Supabase", "FCM", "APNs", "مدى", "STC Pay", "Tap", "Fastlane", "EAS"],
+    stack: ["Swift", "SwiftUI", "Kotlin", "Compose", "React Native", "Flutter", "Firebase", "Supabase", "FCM", "APNs", "مدى", "STC Bank", "Tap", "Fastlane", "EAS"],
   },
 
   "custom-ai": {
