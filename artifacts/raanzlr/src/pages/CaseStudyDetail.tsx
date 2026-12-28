@@ -1,10 +1,10 @@
 import React from "react";
 import { useParams } from "react-router-dom";
 import { Link, Navigate } from "../components/LocalizedLink";
-import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, TrendingUp } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import SEO from "../components/SEO";
@@ -18,7 +18,10 @@ export default function CaseStudyDetail() {
   const study = CASES.find((c) => c.slug === slug);
   if (!study) return <Navigate to="/case-studies" replace />;
 
-  const others = CASES.filter((c) => c.slug !== slug).slice(0, 2);
+  // The next two scenarios, wrapping at the end. Always taking the first two
+  // left the later scenarios linked from the list page only.
+  const index = CASES.indexOf(study);
+  const others = [1, 2].map((step) => CASES[(index + step) % CASES.length]);
 
   return (
     <div className="relative">
@@ -52,49 +55,38 @@ export default function CaseStudyDetail() {
         <div className="noise absolute inset-0" />
 
         <div className="relative mx-auto max-w-5xl px-6 lg:px-8 w-full">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <HeroIn>
             <Link
               to="/case-studies"
               className="inline-flex items-center gap-2 text-xs font-mono-accent uppercase tracking-[0.18em] text-foreground/50 hover:text-cyan-300 transition-colors mb-6"
             >
               <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
-              {isAr ? "العودة إلى دراسات الحالة" : "Back to Case Studies"}
+              {isAr ? "العودة إلى سيناريوهات الحلول" : "Back to solution scenarios"}
             </Link>
-          </motion.div>
+          </HeroIn>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex flex-wrap items-center gap-3 mb-5"
-          >
+          <HeroIn delay={0.1} className="flex flex-wrap items-center gap-3 mb-5">
             <span className="text-[10px] font-mono-accent uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-cyan-400/40 text-cyan-300 bg-cyan-400/10">
               {isAr ? study.tag.ar : study.tag.en}
             </span>
             <span className="text-[10px] font-mono-accent uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-foreground/15 text-foreground/50">
               {isAr ? study.industry.ar : study.industry.en}
             </span>
-          </motion.div>
+            <span className="text-[10px] font-mono-accent uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-foreground/15 text-foreground/70">
+              {isAr ? "سيناريو توضيحي" : "Illustrative scenario"}
+            </span>
+          </HeroIn>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight text-chrome max-w-4xl"
-          >
+          <HeroIn as="h1" delay={0.15} className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight text-chrome max-w-4xl">
             {isAr ? study.title.ar : study.title.en}
-          </motion.h1>
+          </HeroIn>
         </div>
       </section>
 
       {/* Metrics bar */}
       <div className="relative bg-foreground/[0.02] border-y border-foreground/8">
         <div className="mx-auto max-w-5xl px-6 lg:px-8 py-8">
-          <div className="grid grid-cols-3 gap-6">
+          <div className="grid gap-6" style={{ gridTemplateColumns: `repeat(${study.metrics.length}, minmax(0, 1fr))` }}>
             {study.metrics.map((m, i) => (
               <div key={i} className="text-center">
                 <div className="font-display text-3xl sm:text-4xl font-bold text-electric">{m.value}</div>
@@ -141,7 +133,7 @@ export default function CaseStudyDetail() {
               <Reveal delay={0.15}>
                 <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-6">
                   <p className="text-xs font-mono-accent uppercase tracking-[0.22em] text-foreground/40 mb-4">
-                    {isAr ? "// النتائج المتوقعة" : "// Projected Outcomes"}
+                    {isAr ? "// نطاق السيناريو" : "// Scenario scope"}
                   </p>
                   <div className="space-y-4">
                     {study.metrics.map((m, i) => (
@@ -153,13 +145,12 @@ export default function CaseStudyDetail() {
                       </div>
                     ))}
                   </div>
-                  {/* These figures are modelled for an illustrative scenario, not
-                      measured on a delivered project. Saying so on the page is
-                      the difference between an honest example and implied proof. */}
+                  {/* Scope facts of the example only. Saying so on the page is the
+                      difference between an honest example and implied proof. */}
                   <p className="mt-5 border-t border-foreground/8 pt-4 text-xs leading-relaxed text-foreground/45">
                     {isAr
-                      ? "هذه أرقام تقديرية لسيناريو توضيحي، وليست نتائج مقاسة من مشروع منفَّذ لعميل."
-                      : "These are projected figures for an illustrative scenario, not measured results from a delivered client project."}
+                      ? "هذا سيناريو توضيحي ولا يصف مشروعاً نفذناه لعميل. الأرقام تصف نطاق المثال فقط."
+                      : "This is an illustrative scenario, not a client project. The numbers only describe the scope of the example."}
                   </p>
                 </div>
               </Reveal>
@@ -192,20 +183,20 @@ export default function CaseStudyDetail() {
         </div>
       </section>
 
-      {/* Other case studies */}
+      {/* Other scenarios */}
       {others.length > 0 && (
         <section className="relative pb-24 pt-4">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <Reveal>
               <div className="flex items-center justify-between mb-8">
                 <p className="text-xs font-mono-accent uppercase tracking-[0.22em] text-foreground/40">
-                  {isAr ? "// دراسات أخرى" : "// More Case Studies"}
+                  {isAr ? "// سيناريوهات أخرى" : "// More scenarios"}
                 </p>
                 <Link
                   to="/case-studies"
                   className="inline-flex items-center gap-1.5 text-xs text-cyan-300 hover:text-cyan-200 transition-colors font-mono-accent"
                 >
-                  {isAr ? "كل الدراسات" : "All case studies"}
+                  {isAr ? "كل السيناريوهات" : "All scenarios"}
                   <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
                 </Link>
               </div>
@@ -225,8 +216,8 @@ export default function CaseStudyDetail() {
                         className="w-full h-full object-cover opacity-100 group-hover:scale-105 transition-all duration-700"
                       />
                       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background hidden dark:block" />
-                      <div className="absolute top-4 left-4 rtl:left-auto rtl:right-4 flex gap-2">
-                        <span className="text-[10px] font-mono-accent uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-cyan-400/40 text-cyan-300 bg-cyan-400/10">
+                      <div className="absolute inset-x-4 top-4 flex flex-wrap gap-2">
+                        <span className="text-[10px] font-mono-accent uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-cyan-400/40 text-cyan-300 bg-background/85">
                           {isAr ? c.tag.ar : c.tag.en}
                         </span>
                       </div>
@@ -235,7 +226,7 @@ export default function CaseStudyDetail() {
                       <h3 className="font-display text-lg font-bold text-foreground leading-snug">
                         {isAr ? c.title.ar : c.title.en}
                       </h3>
-                      <div className="mt-6 grid grid-cols-3 gap-3 pt-4 border-t border-foreground/8">
+                      <div className="mt-6 grid gap-3 pt-4 border-t border-foreground/8" style={{ gridTemplateColumns: `repeat(${c.metrics.length}, minmax(0, 1fr))` }}>
                         {c.metrics.map((m, j) => (
                           <div key={j} className="text-center">
                             <div className="font-display text-xl font-bold text-electric">{m.value}</div>

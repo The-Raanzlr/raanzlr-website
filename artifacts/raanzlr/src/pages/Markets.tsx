@@ -1,9 +1,9 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { Globe2, MapPin } from "lucide-react";
 import { Link } from "../components/LocalizedLink";
 import { useLang } from "../contexts/LanguageContext";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import Heartbeat from "../components/Heartbeat";
 
@@ -17,43 +17,43 @@ const MARKETS = [
     flag: "🇺🇸",
     code: "US",
     slug: "united-states",
-    en: { name: "United States", region: "North America", sub: "Remote, US-wide", desc: "Remote AI automation and custom software services for US businesses — AI agents, workflow automation, dashboards, and integrations. Raanzlr is registered in Wyoming and delivers every engagement online.", highlights: ["Wyoming-registered company", "Calls in your US time zone", "You own the code and accounts"] },
-    ar: { name: "الولايات المتحدة", region: "أمريكا الشمالية", sub: "عن بُعد، جميع الولايات", desc: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد لشركات الولايات المتحدة — وكلاء ذكاء اصطناعي وأتمتة عمليات ولوحات بيانات وتكاملات. راانزلر مسجّلة في وايومنغ وتنفّذ كل مشروع عبر الإنترنت.", highlights: ["شركة مسجّلة في وايومنغ", "مكالمات ضمن منطقتكم الزمنية", "تملكون الشيفرة والحسابات"] },
+    en: { name: "United States", region: "North America", sub: "Remote, US-wide", desc: "Remote AI automation and custom software services for US businesses — AI agents, workflow automation, dashboards, and integrations. Raanzlr is registered in Wyoming and delivers every engagement online.", highlights: ["Wyoming-registered company", "Calls in your US time zone", "Accounts in your company's name"] },
+    ar: { name: "الولايات المتحدة", region: "أمريكا الشمالية", sub: "عن بُعد، جميع الولايات", desc: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد لشركات الولايات المتحدة — وكلاء ذكاء اصطناعي وأتمتة عمليات ولوحات بيانات وتكاملات. رانزلر مسجّلة في وايومنغ وتنفّذ كل مشروع عبر الإنترنت.", highlights: ["شركة مسجّلة في وايومنغ", "مكالمات ضمن منطقتكم الزمنية", "الحسابات باسم شركتكم"] },
   },
   {
     flag: "🇨🇦",
     code: "CA",
     slug: "canada",
     en: { name: "Canada", region: "North America", sub: "Remote, Canada-wide", desc: "Remote AI automation and custom software services available for Canadian businesses. Raanzlr has no Canadian office; data-handling and storage-location decisions are made with the client.", highlights: ["No Canadian office — fully remote", "PIPEDA-aware technical controls", "English/French bilingual systems"] },
-    ar: { name: "كندا", region: "أمريكا الشمالية", sub: "عن بُعد، جميع أنحاء كندا", desc: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد متاحة للشركات الكندية. لا يوجد لراانزلر مكتب في كندا، وتُحدَّد خيارات التعامل مع البيانات ومكان تخزينها مع العميل.", highlights: ["لا مكتب في كندا — عن بُعد بالكامل", "ضوابط تقنية تراعي PIPEDA", "أنظمة ثنائية اللغة إنجليزي/فرنسي"] },
+    ar: { name: "كندا", region: "أمريكا الشمالية", sub: "عن بُعد، جميع أنحاء كندا", desc: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد متاحة للشركات الكندية. لا يوجد لرانزلر مكتب في كندا، وتُحدَّد خيارات التعامل مع البيانات ومكان تخزينها مع العميل.", highlights: ["لا مكتب في كندا — عن بُعد بالكامل", "ضوابط تقنية تراعي PIPEDA", "أنظمة ثنائية اللغة إنجليزي/فرنسي"] },
   },
   {
     flag: "🇸🇦",
     code: "SA",
     slug: "saudi-arabia",
     en: { name: "Saudi Arabia", region: "GCC", sub: "Riyadh & KSA", desc: "Saudi Vision 2030 is driving strong demand for AI and automation. Raanzlr offers remote AI and custom software services for Saudi enterprises, government entities, and startups looking to embed intelligent technology into core operations.", highlights: ["Arabic-first AI systems", "Vision 2030 alignment", "Riyadh-hours scheduling"] },
-    ar: { name: "المملكة العربية السعودية", region: "الخليج", sub: "الرياض والمملكة", desc: "رؤية السعودية 2030 ترفع الطلب على الذكاء الاصطناعي والأتمتة. تقدّم راانزلر خدمات ذكاء اصطناعي وبرمجيات مخصصة عن بُعد للمؤسسات السعودية والجهات الحكومية والشركات الناشئة الراغبة في إدخال التقنية الذكية إلى عملياتها الأساسية.", highlights: ["أنظمة ذكية مصممة للعربية", "توافق مع رؤية 2030", "جدولة بتوقيت الرياض"] },
+    ar: { name: "المملكة العربية السعودية", region: "الخليج", sub: "الرياض والمملكة", desc: "رؤية السعودية 2030 ترفع الطلب على الذكاء الاصطناعي والأتمتة. تقدّم رانزلر خدمات ذكاء اصطناعي وبرمجيات مخصصة عن بُعد للمؤسسات السعودية والجهات الحكومية والشركات الناشئة الراغبة في إدخال التقنية الذكية إلى عملياتها الأساسية.", highlights: ["أنظمة ذكية مصممة للعربية", "توافق مع رؤية 2030", "جدولة بتوقيت الرياض"] },
   },
   {
     flag: "🇦🇪",
     code: "AE",
     slug: "uae",
     en: { name: "UAE", region: "GCC", sub: "Dubai & Abu Dhabi", desc: "The UAE's AI national strategy and active startup ecosystem make it a fast-moving market for tech adoption. Raanzlr offers remote AI and software services for Dubai and Abu Dhabi enterprises pushing for operational excellence.", highlights: ["UAE AI Strategy alignment", "Fintech & PropTech focus", "Multilingual (Arabic/English) systems"] },
-    ar: { name: "الإمارات العربية المتحدة", region: "الخليج", sub: "دبي وأبوظبي", desc: "الاستراتيجية الوطنية للذكاء الاصطناعي في الإمارات، مع بيئة الشركات الناشئة النشطة، تجعل السوق سريع التبنّي للتقنية. تقدّم راانزلر خدمات ذكاء اصطناعي وبرمجيات عن بُعد لشركات دبي وأبوظبي.", highlights: ["توافق مع استراتيجية الإمارات للذكاء الاصطناعي", "تركيز على التقنية المالية والعقارية", "أنظمة متعددة اللغات (عربي/إنجليزي)"] },
+    ar: { name: "الإمارات العربية المتحدة", region: "الخليج", sub: "دبي وأبوظبي", desc: "الاستراتيجية الوطنية للذكاء الاصطناعي في الإمارات، مع بيئة الشركات الناشئة النشطة، تجعل السوق سريع التبنّي للتقنية. تقدّم رانزلر خدمات ذكاء اصطناعي وبرمجيات عن بُعد لشركات دبي وأبوظبي.", highlights: ["توافق مع استراتيجية الإمارات للذكاء الاصطناعي", "تركيز على التقنية المالية والعقارية", "أنظمة متعددة اللغات (عربي/إنجليزي)"] },
   },
   {
     flag: "🇶🇦",
     code: "QA",
     slug: "qatar",
     en: { name: "Qatar", region: "GCC", sub: "Doha", desc: "Qatar's National Vision 2030 and strong investment climate are accelerating enterprise technology. Raanzlr offers remote AI and software services for Qatari corporates, government, and hospitality organisations.", highlights: ["NV2030 tech alignment", "Hospitality & events use cases", "Arabic-first products"] },
-    ar: { name: "قطر", region: "الخليج", sub: "الدوحة", desc: "الرؤية الوطنية القطرية 2030 ومناخ الاستثمار القوي يدفعان تحديث الأنظمة المؤسسية. تقدّم راانزلر خدمات ذكاء اصطناعي وبرمجيات عن بُعد للشركات القطرية والجهات الحكومية ومؤسسات الضيافة.", highlights: ["توافق تقني مع الرؤية 2030", "حالات استخدام للضيافة والفعاليات", "منتجات مصممة للعربية"] },
+    ar: { name: "قطر", region: "الخليج", sub: "الدوحة", desc: "الرؤية الوطنية القطرية 2030 ومناخ الاستثمار القوي يدفعان تحديث الأنظمة المؤسسية. تقدّم رانزلر خدمات ذكاء اصطناعي وبرمجيات عن بُعد للشركات القطرية والجهات الحكومية ومؤسسات الضيافة.", highlights: ["توافق تقني مع الرؤية 2030", "حالات استخدام للضيافة والفعاليات", "منتجات مصممة للعربية"] },
   },
   {
     flag: "🇰🇼",
     code: "KW",
     slug: "kuwait",
     en: { name: "Kuwait", region: "GCC", sub: "Kuwait City", desc: "Kuwait's financial services and logistics sectors present opportunities for AI transformation. Raanzlr offers remote services to help Kuwaiti businesses automate complex workflows and launch multilingual digital products.", highlights: ["Financial services use cases", "Arabic/English bilingual systems", "Gulf-hours scheduling"] },
-    ar: { name: "الكويت", region: "الخليج", sub: "الكويت العاصمة", desc: "تفتح قطاعات الخدمات المالية واللوجستية في الكويت مجالاً واسعاً للأتمتة الذكية. تقدّم راانزلر خدمات عن بُعد لمساعدة الشركات الكويتية على تبسيط سير العمل المعقد وإطلاق منتجات رقمية متعددة اللغات.", highlights: ["حالات استخدام للخدمات المالية", "أنظمة عربية وإنجليزية", "جدولة بتوقيت الخليج"] },
+    ar: { name: "الكويت", region: "الخليج", sub: "الكويت العاصمة", desc: "تفتح قطاعات الخدمات المالية واللوجستية في الكويت مجالاً واسعاً للأتمتة الذكية. تقدّم رانزلر خدمات عن بُعد لمساعدة الشركات الكويتية على تبسيط سير العمل المعقد وإطلاق منتجات رقمية متعددة اللغات.", highlights: ["حالات استخدام للخدمات المالية", "أنظمة عربية وإنجليزية", "جدولة بتوقيت الخليج"] },
   },
   {
     flag: "🇧🇭",
@@ -108,7 +108,7 @@ export default function Markets() {
             name: isAr ? m.ar.name : m.en.name,
             path: `/markets/${m.slug}`,
           })),
-          isAr ? "أسواق تقدّم فيها راانزلر خدماتها عن بُعد" : "Markets where Raanzlr offers remote services",
+          isAr ? "أسواق تقدّم فيها رانزلر خدماتها عن بُعد" : "Markets where Raanzlr offers remote services",
         )}
       />
 
@@ -117,23 +117,20 @@ export default function Markets() {
         <div className="absolute inset-0 bg-radial-fade" />
         <div className="noise absolute inset-0" />
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8 w-full py-16 sm:py-20">
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300">
+          <HeroIn className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300">
             <Globe2 className="h-3.5 w-3.5" /> {isAr ? "الأسواق" : "MARKETS"}
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}
-            className="mt-6 max-w-4xl font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.04] tracking-tighter text-chrome">
+          </HeroIn>
+          <HeroIn as="h1" delay={0.1} className="mt-6 max-w-4xl font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.04] tracking-tighter text-chrome">
             {isAr ? "الأسواق" : "Markets"}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25 }}
-            className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65">
+          </HeroIn>
+          <HeroIn as="p" delay={0.25} className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65">
             {isAr
               ? "نطور حلول الذكاء الاصطناعي والبرمجيات المخصصة للشركات في أسواق متعددة، مع مراعاة احتياجات كل سوق، واختلاف بيئات العمل، والمتطلبات التنظيمية، وطبيعة المستخدمين، لضمان حلول عملية وقابلة للتوسع."
               : "We develop AI solutions and custom software for companies in multiple markets, taking into account each market's needs, different work environments, regulatory requirements, and user characteristics, to ensure practical and scalable solutions."}
-          </motion.p>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.5 }} className="mt-8">
+          </HeroIn>
+          <HeroIn delay={0.5} className="mt-8">
             <Heartbeat className="w-48 h-8" />
-          </motion.div>
+          </HeroIn>
         </div>
       </section>
 

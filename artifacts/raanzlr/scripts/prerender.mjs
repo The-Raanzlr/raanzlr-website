@@ -18,7 +18,7 @@
  * Output layout is directory-index style — dist/en/faq/index.html — which
  * Vercel serves at /en/faq under `"trailingSlash": false`.
  */
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -140,8 +140,28 @@ function postsPayload(posts) {
   return `<script>window.__RAANZLR_POSTS__=${json}</script>`;
 }
 
+/**
+ * Fonts each locale paints above the fold. Preloading them lets the first paint
+ * use the real typeface instead of reflowing the page when it arrives.
+ */
+const FIRST_PAINT_FONTS = {
+  en: ["manrope-latin", "space-grotesk-latin"],
+  ar: ["tajawal-arabic-400", "tajawal-arabic-700"],
+};
+
+function fontPreloads(locale) {
+  const assets = readdirSync(join(DIST, "assets"));
+  return FIRST_PAINT_FONTS[locale]
+    .map((name) => {
+      const file = assets.find((f) => f.startsWith(`${name}-`) && /^[\w-]{8}\.woff2$/.test(f.slice(name.length + 1)));
+      if (!file) throw new Error(`prerender: font ${name} not found in dist/assets — aborting.`);
+      return `\n    <link rel="preload" as="font" type="font/woff2" href="/assets/${file}" crossorigin />`;
+    })
+    .join("");
+}
+
 async function main() {
-  const { render, ROUTES, LOCALES, localeUrl, loadPosts, makeRoutes, relatedPosts } =
+  const { render, ROUTES, LOCALES, localeUrl, loadPosts, makeRoutes, relatedPosts, toCardPost } =
     await import(SSR_ENTRY);
 
   // Read the live posts once, before rendering anything.
@@ -171,32 +191,37 @@ async function main() {
     }
   }
 
-  const compose = (rendered, payload = "") =>
+  const preloads = Object.fromEntries(LOCALES.map((locale) => [locale, fontPreloads(locale)]));
+
+  const compose = (rendered, payload = "", locale = "en") =>
     template
       .replace(HTML_TAG_RE, literal(`<html ${rendered.htmlAttributes}>`))
-      .replace(SEO_BLOCK_RE, literal(rendered.head))
+      .replace(SEO_BLOCK_RE, literal(rendered.head + preloads[locale]))
       .replace(
         ROOT_RE,
         literal(`<div id="root" data-ssr="true">${rendered.html}</div>${payload}`),
       );
 
   /**
-   * Only the article routes need the payload, and a detail page only needs its
-   * own post plus the three "read next" cards it renders — matching what the
-   * client derives, so hydration lines up without shipping the whole archive.
+   * Only the insights routes need the payload. The archive gets card data for
+   * every post; an article gets its own full post plus card data for the three
+   * "read next" posts. Full bodies are never embedded for cards: that is what
+   * made each archive page 2.8 MB.
    */
   const payloadFor = (path) => {
     if (!posts.length) return "";
     // The archive and every one of its paginated pages need the whole list so
     // the hydrated grid matches the prerendered markup exactly.
-    if (path === "/insights" || path.startsWith("/insights/page/")) return postsPayload(posts);
+    if (path === "/insights" || path.startsWith("/insights/page/")) {
+      return postsPayload(posts.map(toCardPost));
+    }
     if (!path.startsWith("/insights/")) return "";
     const slug = path.slice("/insights/".length);
     const post = posts.find((p) => p.slug === slug);
     if (!post) return "";
     // Same neighbour selection the client uses, so the hydrated "read next"
     // cards match the prerendered ones exactly.
-    return postsPayload([post, ...relatedPosts(posts, slug, 3)]);
+    return postsPayload([post, ...relatedPosts(posts, slug, 3).map(toCardPost)]);
   };
 
   const titles = new Map();
@@ -229,7 +254,7 @@ async function main() {
 
       writeFile(
         join(locale, route.path === "/" ? "" : route.path, "index.html"),
-        compose(rendered, payloadFor(route.path)),
+        compose(rendered, payloadFor(route.path), locale),
       );
       written++;
     }

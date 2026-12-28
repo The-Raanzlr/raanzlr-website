@@ -45,7 +45,7 @@ const en = {
     heroSub: "From automating daily operations to building custom intelligent systems, we create solutions that help teams work more efficiently and make better decisions.",
     heroChips: ["Custom AI Models", "Workflow Automation", "Web Platforms", "LLMs", "API Integrations"],
     whyLabel: "// why raanzlr",
-    whyTitle: "Why teams choose us",
+    whyTitle: "Why choose Raanzlr?",
     whySub: "Clear thinking, senior engineering, and results you can measure.",
     servicesLabel: "// services",
     servicesPreview: "AI & software services we build",
@@ -115,27 +115,13 @@ const en = {
       {
         key: "ai-video-dubbing", tier: "high",
         title: "AI Video Dubbing & Localization",
-        desc: "Turn any video into another language with AI voiceovers, transcripts, and timing that stays true to your original.",
-        long: "We take your existing videos from YouTube, Instagram, Facebook, or direct uploads and dub them into new languages using AI. The original audio is transcribed, translated, and re-voiced with natural-sounding AI speech, then mixed back with your music and sound effects. You receive a ready-to-publish dubbed video plus separate audio and transcript files.",
-        helps: [
-          "Reach new markets without re-shooting campaigns or hiring voice actors",
-          "Keep your original music, sound design, and pacing while swapping the spoken language",
-          "Get clean transcripts and subtitles in multiple languages for SEO and accessibility",
-          "Localize shorts, tutorials, ads, and training videos faster than traditional studios",
-        ],
+        desc: "We replace the speech in your videos with a voice in another language, over your original music and sound effects.",
         image: "/services/ai-video-dubbing.webp",
       },
       {
         key: "web-development", tier: "high",
         title: "Custom Software & Web Applications",
-        desc: "Custom software, web applications, portals, and marketing sites built for speed, conversion, and maintenance.",
-        long: "We build accessible, SEO-ready web experiences with modern frameworks and clean architecture. Landing pages, multilingual corporate sites, customer portals, storefronts, multi-tenant SaaS products — all with strong RTL support.",
-        helps: [
-          "More visitors become qualified leads",
-          "Better performance, accessibility, crawlability",
-          "Modular architecture, easier to maintain",
-          "Multilingual and RTL-ready from day one",
-        ],
+        desc: "Websites and web systems built around how your business works, in Arabic and English, for when a template no longer fits.",
         image: "/services/web-development.webp",
       },
       {
@@ -159,7 +145,7 @@ const en = {
         helps: [
           "Pull insights from internal docs and unstructured data",
           "Get accuracy that generic AI can't match",
-          "Build defensible IP and competitive advantages",
+          "A system shaped around how your company works",
           "Control costs through caching and smart routing",
         ],
         image: "/services/custom-ai.webp",
@@ -167,14 +153,7 @@ const en = {
       {
         key: "crm-integration", tier: "standard",
         title: "CRM & API Integrations",
-        desc: "Connect CRMs, ERPs, databases, dashboards, and internal tools with clean APIs and observable data pipelines.",
-        long: "We build reliable bridges between HubSpot, Salesforce, Zoho, Odoo, custom databases, and legacy systems. Single source of truth, clear logs, automated retries, and documentation your team can use.",
-        helps: [
-          "One source of truth for all enterprise data",
-          "No more data silos or manual syncing",
-          "Resilient pipelines with full error tracking",
-          "Documentation that speeds up onboarding",
-        ],
+        desc: "We connect your CRM to your store and accounting system, so customer and order data moves without manual copying.",
         image: "/services/crm-integration.webp",
       },
       {
@@ -309,7 +288,7 @@ const en = {
     },
     caseStudies: {
       title: "AI & Automation Solution Scenarios — Raanzlr",
-      description: "Illustrative scenarios showing how Raanzlr approaches AI agents, workflow automation, dashboards and bilingual software. Projected outcomes, not client results.",
+      description: "Illustrative scenarios showing how Raanzlr approaches AI agents, workflow automation, dashboards and bilingual software. Examples of our design approach, not client projects.",
       keywords: "AI automation case studies, GCC software projects, WhatsApp AI agent case study, CRM automation, RAG case study Arabic",
     },
     industries: {
@@ -352,7 +331,7 @@ const ar: Translations = {
     submitRequest: "أرسل الطلب",
     viewDetails: "عرض التفاصيل",
     close: "إغلاق",
-    viewAll: "عرض جميع الأسئلة",
+    viewAll: "عرض جميع الخدمات",
     explore: "استكشف",
     bookCall: "احصل على استشارة مجانية",
   },
@@ -424,22 +403,13 @@ const ar: Translations = {
       {
         key: "ai-video-dubbing", tier: "high",
         title: "دبلجة الفيديو بالذكاء الاصطناعي",
-        desc: "حوّل محتواك إلى لغات متعددة بأصوات طبيعية، وترجمة دقيقة، ومزامنة تحافظ على جودة الفيديو وتجربة المشاهدة.",
-        long: "نأخذ فيديوهاتك من يوتيوب أو إنستغرام أو فيسبوك أو رفع مباشر، ونُدبلجها بالذكاء الاصطناعي. نستخرج الصوت الأصلي، نترجمه، ونعيد تصويته بأصوات طبيعية الإيقاع، ثم نمزجه مع موسيقاك ومؤثراتك. تحصل على فيديو جاهز للنشر، مع ملفات صوت ونصوص منفصلة لفريقك.",
-        helps: [
-          "الوصول لأسواق جديدة دون إعادة التصوير أو توظيف ممثلين للأصوات",
-          "الحفاظ على الموسيقى والتأثيرات الصوتية وإيقاع المحتوى مع تغيير اللغة المنطوقة",
-          "الحصول على نصوص وترجمات بلغات متعددة لتحسين SEO وإمكانية الوصول",
-          "أقلمة القصيرات والشروحات والإعلانات ومقاطع التدريب أسرع من الاستوديوهات التقليدية",
-        ],
+        desc: "نستبدل الكلام في فيديوهاتك بصوت بلغة أخرى، مع بقاء الموسيقى والمؤثرات الأصلية.",
         image: "/services/ai-video-dubbing.webp",
       },
       {
         key: "web-development", tier: "high",
         title: "تطوير البرمجيات المخصصة وتطبيقات الويب",
-        desc: "نبني مواقع احترافية، منصات SaaS، لوحات تحكم، وبوابات عملاء تجمع بين الأداء العالي، سهولة الاستخدام، وقابلية التوسع.",
-        long: "نبني تجارب ويب سريعة وسهلة الوصول وجاهزة لمحركات البحث، بأطر حديثة: صفحات هبوط، مواقع متعددة اللغات، بوابات عملاء، متاجر، ومنتجات سحابية، جميعها بدعم قوي للكتابة من اليمين.",
-        helps: ["تحويل عدد أكبر من الزوار إلى عملاء مؤهلين", "تحسين الأداء وقابلية الفهرسة", "بنية منظمة أسهل في الصيانة", "إطلاق صفحات متعددة اللغات بدعم عربي صحيح"],
+        desc: "مواقع وأنظمة ويب مبنية حول طريقة عمل منشأتك بالعربية والإنجليزية، حين لا يكفيك القالب الجاهز.",
         image: "/services/web-development.webp",
       },
       {
@@ -455,15 +425,13 @@ const ar: Translations = {
         title: "حلول ذكاء اصطناعي مخصصة",
         desc: "نطوّر حلولاً تعتمد على بياناتك الخاصة، تشمل فهم المستندات، البحث الذكي، أنظمة الاسترجاع المعزز، والتكامل مع عملياتك الحالية.",
         long: "حين لا تكفي الأدوات الجاهزة، نصمم أنظمة مبنية حول مستنداتك وعملياتك وبياناتك: استرجاع معزز، تصنيف، استخراج، تقييم، ضوابط، وضبط للتكلفة.",
-        helps: ["استخراج رؤى قابلة للتطبيق من المستندات الداخلية والبيانات غير المهيكلة", "دقة أعلى من أدوات الذكاء الاصطناعي العامة لأنها مبنية على مصادرك أنت", "بناء ملكية فكرية ومزايا تنافسية", "ضبط التكاليف التشغيلية عبر التخزين المؤقت والتوجيه الذكي"],
+        helps: ["استخراج رؤى قابلة للتطبيق من المستندات الداخلية والبيانات غير المهيكلة", "دقة أعلى من أدوات الذكاء الاصطناعي العامة لأنها مبنية على مصادرك أنت", "نظام مبني على طريقة عمل شركتك", "ضبط التكاليف التشغيلية عبر التخزين المؤقت والتوجيه الذكي"],
         image: "/services/custom-ai.webp",
       },
       {
         key: "crm-integration", tier: "standard",
         title: "تكامل أنظمة CRM والواجهات البرمجية",
-        desc: "نوحّد أنظمتك المختلفة من خلال تكاملات مستقرة وآمنة بين أدوات إدارة العملاء، أنظمة ERP، قواعد البيانات، والتطبيقات الداخلية.",
-        long: "نبني جسوراً موثوقة بين أنظمتك المختلفة وقواعد بياناتك المخصصة وأنظمتك القديمة: مصدر حقيقة واحد، سجلات واضحة، إعادة محاولة تلقائية، وتوثيق يستطيع فريقك استخدامه فعلاً.",
-        helps: ["إنشاء مصدر حقيقة واحد لجميع بيانات المؤسسة", "إزالة صوامع البيانات وعمليات المزامنة اليدوية", "الاعتماد على خطوط بيانات مرنة مع تتبع شامل للأخطاء", "تسريع تأهيل المطورين بتوثيق واضح"],
+        desc: "نربط نظام إدارة العملاء بمتجرك ونظام المحاسبة، فتنتقل بيانات العملاء والطلبات دون نسخ يدوي.",
         image: "/services/crm-integration.webp",
       },
       {
@@ -506,8 +474,8 @@ const ar: Translations = {
     hq: "المكتب المسجّل",
     hqLabel: "// المكتب المسجّل",
     address: "4030 Plaza Dr #3 #15 (10030), Casper, WY 82604",
-    hqTitle: "راانزلر شركة مسجّلة في الولايات المتحدة، وتعمل عن بُعد",
-    hqDesc: "راانزلر مسجّلة في كاسبر بولاية وايومنغ الأمريكية. يُنفَّذ كل مشروع عن بُعد — عبر الاكتشاف والتخطيط والتطوير والإطلاق والدعم على الإنترنت — مع جدولة الاجتماعات بما يتوافق مع ساعات عمل العميل.",
+    hqTitle: "رانزلر شركة مسجّلة في الولايات المتحدة، وتعمل عن بُعد",
+    hqDesc: "رانزلر مسجّلة في كاسبر بولاية وايومنغ الأمريكية. يُنفَّذ كل مشروع عن بُعد — عبر الاكتشاف والتخطيط والتطوير والإطلاق والدعم على الإنترنت — مع جدولة الاجتماعات بما يتوافق مع ساعات عمل العميل.",
   },
   contact: {
     eyebrow: "لنتعاون",
@@ -557,8 +525,8 @@ const ar: Translations = {
   isAr: true,
   seo: {
     home: {
-      title: "راانزلر Raanzlr | شركة أتمتة ذكاء اصطناعي وبرمجيات مخصصة",
-      description: "راانزلر (Raanzlr) تبني وكلاء ذكاء اصطناعي وأتمتة عمليات ولوحات بيانات وبرمجيات مخصصة، تُنفَّذ عن بُعد. تركيزها على الولايات المتحدة وكندا والخليج وتركيا وأوروبا.",
+      title: "رانزلر Raanzlr | شركة أتمتة ذكاء اصطناعي وبرمجيات مخصصة",
+      description: "رانزلر (Raanzlr) تبني وكلاء ذكاء اصطناعي وأتمتة عمليات ولوحات بيانات وبرمجيات مخصصة، تُنفَّذ عن بُعد. تركيزها على الولايات المتحدة وكندا والخليج وتركيا وأوروبا.",
       keywords: "أتمتة بالذكاء الاصطناعي، روبوت واتساب عربي، تطوير ذكاء اصطناعي مخصص، تطوير مواقع، تطوير تطبيقات جوال، شركة برمجة في الخليج، رانزلر، راانزلر، رعنزلر، رعانزلر، رانزلير، راانزلير، Raanzlr، Ranzlr",
     },
     services: {
@@ -567,8 +535,8 @@ const ar: Translations = {
       keywords: "خدمات ذكاء اصطناعي، تطوير روبوت واتساب، أتمتة n8n، شركة تطوير ويب، تطوير تطبيقات iOS و Android",
     },
     about: {
-      title: "عن راانزلر Raanzlr | استوديو هندسي لبرمجيات عصر الذكاء الاصطناعي",
-      description: "راانزلر شركة برمجيات مسجّلة في وايومنغ، تأسست 2023. كيف تحدّد نطاق حلول أتمتة الذكاء الاصطناعي والبرمجيات المخصصة وتبنيها — وكل مشروع يُنفَّذ عن بُعد.",
+      title: "عن رانزلر Raanzlr | استوديو هندسي لبرمجيات عصر الذكاء الاصطناعي",
+      description: "رانزلر شركة برمجيات مسجّلة في وايومنغ، تأسست 2023. كيف تحدّد نطاق حلول أتمتة الذكاء الاصطناعي والبرمجيات المخصصة وتبنيها — وكل مشروع يُنفَّذ عن بُعد.",
       keywords: "فريق راانزلر، من هي راانزلر، شركة رانزلر، Raanzlr، شركة هندسة برمجيات، فريق ذكاء اصطناعي الشرق الأوسط، وكالة تقنية تركيا",
     },
     contact: {
@@ -583,7 +551,7 @@ const ar: Translations = {
     },
     caseStudies: {
       title: "سيناريوهات حلول الذكاء الاصطناعي والأتمتة | Raanzlr",
-      description: "سيناريوهات توضيحية تبيّن كيف تعالج Raanzlr وكلاء الذكاء الاصطناعي وأتمتة العمليات ولوحات التحكم والبرمجيات ثنائية اللغة. نتائج متوقعة وليست نتائج عملاء.",
+      description: "سيناريوهات توضيحية تبيّن كيف تعالج Raanzlr وكلاء الذكاء الاصطناعي وأتمتة العمليات ولوحات التحكم والبرمجيات ثنائية اللغة. الأمثلة تشرح أسلوبنا في التصميم ولا تصف مشاريع عملاء.",
       keywords: "دراسات حالة ذكاء اصطناعي، أتمتة الخليج، روبوت واتساب، أتمتة CRM، نظام RAG عربي",
     },
     industries: {
@@ -593,7 +561,7 @@ const ar: Translations = {
     },
     markets: {
       title: "أتمتة ذكاء اصطناعي وبرمجيات مخصصة حسب السوق — Raanzlr",
-      description: "تقدّم راانزلر خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد، مع تركيز على الولايات المتحدة وكندا والخليج وتركيا وأوروبا.",
+      description: "تقدّم رانزلر خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد، مع تركيز على الولايات المتحدة وكندا والخليج وتركيا وأوروبا.",
       keywords: "شركة ذكاء اصطناعي السعودية، شركة ذكاء اصطناعي الإمارات، تطوير برمجيات الخليج، أتمتة الشرق الأوسط",
     },
     faq: {

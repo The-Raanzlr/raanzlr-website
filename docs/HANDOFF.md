@@ -34,7 +34,7 @@
 | Final SEO pass | branch `seo/finish-phase-2-4`, commit `cf7ee07` |
 | App | `artifacts/raanzlr` (package `@workspace/raanzlr`) |
 | Route source of truth | `src/routes.ts` (derived from the data files, so prerender and sitemap cannot drift) |
-| Content data | `src/data/{markets,industriesData,servicesRich,serviceFaqs,posts,cases}.ts`, `src/lib/translations.ts` |
+| Content data | `src/data/{markets,industriesData,servicesRich,serviceFaqs,serviceGuides,posts,cases}.ts`, `src/lib/translations.ts` |
 | Analytics | `src/lib/analytics.ts`, GA4 `G-16NWLEMG96` |
 | Posts | Supabase `posts` table, authored in `/admin`; `src/data/posts.ts` is only the fallback seed |
 | Brand identity file (Figma) | file key `YMca1THDbxkbnkYKcCo6X4`, "Raanzlr", 14 pages, V3 close-out |
@@ -111,16 +111,18 @@ Ordered the way Google's own guidance orders it: ordinary SEO first, GEO/AEO as 
 2. **Every number needs a named, dated, checked source** or it does not ship.
 3. **Case studies are labelled scenarios** ("Solution Scenarios"). Do not promote a scenario to a case study.
 4. **Do not invent entity facts.** Registered address (Casper, Wyoming) is the only confirmed one. No founder, no team photos, no phone.
-5. **WhatsApp CTA stays off** until `VITE_WHATSAPP_NUMBER` holds a real number.
+5. **WhatsApp buttons stay off** until `VITE_WHATSAPP_NUMBER` holds a real number. They live in `src/components/WhatsAppButton.tsx`: a floating button on phones (every page except contact), and a button in the contact page and on `/whatsapp-bot-saudi-arabia`.
 6. **Canada invoicing model is unconfirmed:** no invoicing detail in public copy. French Canada: bilingual builds and client-provided French only.
 7. **Brand:** Raanzlr stays off the AldalatiUX palette and type. The supplied logo raster is used unmodified; never redraw it.
+8. **Service guides:** AI video dubbing, web development and CRM integration take their whole page from `src/data/serviceGuides.ts` (title, description, body, questions), not from `servicesRich.ts` or `serviceFaqs.ts`. Their statements about YouTube, Odoo, Salesforce and other platforms were read on the linked official pages in December 2026: open the link before you edit one, then update `checkedOn`.
+9. **Code handover (owner, 28 Dec 2026):** a client receives the source code of a website built for them. A system (WhatsApp bot, AI agent, integration) is delivered running and documented, and its code stays with Raanzlr. Accounts are in the client's name in both cases. Never write "you own the code" without that distinction.
 
 ---
 
 ## 6. Content still worth doing (needs the owner)
 
 - Approve or reject the 19 drafted articles (Appendix D/E) before anything is published.
-- Price ranges in `serviceFaqs.ts` (e.g. the chatbot FAQ quotes a dollar range) and timelines in `markets.ts` (e.g. "2-4 weeks") pre-date this pass. They are estimates, not promises, but the owner should confirm them.
+- Price ranges in `serviceFaqs.ts` (e.g. the chatbot FAQ quotes a dollar range) and timelines in `markets.ts` (e.g. "2-4 weeks") pre-date this pass. They are estimates, not promises. On 28 Dec 2026 the owner confirmed the figures: $5,000 to $15,000 for a basic agent, $15,000 to $50,000+ with integration and training, a warranty of 30 to 90 days, and delivery in 2 to 4 weeks. The owner also confirmed the use of ElevenLabs with a review by a person fluent in both languages, and the health-exchange integrations named on the healthcare page.
 - Real photography or clean vector artwork for `dashboards.webp` and the two US / Canada market images (`public/markets/united-states.webp`, `canada.webp` are still missing; pages render without them).
 - Supabase posts (28 published) were written in the same voice as the seed posts. The seed is fixed; the live rows are not. Review them in `/admin` for "we have built / our clients" phrasing.
 
@@ -132,13 +134,15 @@ Ordered the way Google's own guidance orders it: ordinary SEO first, GEO/AEO as 
 |---|---|---|
 | 1 | Search Console | Verify `raanzlr.com`, submit `sitemap.xml`, request indexing for the new pages, watch Pages + Performance and the Generative AI performance report |
 | 2 | Bing Webmaster Tools | Verify, submit sitemap |
-| 3 | GA4 Key Events | Mark `contact_form_submit`, `service_form_submit`, `cta_click`, `newsletter_subscribe` |
+| 3 | GA4 Key Events | Mark `contact_form_submit`, `service_form_submit`, `whatsapp_click`, `cta_click`, `newsletter_subscribe` |
 | 4 | GA4 custom dimensions | Event-scoped: `cta_location`, `source_page`, `form_name`, `service`, `locale`, **`first_utm_source`, `first_utm_medium`, `first_utm_campaign`** |
 | 5 | GA4 filters | Internal-traffic filter and known-bot exclusion (the older audit found bot pollution) |
 | 6 | Supabase | Unpublish test row id 1 and the 22 retired posts (list in Appendix D, Part 1). Each already has a 301 in `vercel.json` |
 | 7 | External profiles | LinkedIn company, Crunchbase, GitHub org, Clutch, DesignRush, with details identical to the schema. Add each to `Organization.sameAs` once live |
-| 8 | WhatsApp | Set `VITE_WHATSAPP_NUMBER` only if a real business number exists |
+| 8 | WhatsApp | Set `VITE_WHATSAPP_NUMBER` in Vercel only if a real business number exists: digits only, country code first, no `+` or leading zeros. Redeploy after setting it, because the value is read at build time |
 | 9 | Company facts | Confirm phone, and whether "Riyadh - Istanbul" may be published |
+| 10 | IndexNow (Bing and others, not Google) | After each production deploy run `pnpm indexnow` from the repo root (`pnpm indexnow --dry-run` only lists the changed pages). It compares the live pages with `artifacts/raanzlr/scripts/indexnow-state.json` and updates that file: commit it with your next change. The key file is `artifacts/raanzlr/public/<key>.txt`; do not delete it |
+| 11 | GA4 page views | Data streams > Web > Enhanced measurement > Page views > advanced settings: turn off "Page changes based on browser history events". `App.tsx` already sends one `page_view` per route, so with that setting on every in-site navigation is counted twice (tested 28 Dec 2026) |
 
 **Measurement rule:** judge the work on Search Console impressions, clicks and index coverage, and on GA4 form and CTA events. A schema validator pass or a Lighthouse score is a correctness check, not a result. GSC "discovered" is not "indexed".
 

@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import Heartbeat from "../components/Heartbeat";
@@ -34,6 +35,25 @@ export default function MarketDetail() {
   const answerBlock =
     "answerBlock" in content
       ? (content.answerBlock as { q: string; a: string })
+      : null;
+
+  // One page about a single service in this market (currently Saudi Arabia).
+  const serviceLink =
+    "serviceLink" in content
+      ? (content.serviceLink as { label: string; href: string })
+      : null;
+
+  // Regulatory section: only markets whose regulators were checked on their
+  // official sites define one (currently Saudi Arabia).
+  const compliance =
+    "compliance" in content
+      ? (content.compliance as {
+          title: string;
+          paragraphs: string[];
+          listTitle: string;
+          sources: { name: string; note: string; url: string }[];
+          asOf: string;
+        })
       : null;
 
   // Most markets take the generic "<name> — Market — Raanzlr" title; the North
@@ -100,11 +120,7 @@ export default function MarketDetail() {
         <div className="absolute -top-20 right-1/4 h-[500px] w-[500px] rounded-full bg-cyan-400/10 blur-[120px]" />
 
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8 w-full py-16 sm:py-20">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <HeroIn>
             <Link
               to={localizedPath("/markets")}
               className="inline-flex items-center gap-2 text-xs font-mono-accent uppercase tracking-[0.18em] text-foreground/50 hover:text-cyan-300 transition-colors mb-6"
@@ -112,17 +128,12 @@ export default function MarketDetail() {
               <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
               {isAr ? "العودة إلى الأسواق" : "Back to Markets"}
             </Link>
-          </motion.div>
+          </HeroIn>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300"
-          >
+          <HeroIn delay={0.1} className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300">
             <Globe2 className="h-3.5 w-3.5" /> 
             {content.region}
-          </motion.div>
+          </HeroIn>
 
           <div className="mt-6 flex items-center gap-5">
             <motion.div
@@ -137,56 +148,31 @@ export default function MarketDetail() {
                 <div className="absolute inset-0 bg-gradient-to-t from-background/25 via-transparent to-white/10 pointer-events-none" aria-hidden />
               </div>
             </motion.div>
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.25 }}
-              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-tighter text-chrome"
-            >
+            <HeroIn as="h1" delay={0.25} className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-tighter text-chrome">
               {content.heroTitle}
-            </motion.h1>
+            </HeroIn>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            className="mt-6 flex items-center gap-2 text-foreground/50"
-          >
+          <HeroIn delay={0.35} className="mt-6 flex items-center gap-2 text-foreground/50">
             <MapPin className="h-4 w-4 text-cyan-400" />
             <span className="text-sm">{content.cities}</span>
-          </motion.div>
+          </HeroIn>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.45 }}
-            className="mt-6 max-w-3xl text-base md:text-lg text-foreground/65 leading-relaxed"
-          >
+          <HeroIn as="p" delay={0.45} className="mt-6 max-w-3xl text-base md:text-lg text-foreground/65 leading-relaxed">
             {content.heroDescription}
-          </motion.p>
+          </HeroIn>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.55 }}
-            className="mt-10 flex flex-wrap gap-4"
-          >
+          <HeroIn delay={0.55} className="mt-10 flex flex-wrap gap-4">
             <MagneticButton to="/contact" ctaLocation="market_hero">
               {isAr ? "تواصل معنا" : "Get Started"}
             </MagneticButton>
             <MagneticButton to="/contact" variant="ghost">
               {isAr ? "تواصل معنا" : "Get in Touch"}
             </MagneticButton>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.7 }}
-            className="mt-10"
-          >
+          </HeroIn>
+          <HeroIn delay={0.7} className="mt-10">
             <Heartbeat className="w-48 h-8" />
-          </motion.div>
+          </HeroIn>
         </div>
       </section>
 
@@ -272,6 +258,18 @@ export default function MarketDetail() {
               </StaggerItem>
             ))}
           </Stagger>
+
+          {serviceLink && (
+            <Reveal>
+              <Link
+                to={serviceLink.href}
+                className="mt-5 flex items-center justify-between gap-4 rounded-2xl border border-cyan-400/25 bg-cyan-400/[0.04] px-6 py-5 font-display font-semibold text-foreground hover:border-cyan-400/50 hover:text-cyan-300 transition-colors"
+              >
+                {serviceLink.label}
+                <ArrowRight className="h-4 w-4 shrink-0 text-cyan-400 rtl:rotate-180" />
+              </Link>
+            </Reveal>
+          )}
 
           <Reveal delay={0.3}>
             <div className="mt-10 text-center">
@@ -391,6 +389,49 @@ export default function MarketDetail() {
           </Reveal>
         </div>
       </section>
+
+      {/* Regulatory requirements: process plus official links, never a compliance claim */}
+      {compliance && (
+        <section className="relative pb-20 sm:pb-24">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <Reveal>
+              <div className="grid lg:grid-cols-12 gap-10 lg:gap-12">
+                <div className="lg:col-span-7">
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-chrome mb-6">
+                    {compliance.title}
+                  </h2>
+                  <div className="space-y-4 text-foreground/70 leading-relaxed">
+                    {compliance.paragraphs.map((para, i) => (
+                      <p key={i}>{para}</p>
+                    ))}
+                  </div>
+                </div>
+                <div className="lg:col-span-5">
+                  <h3 className="font-display text-lg font-semibold text-foreground mb-4">
+                    {compliance.listTitle}
+                  </h3>
+                  <ul className="space-y-4">
+                    {compliance.sources.map((source) => (
+                      <li key={source.url} className="rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-5">
+                        <a
+                          href={source.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-cyan-300 hover:underline"
+                        >
+                          {source.name}
+                        </a>
+                        <p className="mt-1.5 text-sm text-foreground/60 leading-relaxed">{source.note}</p>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 text-xs text-foreground/50">{compliance.asOf}</p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* FAQ Section */}
       <section className="relative py-20 sm:py-24 bg-foreground/[0.01]">

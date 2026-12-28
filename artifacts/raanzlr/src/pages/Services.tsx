@@ -1,9 +1,9 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { Link } from "../components/LocalizedLink";
 import { Bot, Workflow, Globe2, Smartphone, Sparkles, PlugZap, LayoutDashboard, PenTool, ShieldCheck, ArrowUpRight } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import Heartbeat from "../components/Heartbeat";
@@ -69,22 +69,18 @@ export default function Services() {
         <div className="absolute -top-20 right-0 h-[420px] w-[420px] rounded-full bg-blue-600/10 blur-[120px]" />
         <div className="noise absolute inset-0" />
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8 w-full py-16 sm:py-20">
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300">
+          <HeroIn className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300">
             {t.services.eyebrow}
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}
-            className="mt-6 max-w-4xl font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-tighter text-chrome">
+          </HeroIn>
+          <HeroIn as="h1" delay={0.1} className="mt-6 max-w-4xl font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-tighter text-chrome">
             {t.services.title}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25 }}
-            className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65">
+          </HeroIn>
+          <HeroIn as="p" delay={0.25} className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65">
             {t.services.sub}
-          </motion.p>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.35 }}
-            className="mt-4 max-w-2xl text-sm md:text-base text-foreground/50 leading-relaxed">
+          </HeroIn>
+          <HeroIn as="p" delay={0.35} className="mt-4 max-w-2xl text-sm md:text-base text-foreground/50 leading-relaxed">
             {t.services.intro}
-          </motion.p>
+          </HeroIn>
         </div>
       </section>
 
@@ -105,7 +101,7 @@ export default function Services() {
             question={isAr ? "ماذا تفعل شركة أتمتة الذكاء الاصطناعي؟" : "What does an AI automation company do?"}
             answer={
               isAr
-                ? "شركة أتمتة الذكاء الاصطناعي تصمم وتبني وتصون أنظمة تجمع نماذج الذكاء الاصطناعي مع أتمتة سير العمل والتكاملات لتقليل العمل اليدوي. يشمل ذلك تحديد المهام المناسبة للأتمتة، وبناء الوكلاء والمسارات، وربطها بأنظمة إدارة العلاقات وأدوات الدعم وقواعد البيانات، ودعم النتيجة بعد الإطلاق. تقدّم راانزلر ذلك كخدمة عن بُعد."
+                ? "شركة أتمتة الذكاء الاصطناعي تصمم وتبني وتصون أنظمة تجمع نماذج الذكاء الاصطناعي مع أتمتة سير العمل والتكاملات لتقليل العمل اليدوي. يشمل ذلك تحديد المهام المناسبة للأتمتة، وبناء الوكلاء والمسارات، وربطها بأنظمة إدارة العلاقات وأدوات الدعم وقواعد البيانات، ودعم النتيجة بعد الإطلاق. تقدّم رانزلر ذلك كخدمة عن بُعد."
                 : "An AI automation company designs, builds, and maintains systems that combine AI models with workflow automation and integrations to reduce manual work in a business. That means scoping which tasks to automate, building AI agents and pipelines, connecting them to CRMs, support tools, and databases, and supporting the result after launch. Raanzlr does this as a remote service."
             }
           >

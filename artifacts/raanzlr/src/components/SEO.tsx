@@ -74,6 +74,7 @@ const SEGMENT_NAMES: Record<string, { en: string; ar: string }> = {
   about: { en: 'About', ar: 'من نحن' },
   contact: { en: 'Contact', ar: 'تواصل معنا' },
   faq: { en: 'FAQ', ar: 'الأسئلة الشائعة' },
+  'whatsapp-bot-saudi-arabia': { en: 'WhatsApp Bot for Saudi Arabia', ar: 'بوت واتساب للشركات في السعودية' },
 };
 
 export default function SEO({
@@ -167,7 +168,7 @@ export default function SEO({
     if (segments.length >= 2) {
       items.push({
         position: 3,
-        name: resolvedTitle.replace(' — Raanzlr', '').replace(' — Market — Raanzlr', '').replace(' — سوق — Raanzlr', ''),
+        name: resolvedTitle.replace(' | Raanzlr', '').replace(' — Raanzlr', '').replace(' — Market — Raanzlr', '').replace(' — سوق — Raanzlr', ''),
       });
     }
 

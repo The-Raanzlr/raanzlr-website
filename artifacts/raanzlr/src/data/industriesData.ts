@@ -529,7 +529,7 @@ export const INDUSTRY_DETAILS: IndustryDetail[] = [
         "Experience integrating with regional health information exchanges: Nphies, Malaffi, Nabidh",
         "Integration with HIS/EMR platforms such as Epic, Cerner, Oracle Health, and local systems, scoped per project through HL7 FHIR and APIs",
         "Same-timezone delivery teams across MENA understanding local healthcare workflows",
-        "HIPAA-equivalent security architecture meeting GCC data residency requirements"
+        "Security design that supports health data protection and GCC data residency requirements"
       ],
       faqTitle: "What do GCC healthcare providers ask before adopting AI?",
       faqs: [

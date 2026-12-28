@@ -5,12 +5,14 @@ Disallow: /admin/
 Disallow: /en/admin
 Disallow: /ar/admin
 
-# Content Signals — allow classic search + AI answer-engine use, disallow AI training.
+# Content Signals: allow classic search and AI answer-engine use. AI training is
+# refused by default and allowed for OpenAI (GPTBot) below, by the owner's decision.
 # ai-input=yes lets ChatGPT / Perplexity / Google AI Overviews cite Raanzlr in answers (GEO).
 Content-Signal: ai-train=no, search=yes, ai-input=yes
 
 # AI / answer engines — explicitly allowed so they can crawl and cite Raanzlr
 User-agent: GPTBot
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 
 User-agent: OAI-SearchBot

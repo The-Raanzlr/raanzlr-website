@@ -1,7 +1,6 @@
 import React from "react";
 import { useParams } from "react-router-dom";
 import { Link, Navigate } from "../components/LocalizedLink";
-import { getServiceDetail } from "../lib/serviceDetails";
 import { getServiceFaqs } from "../data/serviceFaqs";
 import { motion } from "framer-motion";
 import {
@@ -28,10 +27,14 @@ import {
 import { useLang } from "../contexts/LanguageContext";
 import { translations } from "../lib/translations";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import SEO from "../components/SEO";
+import ServiceGuide from "../components/ServiceGuide";
+import { getServiceGuide } from "../data/serviceGuides";
 import { getServiceRich } from "../data/servicesRich";
+import { SERVICE_LINKS } from "../data/relatedLinks";
 
 const icons: Record<string, React.ElementType> = {
   "ai-chatbots": Bot,
@@ -58,6 +61,9 @@ export default function ServiceDetail() {
 
   const Icon = icons[service.key] ?? Sparkles;
   const others = t.services.items.filter((s: any) => s.key !== slug).slice(0, 3);
+  const relatedLinks = SERVICE_LINKS[service.key] ?? [];
+  // A service has either a full guide or the standard layout fed by `rich`.
+  const guide = getServiceGuide(isAr ? "ar" : "en", service.key);
   const rich = getServiceRich(isAr ? "ar" : "en", service.key);
 
   const L = (en: string, ar: string) => (isAr ? ar : en);
@@ -89,11 +95,9 @@ export default function ServiceDetail() {
   };
 
   // Per-service Q&A, rendered in the page body and mirrored as FAQPage schema.
-  // web-development carries its own inside the rich detail record; the other
-  // eight services read from src/data/serviceFaqs.ts. Either source works and
-  // a service with neither simply renders no FAQ section.
-  const detail = getServiceDetail(service.key, isAr);
-  const faq = detail?.faq?.length ? detail.faq : getServiceFaqs(service.key, isAr);
+  // A guide carries its own questions; the other services read from
+  // src/data/serviceFaqs.ts.
+  const faq = guide?.faq.items ?? getServiceFaqs(service.key, isAr);
   const faqSchema = faq.length
     ? {
         "@context": "https://schema.org",
@@ -109,10 +113,10 @@ export default function ServiceDetail() {
   return (
     <div className="relative">
       <SEO
-        title={`${enSvc?.title ?? service.title} — Raanzlr`}
-        titleAr={`${arSvc?.title ?? service.title} — Raanzlr`}
-        description={enSvc?.desc ?? service.desc}
-        descriptionAr={arSvc?.desc ?? service.desc}
+        title={getServiceGuide("en", service.key)?.seoTitle ?? `${enSvc?.title ?? service.title} — Raanzlr`}
+        titleAr={getServiceGuide("ar", service.key)?.seoTitle ?? `${arSvc?.title ?? service.title} — Raanzlr`}
+        description={getServiceGuide("en", service.key)?.metaDescription ?? enSvc?.desc ?? service.desc}
+        descriptionAr={getServiceGuide("ar", service.key)?.metaDescription ?? arSvc?.desc ?? service.desc}
         path={`/services/${service.key}`}
         schema={faqSchema ? [serviceSchema, faqSchema] : serviceSchema}
       />
@@ -134,11 +138,7 @@ export default function ServiceDetail() {
         <div className="noise absolute inset-0" />
 
         <div className="relative mx-auto max-w-6xl px-6 lg:px-8 w-full py-16 sm:py-20">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <HeroIn>
             <Link
               to="/services"
               className="inline-flex items-center gap-2 text-xs font-mono-accent uppercase tracking-[0.18em] text-foreground/50 hover:text-cyan-300 transition-colors mb-8"
@@ -146,7 +146,7 @@ export default function ServiceDetail() {
               <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
               {isAr ? "العودة إلى الخدمات" : "Back to Services"}
             </Link>
-          </motion.div>
+          </HeroIn>
 
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -157,64 +157,48 @@ export default function ServiceDetail() {
             <Icon className="h-8 w-8 text-cyan-300" />
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.12 }}
-            className="mb-4"
-          >
-            <span
-              className={`inline-flex items-center gap-1.5 text-[10px] font-mono-accent uppercase tracking-[0.2em] px-2.5 py-1 rounded-full border ${
-                service.tier === "high"
-                  ? "border-cyan-400/40 text-cyan-300 bg-cyan-400/10"
-                  : "border-foreground/15 text-foreground/50"
-              }`}
-            >
-              {service.tier === "high"
-                ? isAr
-                  ? "طلب مرتفع"
-                  : t.services.highDemand
-                : isAr
-                ? "متاح"
-                : t.services.standard}
-            </span>
-          </motion.div>
+          {!guide && (
+            <HeroIn delay={0.12} className="mb-4">
+              <span
+                className={`inline-flex items-center gap-1.5 text-[10px] font-mono-accent uppercase tracking-[0.2em] px-2.5 py-1 rounded-full border ${
+                  service.tier === "high"
+                    ? "border-cyan-400/40 text-cyan-300 bg-cyan-400/10"
+                    : "border-foreground/15 text-foreground/50"
+                }`}
+              >
+                {service.tier === "high"
+                  ? isAr
+                    ? "طلب مرتفع"
+                    : t.services.highDemand
+                  : isAr
+                  ? "متاح"
+                  : t.services.standard}
+              </span>
+            </HeroIn>
+          )}
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.18 }}
-            className="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.04] tracking-tighter text-chrome max-w-3xl"
-          >
+          <HeroIn as="h1" delay={0.18} className="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.04] tracking-tighter text-chrome max-w-3xl">
             {service.title}
-          </motion.h1>
+          </HeroIn>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65 leading-relaxed"
-          >
-            {rich?.tagline ?? service.desc}
-          </motion.p>
+          <HeroIn as="p" delay={0.3} className="mt-5 max-w-2xl text-base md:text-lg text-foreground/80 leading-relaxed">
+            {guide?.lead ?? rich?.tagline ?? service.desc}
+          </HeroIn>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            className="mt-8 flex flex-wrap gap-4"
-          >
+          <HeroIn delay={0.45} className="mt-8 flex flex-wrap gap-4">
             <MagneticButton to={`/contact?service=${encodeURIComponent(service.title)}`}>
               {t.cta.requestService}
             </MagneticButton>
             <MagneticButton to="/case-studies" variant="ghost">
-              {isAr ? "عرض الأعمال" : "View Our Work"}
+              {isAr ? "سيناريوهات الحلول" : "Solution scenarios"}
             </MagneticButton>
-          </motion.div>
+          </HeroIn>
         </div>
       </section>
 
       <PulseDivider />
+
+      {guide && <ServiceGuide guide={guide} />}
 
       {/* Metrics band */}
       {rich && (
@@ -238,42 +222,44 @@ export default function ServiceDetail() {
       )}
 
       {/* Overview + Helps */}
-      <section className="relative py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
-          <div className="grid lg:grid-cols-5 gap-14">
-            {/* Long description */}
-            <div className="lg:col-span-3">
-              <Reveal>
-                <p className="text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300 mb-5">
-                  {isAr ? "// نظرة عامة" : "// Overview"}
-                </p>
-                <p className="text-foreground/70 text-base sm:text-lg leading-[1.85]">
-                  {service.long}
-                </p>
-              </Reveal>
-            </div>
-
-            {/* Helps list */}
-            <div className="lg:col-span-2">
-              <Reveal delay={0.1}>
-                <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-6 sm:p-8">
-                  <p className="text-xs font-mono-accent uppercase tracking-[0.22em] text-foreground/40 mb-6">
-                    {isAr ? "// كيف يساعدك هذا" : "// How This Helps You"}
+      {"long" in service && (
+        <section className="relative py-12 sm:py-16">
+          <div className="mx-auto max-w-6xl px-6 lg:px-8">
+            <div className="grid lg:grid-cols-5 gap-14">
+              {/* Long description */}
+              <div className="lg:col-span-3">
+                <Reveal>
+                  <p className="text-xs font-mono-accent uppercase tracking-[0.22em] text-cyan-300 mb-5">
+                    {isAr ? "// نظرة عامة" : "// Overview"}
                   </p>
-                  <ul className="space-y-4">
-                    {service.helps.map((h: string, i: number) => (
-                      <li key={i} className="flex items-start gap-3">
-                        <CheckCircle2 className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
-                        <span className="text-sm text-foreground/70 leading-relaxed">{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
+                  <p className="text-foreground/70 text-base sm:text-lg leading-[1.85]">
+                    {service.long}
+                  </p>
+                </Reveal>
+              </div>
+
+              {/* Helps list */}
+              <div className="lg:col-span-2">
+                <Reveal delay={0.1}>
+                  <div className="rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-6 sm:p-8">
+                    <p className="text-xs font-mono-accent uppercase tracking-[0.22em] text-foreground/40 mb-6">
+                      {isAr ? "// كيف يساعدك هذا" : "// How This Helps You"}
+                    </p>
+                    <ul className="space-y-4">
+                      {service.helps.map((h: string, i: number) => (
+                        <li key={i} className="flex items-start gap-3">
+                          <CheckCircle2 className="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" />
+                          <span className="text-sm text-foreground/70 leading-relaxed">{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Capabilities — what's included */}
       {rich && (
@@ -488,14 +474,14 @@ export default function ServiceDetail() {
                 {isAr ? "// ابدأ مشروعك" : "// Start Your Project"}
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground mb-4">
-                {isAr
-                  ? `هل تحتاج إلى ${service.title}?`
-                  : `Ready to build ${service.title}?`}
+                {guide?.cta.title ??
+                  (isAr ? `هل تحتاج إلى ${service.title}؟` : `Ready to build ${service.title}?`)}
               </h2>
               <p className="text-foreground/55 mb-8 max-w-md mx-auto">
-                {isAr
-                  ? "أخبرنا عن مشروعك وسيتواصل معك مهندس أول خلال يوم عمل واحد."
-                  : "Tell us about your project and a senior engineer will be in touch within one business day."}
+                {guide?.cta.desc ??
+                  (isAr
+                    ? "أخبرنا عن مشروعك وسيتواصل معك مهندس أول خلال يوم عمل واحد."
+                    : "Tell us about your project and a senior engineer will be in touch within one business day.")}
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <MagneticButton
@@ -511,6 +497,32 @@ export default function ServiceDetail() {
           </Reveal>
         </div>
       </section>
+
+      {/* Related markets, scenarios and industries */}
+      {relatedLinks.length > 0 && (
+        <section className="relative pb-12 pt-4">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <Reveal>
+              <h2 className="text-xs font-mono-accent uppercase tracking-[0.22em] text-foreground/40 mb-6">
+                {isAr ? "// اقرأ أيضاً" : "// Related pages"}
+              </h2>
+              <ul className={`grid gap-4 ${relatedLinks.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
+                {relatedLinks.map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      to={l.href}
+                      className="group flex h-full items-center justify-between gap-4 rounded-2xl border border-foreground/10 bg-foreground/[0.02] px-5 py-4 text-sm text-foreground/75 hover:border-cyan-400/25 hover:text-cyan-300 transition-colors"
+                    >
+                      {isAr ? l.ar : l.en}
+                      <ArrowRight className="h-4 w-4 shrink-0 text-cyan-400 rtl:rotate-180" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* Other services */}
       {others.length > 0 && (
@@ -562,8 +574,9 @@ export default function ServiceDetail() {
       {/* Q&A. Rendered as plain headings and paragraphs rather than a JS
           accordion so the answers are in the HTML for crawlers and answer
           engines, which is also what makes the FAQPage schema above legitimate
-          — Google requires the marked-up content to be visible on the page. */}
-      {faq.length > 0 && (
+          — Google requires the marked-up content to be visible on the page.
+          A guide shows its own questions. */}
+      {!guide && faq.length > 0 && (
         <section className="relative py-20 sm:py-24">
           <div className="mx-auto max-w-4xl px-6 lg:px-8">
             <Reveal>

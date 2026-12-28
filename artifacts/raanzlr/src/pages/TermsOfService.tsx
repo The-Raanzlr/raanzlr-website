@@ -1,8 +1,8 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { FileText, Scale, AlertCircle, CreditCard, MessageSquare } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
 import { Reveal } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import SEO from "../components/SEO";
@@ -11,7 +11,7 @@ const SECTIONS_EN = [
   { icon: FileText, title: "Use of the Website", content: ["You may use the website to browse our services, contact us, or request additional information, provided that you do not use it in a manner that violates laws, affects its operation, or infringes on the rights of others."] },
   { icon: Scale, title: "Services", content: ["Raanzlr provides software development services, AI solutions, business automation, and technical consulting.", "The scope, phases, duration, costs, and terms of each project are determined through a separate agreement or quote agreed upon with the client."] },
   { icon: CreditCard, title: "Pricing and Payments", content: ["All fees and payment terms are specified within the agreement for each project.", "Project execution does not begin until agreed-upon requirements are met, including initial deposits if applicable."] },
-  { icon: AlertCircle, title: "Intellectual Property", content: ["Unless otherwise stated in the agreement, ownership of outputs developed specifically for the client transfers after all agreed financial obligations are completed.", "Raanzlr retains ownership rights to tools, libraries, frameworks, and general technologies previously developed or used in multiple projects."] },
+  { icon: AlertCircle, title: "Intellectual Property", content: ["Unless otherwise stated in the agreement, ownership of outputs developed specifically for the client transfers after all agreed financial obligations are completed.", "Systems, such as bots, AI agents, and integrations, are different: the client receives the right to use them, and their source code remains the property of Raanzlr, unless the agreement states otherwise.", "Raanzlr retains ownership rights to tools, libraries, frameworks, and general technologies previously developed or used in multiple projects."] },
   { icon: Scale, title: "Limitation of Liability", content: ["We make reasonable efforts to deliver high-quality services, however we do not guarantee services are completely error-free or guarantee specific business results, as outcomes also depend on factors beyond our control."] },
   { icon: MessageSquare, title: "Amendments", content: ["We may update these terms when necessary, and the version published on the website becomes the approved version from its publication date."] },
   { icon: MessageSquare, title: "Contact", content: ["For any inquiries related to these terms, you can contact us via:", "info@raanzlr.com", "4030 Plaza Dr #3 #15 (10030), Casper, WY 82604, USA"] },
@@ -21,7 +21,7 @@ const SECTIONS_AR = [
   { icon: FileText, title: "استخدام الموقع", content: ["يجوز لك استخدام الموقع للاطلاع على خدماتنا أو التواصل معنا أو طلب معلومات إضافية، بشرط عدم استخدامه بطريقة تخالف القوانين أو تؤثر على تشغيله أو على حقوق الآخرين."] },
   { icon: Scale, title: "الخدمات", content: ["تقدم Raanzlr خدمات تطوير البرمجيات، وحلول الذكاء الاصطناعي، وأتمتة الأعمال، والاستشارات التقنية.", "ويتم تحديد نطاق كل مشروع، ومراحله، ومدته، وتكاليفه، وشروطه من خلال اتفاقية أو عرض سعر مستقل يتم الاتفاق عليه مع العميل."] },
   { icon: CreditCard, title: "الأسعار والمدفوعات", content: ["تحدد جميع الرسوم وشروط الدفع ضمن الاتفاقية الخاصة بكل مشروع.", "ولا يبدأ تنفيذ المشروع إلا بعد استكمال المتطلبات المتفق عليها، بما في ذلك الدفعات الأولية إن وجدت."] },
-  { icon: AlertCircle, title: "الملكية الفكرية", content: ["ما لم يُنص على خلاف ذلك في الاتفاقية، تنتقل ملكية المخرجات التي يتم تطويرها خصيصاً للعميل بعد استكمال جميع الالتزامات المالية المتفق عليها.", "وتحتفظ Raanzlr بحقوق ملكية الأدوات والمكتبات والأطر البرمجية والتقنيات العامة التي تم تطويرها مسبقاً أو المستخدمة في أكثر من مشروع."] },
+  { icon: AlertCircle, title: "الملكية الفكرية", content: ["ما لم يُنص على خلاف ذلك في الاتفاقية، تنتقل ملكية المخرجات التي يتم تطويرها خصيصاً للعميل بعد استكمال جميع الالتزامات المالية المتفق عليها.", "أما الأنظمة، مثل البوتات ووكلاء الذكاء الاصطناعي وعمليات الربط، فيحصل العميل على حق استخدامها، ويبقى كودها المصدري ملكاً لـ Raanzlr، ما لم تنص الاتفاقية على غير ذلك.", "وتحتفظ Raanzlr بحقوق ملكية الأدوات والمكتبات والأطر البرمجية والتقنيات العامة التي تم تطويرها مسبقاً أو المستخدمة في أكثر من مشروع."] },
   { icon: Scale, title: "حدود المسؤولية", content: ["نبذل جهداً معقولاً لتقديم خدمات عالية الجودة، إلا أننا لا نضمن خلو الخدمات من الأخطاء بشكل كامل أو تحقيق نتائج تجارية محددة، إذ تعتمد النتائج أيضاً على عوامل خارج نطاق سيطرتنا."] },
   { icon: MessageSquare, title: "التعديلات", content: ["يجوز لنا تحديث هذه الشروط عند الحاجة، ويصبح الإصدار المنشور على الموقع هو الإصدار المعتمد من تاريخ نشره."] },
   { icon: MessageSquare, title: "التواصل", content: ["لأي استفسار يتعلق بهذه الشروط، يمكنك التواصل معنا عبر:", "info@raanzlr.com", "4030 Plaza Dr #3 #15 (10030), Casper, WY 82604, USA"] },
@@ -30,7 +30,7 @@ const SECTIONS_AR = [
 export default function TermsOfService() {
   const { isAr } = useLang();
   const sections = isAr ? SECTIONS_AR : SECTIONS_EN;
-  const lastUpdated = "May 9, 2026";
+  const lastUpdated = "December 28, 2026";
 
   return (
     <div className="relative">
@@ -39,14 +39,12 @@ export default function TermsOfService() {
       <section className="relative pt-36 pb-16 overflow-hidden">
         <div className="absolute inset-0 bg-grid opacity-40" />
         <div className="relative mx-auto max-w-4xl px-6 lg:px-8">
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300 mb-6">
+          <HeroIn className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300 mb-6">
             <FileText className="h-3.5 w-3.5" /> {isAr ? "شروط الخدمة" : "TERMS OF SERVICE"}
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-chrome">
+          </HeroIn>
+          <HeroIn as="h1" delay={0.1} className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-chrome">
             {isAr ? "شروط الخدمة" : "Terms of Service"}
-          </motion.h1>
+          </HeroIn>
           <p className="mt-4 text-sm text-foreground/40 font-mono-accent">
             {isAr ? "آخر تحديث:" : "Last updated:"} {lastUpdated}
           </p>

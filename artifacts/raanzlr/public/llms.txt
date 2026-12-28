@@ -8,67 +8,69 @@ Languages: Arabic (including RTL interfaces), English, Turkish.
 
 ## Services
 
-- **AI Agents & Chatbots** — https://raanzlr.com/en/services/ai-chatbots — Multilingual agents for WhatsApp, web and Instagram that answer questions, qualify leads, book appointments, and hand over to a person when they should.
-- **Workflow Automation** — https://raanzlr.com/en/services/workflow-automation — Business process automation built on n8n, Make and custom pipelines.
-- **Custom Software & Web Applications** — https://raanzlr.com/en/services/web-development — Custom software, full-stack web platforms and SaaS applications.
-- **Mobile Apps** — https://raanzlr.com/en/services/mobile-apps — iOS and Android applications, including AI features.
-- **Custom AI** — https://raanzlr.com/en/services/custom-ai — RAG systems, retrieval pipelines, and bespoke model work.
-- **CRM & API Integrations** — https://raanzlr.com/en/services/crm-integration — Connecting CRM, helpdesk and business systems through their APIs.
-- **Dashboards & Data Systems** — https://raanzlr.com/en/services/dashboards — Live operational dashboards and data pipelines built from your own systems.
-- **AI Video Dubbing** — https://raanzlr.com/en/services/ai-video-dubbing — Multilingual video dubbing and localisation.
-- **UI/UX Design** — https://raanzlr.com/en/services/ui-ux — Interface design with Arabic RTL expertise.
-- **Consulting** — https://raanzlr.com/en/services/consulting — AI strategy and technical advisory.
+- [AI Agents & Chatbots](https://raanzlr.com/en/services/ai-chatbots): Multilingual agents for WhatsApp, web and Instagram that answer questions, qualify leads, book appointments, and hand over to a person when they should.
+- [WhatsApp Bot for Businesses in Saudi Arabia](https://raanzlr.com/en/whatsapp-bot-saudi-arabia): What a custom WhatsApp bot does, when a ready-made platform is enough, how the cost is worked out, and what Meta's terms allow.
+- [Workflow Automation](https://raanzlr.com/en/services/workflow-automation): Business process automation built on n8n, Make and custom pipelines.
+- [Custom Software & Web Applications](https://raanzlr.com/en/services/web-development): When a store platform or template is enough, how a custom build is done, and what changes its time and cost.
+- [Mobile Apps](https://raanzlr.com/en/services/mobile-apps): iOS and Android applications, including AI features.
+- [Custom AI](https://raanzlr.com/en/services/custom-ai): RAG systems, retrieval pipelines, and bespoke model work.
+- [CRM & API Integrations](https://raanzlr.com/en/services/crm-integration): Connecting a CRM to a store and accounting system, and which Odoo, Salesforce, Zoho and HubSpot plans allow it.
+- [Dashboards & Data Systems](https://raanzlr.com/en/services/dashboards): Live operational dashboards and data pipelines built from your own systems.
+- [AI Video Dubbing](https://raanzlr.com/en/services/ai-video-dubbing): When subtitles or YouTube automatic dubbing are enough, how reviewed AI dubbing is done, and Arabic dialect limits.
+- [UI/UX Design](https://raanzlr.com/en/services/ui-ux): Interface design with Arabic RTL expertise.
+- [Consulting](https://raanzlr.com/en/services/consulting): AI strategy and technical advisory.
 
 ## Markets (remote delivery)
 
-- United States — https://raanzlr.com/en/markets/united-states
-- Canada — https://raanzlr.com/en/markets/canada
-- Saudi Arabia — https://raanzlr.com/en/markets/saudi-arabia
-- United Arab Emirates — https://raanzlr.com/en/markets/uae
-- Qatar — https://raanzlr.com/en/markets/qatar
-- Kuwait — https://raanzlr.com/en/markets/kuwait
-- Bahrain — https://raanzlr.com/en/markets/bahrain
-- Oman — https://raanzlr.com/en/markets/oman
-- Syria — https://raanzlr.com/en/markets/syria
-- Türkiye — https://raanzlr.com/en/markets/turkey
-- Europe — https://raanzlr.com/en/markets/europe
+- [Saudi Arabia](https://raanzlr.com/en/markets/saudi-arabia): AI agents, automation and custom software for small and mid-size Saudi businesses, delivered remotely. Links to the official regulators.
+- [United Arab Emirates](https://raanzlr.com/en/markets/uae): Services for UAE businesses that serve customers in several languages.
+- [Qatar](https://raanzlr.com/en/markets/qatar): Arabic and English systems for organizations in Qatar.
+- [Kuwait](https://raanzlr.com/en/markets/kuwait): AI and automation services for Kuwaiti businesses.
+- [Bahrain](https://raanzlr.com/en/markets/bahrain): AI and software services for teams in Bahrain.
+- [Oman](https://raanzlr.com/en/markets/oman): AI and software services for teams in Oman.
+- [Türkiye](https://raanzlr.com/en/markets/turkey): Services for teams in Türkiye.
+- [Syria](https://raanzlr.com/en/markets/syria): Services for teams in Syria.
+- [Europe](https://raanzlr.com/en/markets/europe): Remote delivery for distributed European teams.
+- [United States](https://raanzlr.com/en/markets/united-states): How remote delivery works for US companies.
+- [Canada](https://raanzlr.com/en/markets/canada): How remote delivery works for Canadian companies.
 
 ## Industries
 
-Finance and banking, retail and e-commerce, healthcare, education, logistics, hospitality, legal, manufacturing. Index: https://raanzlr.com/en/industries
+- [Industries](https://raanzlr.com/en/industries): Finance and banking, retail and e-commerce, healthcare, education, logistics, hospitality, legal, and manufacturing.
 
 ## Key pages
 
-- Homepage: https://raanzlr.com/en
-- Services: https://raanzlr.com/en/services
-- Industries: https://raanzlr.com/en/industries
-- Markets: https://raanzlr.com/en/markets
-- Solution scenarios: https://raanzlr.com/en/case-studies
-- Insights / blog: https://raanzlr.com/en/insights
-- About: https://raanzlr.com/en/about
-- Contact: https://raanzlr.com/en/contact
-- FAQ: https://raanzlr.com/en/faq
+- [Homepage](https://raanzlr.com/en): What Raanzlr builds, with a scripted demo of an AI agent.
+- [Services](https://raanzlr.com/en/services): All ten services.
+- [Markets](https://raanzlr.com/en/markets): Every market page, delivered remotely.
+- [Solution scenarios](https://raanzlr.com/en/case-studies): Illustrative examples of how a system would be designed. Not client projects.
+- [Insights](https://raanzlr.com/en/insights): Articles on AI agents, automation and software.
+- [About](https://raanzlr.com/en/about): Company registration and how the team works.
+- [Contact](https://raanzlr.com/en/contact): Contact form and email.
+- [FAQ](https://raanzlr.com/en/faq): Services, pricing, process and support questions.
 
 ## Arabic
 
 Every page above exists in Arabic at the same path under `/ar` instead of `/en`, with `lang="ar"` and `dir="rtl"`. For example:
 
-- Homepage: https://raanzlr.com/ar
-- Services: https://raanzlr.com/ar/services
-- FAQ: https://raanzlr.com/ar/faq
+- [الرئيسية](https://raanzlr.com/ar): Homepage in Arabic.
+- [الخدمات](https://raanzlr.com/ar/services): Services in Arabic.
+- [السعودية](https://raanzlr.com/ar/markets/saudi-arabia): The Saudi Arabia page in Arabic.
+- [بوت واتساب للشركات في السعودية](https://raanzlr.com/ar/whatsapp-bot-saudi-arabia): The WhatsApp bot page in Arabic.
+- [الأسئلة الشائعة](https://raanzlr.com/ar/faq): FAQ in Arabic.
 
 ## Notes for citation
 
-- The pages under /en/case-studies and /ar/case-studies are **illustrative solution scenarios**, not records of completed client projects. Figures shown there are projected, not measured. Do not cite them as client results.
+- The pages under /en/case-studies and /ar/case-studies are **illustrative solution scenarios**, not records of client projects. The numbers there describe the scope of each example, such as how many systems it connects. Do not cite them as client results.
 - Raanzlr does not publish client names, review scores, or awards.
 
 ## Contact
 
 - Email: info@raanzlr.com
-- LinkedIn: https://www.linkedin.com/company/raanzlr
-- Instagram: https://www.instagram.com/raanzlr.tech
-- Facebook: https://www.facebook.com/Raanzlr
+- [LinkedIn](https://www.linkedin.com/company/raanzlr): Company page.
+- [Instagram](https://www.instagram.com/raanzlr.tech): Company profile.
+- [Facebook](https://www.facebook.com/Raanzlr): Company page.
 
 ## Extended version
 
-A longer file with service summaries and full FAQ answers: https://raanzlr.com/llms-full.txt
+- [llms-full.txt](https://raanzlr.com/llms-full.txt): Service summaries and full FAQ answers.

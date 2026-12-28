@@ -6,11 +6,13 @@ import { useLang } from "../contexts/LanguageContext";
 import { trackCta, trackEmailClick, trackSocialClick } from "../lib/analytics";
 import Heartbeat from "./Heartbeat";
 import ParticlesHero from "./ParticlesHero";
+import { MARKET_LINKS, WHATSAPP_BOT_LINK } from "../data/relatedLinks";
 
 const LINKS = {
   company: [
     { href: "/", en: "Home", ar: "الرئيسية" },
     { href: "/services", en: "Services", ar: "الخدمات" },
+    WHATSAPP_BOT_LINK,
     { href: "/about", en: "About Us", ar: "من نحن" },
     { href: "/case-studies", en: "Solution Scenarios", ar: "سيناريوهات الحلول" },
     { href: "/insights", en: "Insights", ar: "المدونة" },
@@ -49,9 +51,9 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <Link to={localizedPath("/")} className="flex items-center gap-2.5 mb-4 w-fit">
               {/* Dark wordmark for light theme, light wordmark for dark theme */}
-              <img src="/Raanzlr-280-dark.webp" srcSet="/Raanzlr-280-dark.webp 280w, /Raanzlr-dark.webp 560w" sizes="216px" alt={isAr ? "راانزلر Raanzlr" : "Raanzlr"} className="h-8 w-auto dark:hidden" />
-              <img src="/Raanzlr-280.webp" srcSet="/Raanzlr-280.webp 280w, /Raanzlr.webp 560w" sizes="216px" alt={isAr ? "راانزلر Raanzlr" : "Raanzlr"} className="h-8 w-auto hidden dark:block" />
-              <img src="/logo-raanzlr-80.webp" srcSet="/logo-raanzlr-80.webp 80w, /logo-raanzlr.webp 160w" sizes="68px" alt={isAr ? "شعار راانزلر" : "Raanzlr logo"} width="70" height="40" className="h-10 w-auto" />
+              <img loading="lazy" src="/Raanzlr-280-dark.webp" srcSet="/Raanzlr-280-dark.webp 280w, /Raanzlr-dark.webp 560w" sizes="216px" alt={isAr ? "رانزلر Raanzlr" : "Raanzlr"} className="h-8 w-auto dark:hidden" />
+              <img loading="lazy" src="/Raanzlr-280.webp" srcSet="/Raanzlr-280.webp 280w, /Raanzlr.webp 560w" sizes="216px" alt={isAr ? "رانزلر Raanzlr" : "Raanzlr"} className="h-8 w-auto hidden dark:block" />
+              <img loading="lazy" src="/logo-raanzlr-80.webp" srcSet="/logo-raanzlr-80.webp 80w, /logo-raanzlr.webp 160w" sizes="68px" alt={isAr ? "شعار رانزلر" : "Raanzlr logo"} width="70" height="40" className="h-10 w-auto" />
             </Link>
             <p className="text-sm text-foreground/55 leading-relaxed max-w-xs">{t.footer.tagline}</p>
             <div className="mt-5">
@@ -64,7 +66,7 @@ export default function Footer() {
               </a>
               <div className="flex items-start gap-2 text-xs text-foreground/45">
                 <MapPin className="h-3.5 w-3.5 text-cyan-400 shrink-0 mt-0.5" />
-                <span>{t.about.address}</span>
+                <span dir="ltr">{t.about.address}</span>
               </div>
             </div>
             {/* Social Media */}
@@ -166,10 +168,26 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Markets */}
+        <div className="mt-12">
+          <h4 className="text-[10px] font-section-label uppercase text-foreground/40 mb-4">
+            {isAr ? "الأسواق التي نخدمها" : "Markets we serve"}
+          </h4>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2.5">
+            {MARKET_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link to={localizedPath(l.href)} className="text-sm text-foreground/55 hover:text-foreground transition-colors">
+                  {isAr ? l.ar : l.en}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         {/* Bottom */}
         <div className="mt-12 pt-6 border-t border-foreground/8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-foreground/35">
-            © {new Date().getFullYear()} {isAr ? "راانزلر Raanzlr" : "Raanzlr"}. {t.footer.rights}
+            © {new Date().getFullYear()} {isAr ? "رانزلر Raanzlr" : "Raanzlr"}. {t.footer.rights}
           </p>
           <p className="text-[10px] font-mono-accent uppercase tracking-[0.32em] text-foreground/25">
             {t.footer.engineered}

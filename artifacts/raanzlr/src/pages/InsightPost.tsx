@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Link, Navigate } from "../components/LocalizedLink";
-import { motion } from "framer-motion";
 import { ArrowLeft, Clock, CalendarDays, ArrowRight, ChevronDown } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
 import { Reveal } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
+import CoverImage from "../components/CoverImage";
 import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import SEO from "../components/SEO";
@@ -13,7 +14,7 @@ import { faqPageSchema } from "../lib/pageSchema";
 import { toIsoDateTime, toIsoDateModified } from "../lib/date";
 import { relatedPosts } from "../lib/insightsPaging";
 import { POSTS } from "../data/posts";
-import { Post, PostChartSpec, PostTable, LocalizedText, ADMIN_TOKEN_KEY, fromStaticPost, fetchPost, fetchPostAsAdmin, fetchAllPosts, primedPosts } from "../lib/posts";
+import { Post, PostChartSpec, PostTable, LocalizedText, ADMIN_TOKEN_KEY, fromStaticPost, fetchPost, fetchPostAsAdmin, fetchPostCards, primedPosts, readTimeLabel } from "../lib/posts";
 import { ResponsiveContainer, BarChart, Bar, LineChart, Line, AreaChart, Area, PieChart, Pie, Cell, XAxis, YAxis, Tooltip, CartesianGrid, Legend } from "recharts";
 
 /** Same-site links (relative, or absolute on raanzlr.com) stay in the tab; everything else opens a new one. */
@@ -301,10 +302,16 @@ function PostChart({ chart, isAr }: { chart: PostChartSpec; isAr: boolean }) {
   );
 }
 
-/** The post to show before any network request: build-time payload, else seed. */
+/**
+ * The post to show before any network request: build-time payload, else seed.
+ *
+ * Coming from the archive, the payload holds a card-only copy of the post.
+ * Rendering that would show an article with a title and no body, so it returns
+ * undefined and the page stays on its loading state until fetchPost() returns.
+ */
 function seedPost(slug?: string): Post | undefined {
   const fromBuild = primedPosts()?.find((p) => p.slug === slug);
-  if (fromBuild) return fromBuild;
+  if (fromBuild) return fromBuild.partial ? undefined : fromBuild;
   const fromSeed = POSTS.find((p) => p.slug === slug);
   return fromSeed ? fromStaticPost(fromSeed) : undefined;
 }
@@ -358,18 +365,22 @@ export default function InsightPost() {
       else {
         if (adminToken) setPreview("signed-out");
         if (!staticPost) setPost(null);
+        // Never leave the loading state on screen when the fetch fails.
+        else setPost((current) => current ?? fromStaticPost(staticPost));
       }
     }).catch(() => {});
 
-    // Also refresh "others" from full API posts list
-    fetchAllPosts().then(posts => {
+    // Also refresh "others" from the live list (card data only)
+    fetchPostCards().then(posts => {
       const apiOthers = relatedPosts(posts, slug, 3);
       if (apiOthers.length > 0) setOthers(apiOthers);
     }).catch(() => {});
   }, [slug]);
 
   if (post === undefined) return (
-    <div className="min-h-screen flex items-center justify-center text-foreground/40 text-sm">Loading...</div>
+    <div className="min-h-screen flex items-center justify-center text-foreground/40 text-sm" role="status">
+      {isAr ? "جارٍ تحميل المقال…" : "Loading article…"}
+    </div>
   );
   if (post === null) {
     if (preview === "off") return <Navigate to="/insights" replace />;
@@ -432,11 +443,11 @@ export default function InsightPost() {
       {/* Hero */}
       <section className="relative min-h-[55vh] flex items-end overflow-hidden pt-28 sm:pt-32 pb-14">
         <div className="absolute inset-0">
-          <img
-            src={post.image}
+          <CoverImage
+            priority
+            url={post.image}
             alt={isAr ? post.title.ar : post.title.en}
-            loading="eager"
-            fetchPriority="high"
+            sizes="100vw"
             className="w-full h-full object-cover opacity-40"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background/75 via-background/55 to-background/20 dark:from-background dark:via-background/80 dark:to-background/40" />
@@ -445,11 +456,7 @@ export default function InsightPost() {
         <div className="noise absolute inset-0" />
 
         <div className="relative mx-auto max-w-4xl px-6 lg:px-8 w-full">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
+          <HeroIn>
             <Link
               to="/insights"
               className="inline-flex items-center gap-2 text-xs font-mono-accent uppercase tracking-[0.18em] text-foreground/50 hover:text-cyan-300 transition-colors mb-6"
@@ -457,44 +464,29 @@ export default function InsightPost() {
               <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
               {isAr ? "العودة إلى المدونة" : "Back to Insights"}
             </Link>
-          </motion.div>
+          </HeroIn>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex flex-wrap items-center gap-3 mb-5"
-          >
+          <HeroIn delay={0.1} className="flex flex-wrap items-center gap-3 mb-5">
             <span className="text-[10px] font-mono-accent uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-cyan-400/40 text-cyan-300 bg-cyan-400/10">
               {isAr ? post.tag.ar : post.tag.en}
             </span>
             <span className="flex items-center gap-1.5 text-xs text-foreground/40 font-mono-accent">
               <Clock className="h-3.5 w-3.5" />
-              {post.readTime} {isAr ? "دقائق قراءة" : "min read"}
+              {readTimeLabel(post.readTime, isAr, "min read")}
             </span>
             <span className="flex items-center gap-1.5 text-xs text-foreground/40 font-mono-accent">
               <CalendarDays className="h-3.5 w-3.5" />
               {fmt(post.date)}
             </span>
-          </motion.div>
+          </HeroIn>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight text-chrome"
-          >
+          <HeroIn as="h1" delay={0.15} className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight text-chrome">
             {isAr ? post.title.ar : post.title.en}
-          </motion.h1>
+          </HeroIn>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.28 }}
-            className="mt-4 text-lg text-foreground/65 leading-relaxed max-w-3xl"
-          >
+          <HeroIn as="p" delay={0.28} className="mt-4 text-lg text-foreground/65 leading-relaxed max-w-3xl">
             {isAr ? post.excerpt.ar : post.excerpt.en}
-          </motion.p>
+          </HeroIn>
         </div>
       </section>
 
@@ -706,15 +698,14 @@ export default function InsightPost() {
                     className="group relative overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/[0.02] hover:border-cyan-400/25 transition-colors h-full flex flex-col block"
                   >
                     <div className="relative h-40 overflow-hidden">
-                      <img
-                        loading="lazy"
-                        decoding="async"
-                        src={p.image}
+                      <CoverImage
+                        url={p.image}
                         alt={isAr ? p.title.ar : p.title.en}
+                        sizes="(min-width: 640px) 33vw, 100vw"
                         className="w-full h-full object-cover opacity-100 group-hover:scale-105 transition-all duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background hidden dark:block" />
-                      <span className="absolute top-3 left-3 rtl:left-auto rtl:right-3 text-[10px] font-mono-accent uppercase tracking-[0.15em] px-2.5 py-1 rounded-full border border-cyan-400/35 text-cyan-300 bg-cyan-400/10">
+                      <span className="absolute top-3 left-3 rtl:left-auto rtl:right-3 text-[10px] font-mono-accent uppercase tracking-[0.15em] px-2.5 py-1 rounded-full border border-cyan-400/35 text-cyan-300 bg-background/85">
                         {isAr ? p.tag.ar : p.tag.en}
                       </span>
                     </div>
@@ -724,8 +715,11 @@ export default function InsightPost() {
                       </h3>
                       <div className="mt-4 flex items-center justify-between text-[10px] text-foreground/35 font-mono-accent">
                         <span className="flex items-center gap-1">
-                          <Clock className="h-3 w-3" /> {p.readTime}{" "}
-                          {isAr ? "دقائق" : "min"}
+                          {p.readTime > 0 && (
+                            <>
+                              <Clock className="h-3 w-3" /> {readTimeLabel(p.readTime, isAr)}
+                            </>
+                          )}
                         </span>
                         <span>{fmt(p.date)}</span>
                       </div>

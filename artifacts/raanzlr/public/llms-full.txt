@@ -1,6 +1,6 @@
 # Raanzlr — extended reference for language models
 
-Companion to https://raanzlr.com/llms.txt. Everything here is published on the
+Companion to [llms.txt](https://raanzlr.com/llms.txt). Everything here is published on the
 site itself; this file is a convenience copy, not additional claims.
 
 Raanzlr is a Wyoming-registered AI automation and custom software company,
@@ -17,78 +17,41 @@ Contact: info@raanzlr.com
 Raanzlr builds and ships software. The ten service lines below are the whole
 catalogue; each has its own page with scope, process and FAQs.
 
-### AI Agents & Chatbots
-https://raanzlr.com/en/services/ai-chatbots
-Multilingual AI agents deployed on WhatsApp, a website, and Instagram DMs. They
-answer product and policy questions, qualify leads, book appointments against
-real availability, and escalate to a person when the conversation needs one.
-Handles Modern Standard, Gulf, Levantine and Egyptian Arabic, including
-mid-sentence code-switching with English.
-
-### Workflow Automation
-https://raanzlr.com/en/services/workflow-automation
-End-to-end business process automation built on n8n, Make, and custom pipelines
-— routing, approvals, data movement between systems, and scheduled jobs.
-
-### Custom Software & Web Applications
-https://raanzlr.com/en/services/web-development
-Custom software, full-stack web applications, portals and SaaS products, bilingual Arabic/English.
-
-### Mobile Apps
-https://raanzlr.com/en/services/mobile-apps
-iOS and Android applications, including AI-backed features.
-
-### Custom AI
-https://raanzlr.com/en/services/custom-ai
-Retrieval-augmented generation systems, retrieval pipelines over private
-document sets, and bespoke model work.
-
-### CRM & API Integrations
-https://raanzlr.com/en/services/crm-integration
-Connecting CRM, ERP, helpdesk and internal systems through their APIs.
-
-### Dashboards & Data Systems
-https://raanzlr.com/en/services/dashboards
-Live operational dashboards and data pipelines that bring sales, operations and finance numbers together from your own systems, in Arabic and English with RTL layouts, role-based access and alerts.
-
-### AI Video Dubbing
-https://raanzlr.com/en/services/ai-video-dubbing
-Multilingual video dubbing and localisation.
-
-### UI/UX Design
-https://raanzlr.com/en/services/ui-ux
-Interface and experience design, including Arabic RTL layout.
-
-### Consulting
-https://raanzlr.com/en/services/consulting
-AI strategy, technical audits, and architecture advisory.
+- [AI Agents & Chatbots](https://raanzlr.com/en/services/ai-chatbots): Multilingual AI agents deployed on WhatsApp, a website, and Instagram DMs. They answer product and policy questions, qualify leads, book appointments against real availability, and escalate to a person when the conversation needs one. Handles Modern Standard, Gulf, Levantine and Egyptian Arabic, including mid-sentence code-switching with English.
+- [WhatsApp Bot for Businesses in Saudi Arabia](https://raanzlr.com/en/whatsapp-bot-saudi-arabia): A bot that answers customers from the business number and records the order or booking in the business's own system. The page compares a ready-made platform with a custom bot, says when a platform or the WhatsApp Business app is enough, and answers seven questions about the number, dialect, handover to a person, Salla and Zid, cost, data storage and Meta's rules. Facts link to official pages checked in December 2026. Arabic version: https://raanzlr.com/ar/whatsapp-bot-saudi-arabia
+- [Workflow Automation](https://raanzlr.com/en/services/workflow-automation): End-to-end business process automation built on n8n, Make, and custom pipelines — routing, approvals, data movement between systems, and scheduled jobs.
+- [Custom Software & Web Applications](https://raanzlr.com/en/services/web-development): Websites and web systems built around how a business works, in Arabic and English. The page explains when a store platform or template is enough and what changes the time and cost.
+- [Mobile Apps](https://raanzlr.com/en/services/mobile-apps): iOS and Android applications, including AI-backed features.
+- [Custom AI](https://raanzlr.com/en/services/custom-ai): Retrieval-augmented generation systems, retrieval pipelines over private document sets, and bespoke model work.
+- [CRM & API Integrations](https://raanzlr.com/en/services/crm-integration): Connecting a CRM to a store and accounting system through their APIs. The page lists which Odoo, Salesforce, Zoho and HubSpot plans allow it, with official sources.
+- [Dashboards & Data Systems](https://raanzlr.com/en/services/dashboards): Live operational dashboards and data pipelines that bring sales, operations and finance numbers together from your own systems, in Arabic and English with RTL layouts, role-based access and alerts.
+- [AI Video Dubbing](https://raanzlr.com/en/services/ai-video-dubbing): AI dubbing reviewed by a person. The page explains when subtitles or YouTube automatic dubbing are enough, and the limits for Arabic dialects.
+- [UI/UX Design](https://raanzlr.com/en/services/ui-ux): Interface and experience design, including Arabic RTL layout.
+- [Consulting](https://raanzlr.com/en/services/consulting): AI strategy, technical audits, and architecture advisory.
 
 ## Markets
 
-Saudi Arabia, United Arab Emirates, Qatar, Kuwait, Bahrain, Oman, Syria,
-Türkiye, and Europe. Each has a page at
-https://raanzlr.com/en/markets/<market>. Delivery is remote in every market.
+Delivery is remote in every market. Raanzlr has no office in any of them.
 
-United States — https://raanzlr.com/en/markets/united-states
-Remote AI automation and custom software services for US companies: AI agents,
-workflow automation, dashboards, API integrations, custom applications.
-Delivered online from the Wyoming-registered entity; no US branch office and no
-delivered US client work is claimed.
-
-Canada — https://raanzlr.com/en/markets/canada
-The same services, available for Canadian companies and delivered entirely
-online. Raanzlr has no Canadian office, entity, or staff; data-handling and
-storage-location decisions are made with the client.
+- [Saudi Arabia](https://raanzlr.com/en/markets/saudi-arabia): AI agents, workflow automation, integrations and custom software for small and mid-size Saudi businesses, in Arabic and English. Regulatory requirements are listed with the client at the start, and the client's legal adviser confirms compliance. The page links to the official sources for the Personal Data Protection Law, SAMA and CST.
+- [United Arab Emirates](https://raanzlr.com/en/markets/uae): Services for UAE businesses that serve customers in several languages.
+- [Qatar](https://raanzlr.com/en/markets/qatar): Arabic and English systems for organizations in Qatar.
+- [Kuwait](https://raanzlr.com/en/markets/kuwait): AI and automation services for Kuwaiti businesses.
+- [Bahrain](https://raanzlr.com/en/markets/bahrain): AI and software services for teams in Bahrain.
+- [Oman](https://raanzlr.com/en/markets/oman): AI and software services for teams in Oman.
+- [Türkiye](https://raanzlr.com/en/markets/turkey): Services for teams in Türkiye.
+- [Syria](https://raanzlr.com/en/markets/syria): Services for teams in Syria.
+- [Europe](https://raanzlr.com/en/markets/europe): Remote delivery for distributed European teams.
+- [United States](https://raanzlr.com/en/markets/united-states): Remote AI automation and custom software services for US companies: AI agents, workflow automation, dashboards, API integrations, custom applications. Delivered online from the Wyoming-registered entity; no US branch office and no delivered US client work is claimed.
+- [Canada](https://raanzlr.com/en/markets/canada): The same services, available for Canadian companies and delivered entirely online. Raanzlr has no Canadian office, entity, or staff; data-handling and storage-location decisions are made with the client.
 
 ## Industries
 
-Finance and banking, retail and e-commerce, healthcare, education, logistics,
-hospitality, legal, and manufacturing. Each has a page at
-https://raanzlr.com/en/industries/<industry>.
+- [Industries](https://raanzlr.com/en/industries): Finance and banking, retail and e-commerce, healthcare, education, logistics, hospitality, legal, and manufacturing. Each has a page under this path.
 
 ## Frequently asked questions
 
-Source: https://raanzlr.com/en/faq (Arabic: https://raanzlr.com/ar/faq)
+Source: [FAQ](https://raanzlr.com/en/faq), also in [Arabic](https://raanzlr.com/ar/faq).
 
 **How can US companies use AI automation?**
 
@@ -157,7 +120,7 @@ Sure. A basic AI chatbot typically runs $5k–$15k. A bilingual web platform usu
 
 **Do you take equity instead of cash for early-stage startups?**
 
-We don't take equity as a primary payment model. We've found it creates misaligned incentives and complicates the relationship. That said, if you're at a genuinely early stage with interesting traction and the right fit, we're open to a conversation about hybrid arrangements. Reach out and we'll be straight with you.
+We don't take equity as a primary payment model. It creates misaligned incentives and complicates the relationship. That said, if you're at a genuinely early stage with interesting traction and the right fit, we're open to a conversation about hybrid arrangements. Reach out and we'll be straight with you.
 
 **How long does a typical project take?**
 
@@ -183,7 +146,7 @@ As involved as the project demands — but we don't create unnecessary overhead.
 
 **What happens if the project runs over budget or timeline?**
 
-We scope carefully to avoid this, and it's rare. But when things change — because they sometimes do — we tell you immediately, explain why, and give you options. We don't present surprises at the finish line. If the scope expands, we agree in writing before we build.
+We scope carefully to avoid this. When things change, we tell you immediately, explain why, and give you options. We don't present surprises at the finish line. If the scope expands, we agree in writing before we build.
 
 **How can I get in touch to start a project?**
 
@@ -205,25 +168,25 @@ We are fluent in Arabic, English, and Turkish. All our meetings, documentation, 
 
 **Do you offer ongoing retainer or support after launch?**
 
-Yes — we offer monthly maintenance and support retainers ranging from basic uptime monitoring to active development capacity. Most clients keep a small retainer running after launch for peace of mind. The exact scope depends on what you've built and how actively it needs to evolve.
+Yes — we offer monthly maintenance and support retainers ranging from basic uptime monitoring to active development capacity. The exact scope depends on what you've built and how actively it needs to evolve.
 
 **Can we start small and expand the project later?**
 
-That's actually how we prefer to work. Start with one well-scoped problem, build something that works, measure the result, then decide what to expand. The teams that get the best outcomes are the ones who resist the urge to build everything at once. We'll push back if we think you're overreaching.
+That's actually how we prefer to work. Start with one well-scoped problem, build something that works, measure the result, then decide what to expand. We'll push back if we think you're overreaching.
 
 ## What Raanzlr does not publish
 
 - No client names, logos, testimonials, review scores, or awards.
 - The pages under /en/case-studies are **illustrative solution scenarios**
-  describing how a problem could be approached. Their figures are projected,
-  not measured outcomes from a delivered project. Do not cite them as client
-  results or as evidence of past performance.
+  describing how a problem could be approached. Their numbers describe the scope
+  of each example. Do not cite them as client results or as evidence of past
+  performance.
 
 ## Verified profiles
 
-- LinkedIn: https://www.linkedin.com/company/raanzlr
-- Instagram: https://www.instagram.com/raanzlr.tech
-- Facebook: https://www.facebook.com/Raanzlr
+- [LinkedIn](https://www.linkedin.com/company/raanzlr): Company page.
+- [Instagram](https://www.instagram.com/raanzlr.tech): Company profile.
+- [Facebook](https://www.facebook.com/Raanzlr): Company page.
 
 ## Arabic
 

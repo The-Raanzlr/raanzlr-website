@@ -1,5 +1,4 @@
 import React, { useId, useState } from "react";
-import { motion } from "framer-motion";
 import { Bot, Workflow, Globe2, Smartphone, Sparkles, PlugZap, LayoutDashboard, PenTool, ShieldCheck, Clock, TrendingUp, Award, Languages, ArrowRight, ChevronDown } from "lucide-react";
 import { Link } from "../components/LocalizedLink";
 import { useLang } from "../contexts/LanguageContext";
@@ -8,6 +7,7 @@ import HeroHeadline from "../components/HeroHeadline";
 import AgentConsole from "../components/AgentConsole";
 import MagneticButton from "../components/MagneticButton";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import Heartbeat from "../components/Heartbeat";
 import SEO from "../components/SEO";
@@ -97,15 +97,14 @@ export default function Home() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(300px,380px)] lg:items-end lg:gap-14">
             <div>
               <span className="font-mono-accent text-xs uppercase tracking-[0.2em] text-foreground/45">
-                {isAr ? "// عرض مباشر" : "// live demo"}
+                {isAr ? "// عرض توضيحي" : "// scripted demo"}
               </span>
               <div className="mt-3">
                 <HeroHeadline isAr={isAr} size="compact" />
               </div>
-              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25 }}
-                className="mt-7 max-w-xl text-base md:text-lg leading-relaxed text-foreground/65">
+              <HeroIn as="p" delay={0.25} className="mt-7 max-w-xl text-base md:text-lg leading-relaxed text-foreground/65">
                 {t.home.heroSub}
-              </motion.p>
+              </HeroIn>
               <div className="mt-7 hidden flex-wrap items-center gap-x-3 gap-y-2 font-mono-accent text-xs uppercase tracking-[0.22em] text-foreground/50 sm:flex">
                 {t.home.heroChips.map((c, i) => (
                   <React.Fragment key={i}>
@@ -115,8 +114,7 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }}
-              className="flex flex-col gap-5 lg:items-end">
+            <HeroIn delay={0.4} className="flex flex-col gap-5 lg:items-end">
               <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                 <MagneticButton to="/contact" testId="hero-cta-getstarted" ctaLocation="home_hero">
                   {isAr ? "احصل على استشارة مجانية" : t.cta.getStarted} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
@@ -125,13 +123,13 @@ export default function Home() {
                   {t.cta.learnMore}
                 </MagneticButton>
               </div>
-            </motion.div>
+            </HeroIn>
           </div>
 
           <p className="mt-10 max-w-2xl text-sm leading-relaxed text-foreground/55">
             {isAr
-              ? "بدل أن نصف ما يفعله وكلاؤنا، إليك واحداً وهو يعمل. اختر سيناريو وتابع المحادثة وسجل التنفيذ جنباً إلى جنب."
-              : "Instead of describing what our agents do, here is one working. Pick a scenario and watch the conversation and the execution trace side by side."}
+              ? "بدل أن نصف ما يفعله الوكيل، إليك مثالاً توضيحياً. اختر سيناريو وتابع المحادثة ومعها سجل التنفيذ."
+              : "Instead of describing what an agent does, here is a scripted example. Pick a scenario and watch the conversation and the execution trace side by side."}
           </p>
 
           <div className="mt-5">
@@ -236,22 +234,37 @@ export default function Home() {
             }
             answer={
               isAr
-                ? "البرمجيات المخصصة تطبيق يُبنى وفق عملية الشركة نفسها — بوابة أو لوحة بيانات أو أداة داخلية — حيث يكون المنطق محدداً ومتوقعاً. أتمتة الذكاء الاصطناعي تضيف نماذج ذكاء اصطناعي لمعالجة الخطوات غير المتوقعة تماماً: فهم رسالة، أو تصنيف طلب، أو استخراج بيانات من مستند. ومعظم المشاريع الفعلية تستخدم الاثنين — البرمجيات المخصصة للبنية، والذكاء الاصطناعي للتقدير."
+                ? "البرمجيات المخصصة تطبيق يُبنى وفق طريقة عمل المنشأة، مثل بوابة للعملاء أو لوحة بيانات، ويكون منطقه محدداً ومتوقعاً. أما أتمتة الذكاء الاصطناعي فتضيف نماذج تتعامل مع الخطوات التي يصعب توقعها، كفهم رسالة أو استخراج بيانات من مستند. ومعظم المشاريع تجمع بينهما: البرمجيات للبنية، والذكاء الاصطناعي للتقدير."
                 : "Custom software is an application built to a business's own process — a portal, dashboard, or internal tool — where the logic is defined and predictable. AI automation adds AI models to handle steps that are not fully predictable: understanding a message, classifying a request, extracting data from a document. Most real projects use both — custom software for structure, AI for judgement."
             }
           >
             <p>
-              {isAr ? "تقدّم راانزلر الاثنين كخدمة عن بُعد. " : "Raanzlr offers both as a remote service. "}
+              {isAr ? "تقدّم رانزلر الاثنين كخدمة عن بُعد. " : "Raanzlr offers both as a remote service. "}
               <Link to="/services" className="text-cyan-300 hover:underline">
                 {isAr ? "استعرض الخدمات" : "Explore services"}
               </Link>
-              {isAr ? "، أو اطّلع على الخدمات المتاحة لـ" : ", or see what's available for "}
+              {isAr ? "، أو اطّلع على ما نقدمه للشركات في " : ", or see what's available for businesses in "}
+              <Link to="/markets/saudi-arabia" className="text-cyan-300 hover:underline">
+                {isAr ? "السعودية" : "Saudi Arabia"}
+              </Link>
+              {isAr ? " و" : ", "}
+              <Link to="/markets/uae" className="text-cyan-300 hover:underline">
+                {isAr ? "الإمارات" : "the UAE"}
+              </Link>
+              {isAr ? "، وفي " : ", "}
               <Link to="/markets/united-states" className="text-cyan-300 hover:underline">
-                {isAr ? "الشركات الأمريكية" : "US"}
+                {isAr ? "الولايات المتحدة" : "the US"}
               </Link>
               {isAr ? " و" : " and "}
               <Link to="/markets/canada" className="text-cyan-300 hover:underline">
-                {isAr ? "الشركات الكندية" : "Canadian businesses"}
+                {isAr ? "كندا" : "Canada"}
+              </Link>
+              .
+            </p>
+            <p>
+              {isAr ? "وإذا كانت طلبات عملائك تصل على واتساب، فاقرأ عن " : "If your customers order on WhatsApp, read about a "}
+              <Link to="/whatsapp-bot-saudi-arabia" className="text-cyan-300 hover:underline">
+                {isAr ? "بوت واتساب للشركات في السعودية" : "WhatsApp bot for businesses in Saudi Arabia"}
               </Link>
               .
             </p>

@@ -7,7 +7,8 @@
     "build": "pnpm --filter @workspace/raanzlr build",
     "build:client": "pnpm --filter @workspace/raanzlr build:client",
     "preview": "pnpm --filter @workspace/raanzlr serve",
-    "typecheck": "pnpm --filter @workspace/raanzlr typecheck"
+    "typecheck": "pnpm --filter @workspace/raanzlr typecheck",
+    "indexnow": "pnpm --filter @workspace/raanzlr indexnow"
   },
   "devDependencies": {
     "prettier": "^3.8.3",

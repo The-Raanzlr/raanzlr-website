@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from "react";
-import { motion } from "framer-motion";
 import { HelpCircle, Search, ChevronDown } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
+import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import SEO from "../components/SEO";
@@ -42,7 +42,7 @@ export default function FAQ() {
     support: { title: "الدعم والتواصل", questions: [
       { q: "كيف يمكنني التواصل معكم؟", a: "يمكنك التواصل عبر نموذج الاتصال في الموقع أو مراسلتنا على info@raanzlr.com، وسنرد خلال يوم عمل واحد في معظم الحالات." },
       { q: "هل تقدمون استشارة أولية مجانية؟", a: "نعم. نوفر جلسة تعريفية أولية لفهم احتياجاتك، مناقشة التحديات التي تواجهها، واقتراح أفضل نقطة للبدء دون أي التزام." },
-      { q: "في أي مناطق زمنية تعملون؟", a: "تعمل راانزلر عن بُعد عبر مناطق العملاء الزمنية، وتغطّي عن بُعد مراحل الاكتشاف والتخطيط والتطوير والإطلاق والدعم المستمر. تُجدوَل المكالمات بما يتوافق مع ساعات عملكم." },
+      { q: "في أي مناطق زمنية تعملون؟", a: "تعمل رانزلر عن بُعد عبر مناطق العملاء الزمنية، وتغطّي عن بُعد مراحل الاكتشاف والتخطيط والتطوير والإطلاق والدعم المستمر. تُجدوَل المكالمات بما يتوافق مع ساعات عملكم." },
       { q: "ما اللغات التي يمكن التواصل بها؟", a: "ندعم التواصل بالعربية والإنجليزية والتركية، سواء في الاجتماعات أو الوثائق أو أثناء تنفيذ المشروع." },
       { q: "هل تقدمون دعماً مستمراً بعد التسليم؟", a: "نعم. نوفر باقات دعم وصيانة مرنة تشمل المراقبة، التحديثات، التحسينات، والتطوير المستمر، ويمكن اختيار الباقة المناسبة بحسب طبيعة النظام واحتياجاته." },
       { q: "هل يمكن البدء بمشروع صغير ثم التوسع لاحقاً؟", a: "بالتأكيد، وهذا هو النهج الذي نوصي به في كثير من الحالات. نبدأ بحل مشكلة واضحة تحقق قيمة مباشرة، ثم نبني عليها تدريجياً وفق النتائج واحتياجات العمل، مما يساعد على تقليل المخاطر وتحقيق أفضل عائد على الاستثمار." },
@@ -62,7 +62,7 @@ export default function FAQ() {
       { q: "Do you offer monthly payment plans or subscriptions?", a: "Yes, we offer flexible pricing models. For larger projects, we provide milestone-based payments (30-50% upfront). We also offer monthly maintenance and support contracts after project launch." },
       { q: "Are there any hidden costs or additional fees?", a: "No, we believe in complete transparency. All costs (development, hosting, licenses, third-party services) are clearly outlined in the quote. Any scope changes are discussed and approved in writing." },
       { q: "Can I get a rough estimate before committing to a full consultation?", a: "Sure. A basic AI chatbot typically runs $5k–$15k. A bilingual web platform usually falls between $15k–$40k. Custom AI systems with complex integrations start around $20k and scale up from there. These are honest ballparks — the actual number depends on your specific requirements, which is why the consultation matters." },
-      { q: "Do you take equity instead of cash for early-stage startups?", a: "We don't take equity as a primary payment model. We've found it creates misaligned incentives and complicates the relationship. That said, if you're at a genuinely early stage with interesting traction and the right fit, we're open to a conversation about hybrid arrangements. Reach out and we'll be straight with you." },
+      { q: "Do you take equity instead of cash for early-stage startups?", a: "We don't take equity as a primary payment model. It creates misaligned incentives and complicates the relationship. That said, if you're at a genuinely early stage with interesting traction and the right fit, we're open to a conversation about hybrid arrangements. Reach out and we'll be straight with you." },
     ]},
     process: { title: "Process & Timeline", questions: [
       { q: "How long does a typical project take?", a: "Simple chatbot: 2-4 weeks. Medium-complexity website: 4-8 weeks. Full mobile app: 8-16 weeks. Custom AI solutions: 6-12 weeks. We provide a detailed timeline with clear milestones at project start." },
@@ -70,15 +70,15 @@ export default function FAQ() {
       { q: "Can I request changes during development?", a: "Yes, we welcome feedback and revisions! We provide regular review cycles at each stage. Minor adjustments within the agreed scope are included. Major scope changes are assessed and priced separately." },
       { q: "What happens after the project launches?", a: "We provide a warranty period (typically 30-90 days) to fix any bugs or issues. After that, we offer optional maintenance and support contracts." },
       { q: "How involved do I need to be during the project?", a: "As involved as the project demands — but we don't create unnecessary overhead. In the first two weeks, we'll need your input on requirements and decisions. After that, we move independently and sync with you at meaningful milestones. You won't get 10 Slack messages a day, but you'll always know exactly where things stand." },
-      { q: "What happens if the project runs over budget or timeline?", a: "We scope carefully to avoid this, and it's rare. But when things change — because they sometimes do — we tell you immediately, explain why, and give you options. We don't present surprises at the finish line. If the scope expands, we agree in writing before we build." },
+      { q: "What happens if the project runs over budget or timeline?", a: "We scope carefully to avoid this. When things change, we tell you immediately, explain why, and give you options. We don't present surprises at the finish line. If the scope expands, we agree in writing before we build." },
     ]},
     support: { title: "Support & Communication", questions: [
       { q: "How can I get in touch to start a project?", a: "You can reach us through the contact form on our website, or email us directly at info@raanzlr.com. One of our engineers will respond within 24 business hours." },
       { q: "Do you offer free consultations?", a: "Yes! We offer a free initial consultation (30-45 minutes) to understand your needs, discuss possible solutions, and provide a preliminary cost and timeline estimate." },
       { q: "What time zones do you operate in?", a: "Raanzlr works remotely across client time zones and supports remote discovery, planning, development, launch, and ongoing support. Calls are scheduled to overlap your working hours." },
       { q: "What languages do you support for communication?", a: "We are fluent in Arabic, English, and Turkish. All our meetings, documentation, and support are available in your preferred language." },
-      { q: "Do you offer ongoing retainer or support after launch?", a: "Yes — we offer monthly maintenance and support retainers ranging from basic uptime monitoring to active development capacity. Most clients keep a small retainer running after launch for peace of mind. The exact scope depends on what you've built and how actively it needs to evolve." },
-      { q: "Can we start small and expand the project later?", a: "That's actually how we prefer to work. Start with one well-scoped problem, build something that works, measure the result, then decide what to expand. The teams that get the best outcomes are the ones who resist the urge to build everything at once. We'll push back if we think you're overreaching." },
+      { q: "Do you offer ongoing retainer or support after launch?", a: "Yes — we offer monthly maintenance and support retainers ranging from basic uptime monitoring to active development capacity. The exact scope depends on what you've built and how actively it needs to evolve." },
+      { q: "Can we start small and expand the project later?", a: "That's actually how we prefer to work. Start with one well-scoped problem, build something that works, measure the result, then decide what to expand. We'll push back if we think you're overreaching." },
     ]},
   }, [isAr]);
 
@@ -125,19 +125,16 @@ export default function FAQ() {
         <div className="absolute inset-0 bg-radial-fade" />
         <div className="noise absolute inset-0" />
         <div className="relative mx-auto max-w-5xl px-6 lg:px-8 w-full py-16 sm:py-20">
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300">
+          <HeroIn className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3.5 py-1.5 text-xs font-mono-accent uppercase tracking-[0.18em] text-cyan-300">
             <HelpCircle className="h-3.5 w-3.5" /> {isAr ? "الأسئلة الشائعة" : "FAQ"}
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}
-            className="mt-6 max-w-3xl font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.04] tracking-tighter text-chrome">
+          </HeroIn>
+          <HeroIn as="h1" delay={0.1} className="mt-6 max-w-3xl font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.04] tracking-tighter text-chrome">
             {isAr ? "الأسئلة الشائعة" : "Frequently Asked Questions"}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25 }}
-            className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65">
+          </HeroIn>
+          <HeroIn as="p" delay={0.25} className="mt-5 max-w-2xl text-base md:text-lg text-foreground/65">
             {isAr ? "إجابات واضحة على أكثر الأسئلة التي نتلقاها. إذا لم تجد الإجابة التي تبحث عنها، يسعدنا مناقشة احتياجاتك مباشرة ومساعدتك في اختيار الحل الأنسب." : "Quick, clear answers to the most common questions about our services, pricing, process, and support."}
-          </motion.p>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }} className="mt-8 max-w-xl">
+          </HeroIn>
+          <HeroIn delay={0.4} className="mt-8 max-w-xl">
             <div className="relative">
               <Search className="absolute left-4 rtl:left-auto rtl:right-4 top-1/2 -translate-y-1/2 h-5 w-5 text-foreground/40" />
               <input
@@ -148,7 +145,7 @@ export default function FAQ() {
                 className="w-full rounded-full border border-foreground/15 bg-foreground/[0.02] px-12 py-4 text-foreground placeholder:text-foreground/40 focus:border-cyan-400/50 focus:outline-none transition-colors"
               />
             </div>
-          </motion.div>
+          </HeroIn>
         </div>
       </section>
 
