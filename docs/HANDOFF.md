@@ -115,13 +115,14 @@ Ordered the way Google's own guidance orders it: ordinary SEO first, GEO/AEO as 
 6. **Canada invoicing model is unconfirmed:** no invoicing detail in public copy. French Canada: bilingual builds and client-provided French only.
 7. **Brand:** Raanzlr stays off the AldalatiUX palette and type. The supplied logo raster is used unmodified; never redraw it.
 8. **Service guides:** AI video dubbing, web development and CRM integration take their whole page from `src/data/serviceGuides.ts` (title, description, body, questions), not from `servicesRich.ts` or `serviceFaqs.ts`. Their statements about YouTube, Odoo, Salesforce and other platforms were read on the linked official pages in December 2026: open the link before you edit one, then update `checkedOn`.
+9. **Code handover (owner, 28 Dec 2026):** a client receives the source code of a website built for them. A system (WhatsApp bot, AI agent, integration) is delivered running and documented, and its code stays with Raanzlr. Accounts are in the client's name in both cases. Never write "you own the code" without that distinction.
 
 ---
 
 ## 6. Content still worth doing (needs the owner)
 
 - Approve or reject the 19 drafted articles (Appendix D/E) before anything is published.
-- Price ranges in `serviceFaqs.ts` (e.g. the chatbot FAQ quotes a dollar range) and timelines in `markets.ts` (e.g. "2-4 weeks") pre-date this pass. They are estimates, not promises, but the owner should confirm them.
+- Price ranges in `serviceFaqs.ts` (e.g. the chatbot FAQ quotes a dollar range) and timelines in `markets.ts` (e.g. "2-4 weeks") pre-date this pass. They are estimates, not promises. On 28 Dec 2026 the owner confirmed the figures: $5,000 to $15,000 for a basic agent, $15,000 to $50,000+ with integration and training, a warranty of 30 to 90 days, and delivery in 2 to 4 weeks. The owner also confirmed the use of ElevenLabs with a review by a person fluent in both languages, and the health-exchange integrations named on the healthcare page.
 - Real photography or clean vector artwork for `dashboards.webp` and the two US / Canada market images (`public/markets/united-states.webp`, `canada.webp` are still missing; pages render without them).
 - Supabase posts (28 published) were written in the same voice as the seed posts. The seed is fixed; the live rows are not. Review them in `/admin` for "we have built / our clients" phrasing.
 

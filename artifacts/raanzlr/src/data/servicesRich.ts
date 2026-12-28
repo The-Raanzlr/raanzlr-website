@@ -245,7 +245,7 @@ const en: RichMap = {
       "Unlock insight trapped in internal docs and unstructured data",
       "Get accuracy generic AI can't reach, grounded in your own sources",
       "Cut processing cost and manual handling of documents and data",
-      "Build defensible IP instead of renting someone else's model",
+      "Get a system shaped around your documents and rules, not a general model",
       "Deploy privately and in-region for finance, healthcare, legal, and government",
     ],
     forCustomers: [
@@ -263,7 +263,6 @@ const en: RichMap = {
         { aspect: "Accuracy", a: "Plausible but unverified", b: "Grounded and cited" },
         { aspect: "Safety", a: "Open-ended outputs", b: "Guardrails, PII protection" },
         { aspect: "Data location", a: "Public API, off-shore", b: "Private, in-region deploy" },
-        { aspect: "Ownership", a: "Rented capability", b: "Defensible, owned IP" },
       ],
     },
     process: [
@@ -654,7 +653,6 @@ const ar: RichMap = {
         { aspect: "الدقة", a: "معقولة لكن غير موثّقة", b: "مستندة وموثّقة" },
         { aspect: "الأمان", a: "مخرجات مفتوحة", b: "ضوابط وحماية للبيانات" },
         { aspect: "مكان البيانات", a: "واجهة عامة خارج المنطقة", b: "نشر خاص داخل المنطقة" },
-        { aspect: "الملكية", a: "قدرة مستأجَرة", b: "ملكية فكرية محصّنة" },
       ],
     },
     process: [

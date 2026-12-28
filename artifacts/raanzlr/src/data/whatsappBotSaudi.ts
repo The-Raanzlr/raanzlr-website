@@ -169,7 +169,7 @@ const en: WhatsappBotContent = {
       {
         aspect: "Who owns the setup",
         a: "The flows live inside your account on the platform. If you change platform, you usually build them again.",
-        b: "The WhatsApp account is registered to your business, and the code and documentation are handed to you.",
+        b: "The WhatsApp account is registered to your business, and you receive the running bot with its documentation. The code stays with us, so changes to the bot go through Raanzlr.",
       },
       {
         aspect: "When it is the wrong choice",
@@ -198,7 +198,7 @@ const en: WhatsappBotContent = {
       },
       {
         title: "We launch and hand over",
-        desc: "We start with one type of request and review the chats where the bot got stuck, then add the next type. You receive the documentation and full access.",
+        desc: "We start with one type of request and review the chats where the bot got stuck, then add the next type. You receive the documentation and access to the accounts in your name.",
       },
     ],
   },
@@ -388,7 +388,7 @@ const ar: WhatsappBotContent = {
       {
         aspect: "من يملك الإعداد",
         a: "تبقى المسارات داخل حسابك في المنصة. وإذا غيّرت المنصة، تبنيها غالباً من جديد.",
-        b: "حساب واتساب مسجل باسم منشأتك، ونسلمك الكود والتوثيق.",
+        b: "حساب واتساب مسجل باسم منشأتك، وتستلم البوت جاهزاً للعمل مع توثيقه. ويبقى الكود لدينا، فأي تعديل على البوت يكون عن طريقنا.",
       },
       {
         aspect: "متى يكون خياراً خاطئاً",
@@ -417,7 +417,7 @@ const ar: WhatsappBotContent = {
       },
       {
         title: "نشغّل البوت ونسلّمه",
-        desc: "نبدأ بنوع واحد من الطلبات ونراجع المحادثات التي تعثر فيها البوت، ثم نضيف النوع التالي. وتستلم التوثيق وكامل الصلاحيات.",
+        desc: "نبدأ بنوع واحد من الطلبات ونراجع المحادثات التي تعثر فيها البوت، ثم نضيف النوع التالي. وتستلم التوثيق وصلاحيات الحسابات المسجلة باسمك.",
       },
     ],
   },

@@ -298,7 +298,7 @@ const en: Record<string, ServiceGuide> = {
       ],
       getTitle: "What you receive",
       get: [
-        "The source code with its documentation",
+        "The website's source code with its documentation",
         "Hosting and domain accounts in your company's name",
         "A screen for editing the content you change often, when it is in the scope",
         "A session that shows your team how to use it",
@@ -309,7 +309,7 @@ const en: Record<string, ServiceGuide> = {
       items: [
         {
           q: "Who owns the code?",
-          a: "You do, once the agreed payments are complete, unless your agreement says otherwise. We keep ownership of general tools and libraries that existed before your project. The same terms are published on this site.",
+          a: "The code of a website we build for you becomes yours once the agreed payments are complete, unless your agreement says otherwise. We keep ownership of general tools and libraries that existed before your project. Systems are different: a WhatsApp bot or an integration is delivered to you running, and its code stays with us.",
           links: [{ label: "Our terms of service", href: "/terms-of-service" }],
         },
         {
@@ -331,7 +331,7 @@ const en: Record<string, ServiceGuide> = {
         },
         {
           q: "What happens after launch?",
-          a: "Your agreement sets a warranty period that covers defects in what we built. After that you can take a support contract, or have another developer continue, because the code and the documentation are with you.",
+          a: "Your agreement sets a warranty period that covers defects in what we built. After that you can take a support contract, or have another developer continue, because the website's code and documentation are with you.",
         },
         {
           q: "How much does it cost, and how long does it take?",
@@ -473,7 +473,7 @@ const en: Record<string, ServiceGuide> = {
         "The integration, running on accounts in your company's name",
         "A field map: what moves, where it goes and which system decides",
         "A log of failed transfers, with alerts",
-        "The code and documentation for whoever maintains it next",
+        "Documentation of the integration and how to run it",
       ],
     },
     faq: {
@@ -497,7 +497,7 @@ const en: Record<string, ServiceGuide> = {
         },
         {
           q: "What happens when the connection stops?",
-          a: "A provider can change its API, or an access key can expire. The failed records stay in a queue and are sent again when the connection returns, and an alert goes to the person you name. Your agreement sets a warranty period for defects in our work. After it, a support contract is optional.",
+          a: "A provider can change its API, or an access key can expire. The failed records stay in a queue and are sent again when the connection returns, and an alert goes to the person you name. Your agreement sets a warranty period for defects in our work. After it, a support contract is optional. The integration's code stays with us, so changes to it go through Raanzlr.",
         },
         {
           q: "Where does our customers' data go?",
@@ -746,7 +746,7 @@ const ar: Record<string, ServiceGuide> = {
       ],
       getTitle: "ما تستلمه",
       get: [
-        "الكود المصدري مع التوثيق",
+        "الكود المصدري للموقع مع التوثيق",
         "حسابات الاستضافة والنطاق باسم منشأتك",
         "شاشة لتعديل المحتوى الذي يتغير كثيراً، إذا شملها النطاق",
         "جلسة تشرح لفريقك طريقة الاستخدام",
@@ -757,7 +757,7 @@ const ar: Record<string, ServiceGuide> = {
       items: [
         {
           q: "من يملك الكود؟",
-          a: "أنت، بعد اكتمال الدفعات المتفق عليها، ما لم تنص الاتفاقية على غير ذلك. ونحتفظ نحن بملكية الأدوات والمكتبات العامة التي كانت لدينا قبل مشروعك. وهذه هي الشروط المنشورة في موقعنا.",
+          a: "كود الموقع الذي نبنيه لك يصبح ملكك بعد اكتمال الدفعات المتفق عليها، ما لم تنص الاتفاقية على غير ذلك. ونحتفظ نحن بملكية الأدوات والمكتبات العامة التي كانت لدينا قبل مشروعك. أما الأنظمة، مثل بوت واتساب أو الربط بين نظامين، فتستلمها جاهزة للعمل ويبقى كودها لدينا.",
           links: [{ label: "شروط الخدمة", href: "/terms-of-service" }],
         },
         {
@@ -779,7 +779,7 @@ const ar: Record<string, ServiceGuide> = {
         },
         {
           q: "ماذا بعد الإطلاق؟",
-          a: "تحدد الاتفاقية فترة ضمان تغطي عيوب ما بنيناه. وبعدها يمكنك التعاقد معنا على الدعم، أو أن يكمل مطور آخر العمل، لأن الكود والتوثيق لديك.",
+          a: "تحدد الاتفاقية فترة ضمان تغطي عيوب ما بنيناه. وبعدها يمكنك التعاقد معنا على الدعم، أو أن يكمل مطور آخر العمل، لأن كود الموقع وتوثيقه لديك.",
         },
         {
           q: "كم يكلّف الموقع وكم يستغرق؟",
@@ -921,7 +921,7 @@ const ar: Record<string, ServiceGuide> = {
         "الربط وهو يعمل على حسابات باسم منشأتك",
         "خريطة الحقول: ما الذي ينتقل، وإلى أين، وأي نظام هو المرجع",
         "سجل بعمليات النقل التي فشلت، مع التنبيهات",
-        "الكود والتوثيق لمن سيتولى الصيانة بعدنا",
+        "توثيق الربط وطريقة تشغيله",
       ],
     },
     faq: {
@@ -945,7 +945,7 @@ const ar: Record<string, ServiceGuide> = {
         },
         {
           q: "ماذا يحدث إذا توقف الربط؟",
-          a: "قد يغيّر مزود الخدمة واجهته البرمجية، أو تنتهي صلاحية مفتاح الوصول. تبقى السجلات التي لم تنتقل في قائمة انتظار وتُرسل حين يعود الاتصال، ويصل تنبيه إلى الشخص الذي تحدده. وتحدد الاتفاقية فترة ضمان لعيوب عملنا، وبعدها يكون عقد الدعم اختيارياً.",
+          a: "قد يغيّر مزود الخدمة واجهته البرمجية، أو تنتهي صلاحية مفتاح الوصول. تبقى السجلات التي لم تنتقل في قائمة انتظار وتُرسل حين يعود الاتصال، ويصل تنبيه إلى الشخص الذي تحدده. وتحدد الاتفاقية فترة ضمان لعيوب عملنا، وبعدها يكون عقد الدعم اختيارياً. ويبقى كود الربط لدينا، فأي تعديل عليه يكون عن طريقنا.",
         },
         {
           q: "أين تذهب بيانات عملائنا؟",

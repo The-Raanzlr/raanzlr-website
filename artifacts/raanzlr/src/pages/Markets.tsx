@@ -17,8 +17,8 @@ const MARKETS = [
     flag: "🇺🇸",
     code: "US",
     slug: "united-states",
-    en: { name: "United States", region: "North America", sub: "Remote, US-wide", desc: "Remote AI automation and custom software services for US businesses — AI agents, workflow automation, dashboards, and integrations. Raanzlr is registered in Wyoming and delivers every engagement online.", highlights: ["Wyoming-registered company", "Calls in your US time zone", "You own the code and accounts"] },
-    ar: { name: "الولايات المتحدة", region: "أمريكا الشمالية", sub: "عن بُعد، جميع الولايات", desc: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد لشركات الولايات المتحدة — وكلاء ذكاء اصطناعي وأتمتة عمليات ولوحات بيانات وتكاملات. رانزلر مسجّلة في وايومنغ وتنفّذ كل مشروع عبر الإنترنت.", highlights: ["شركة مسجّلة في وايومنغ", "مكالمات ضمن منطقتكم الزمنية", "تملكون الشيفرة والحسابات"] },
+    en: { name: "United States", region: "North America", sub: "Remote, US-wide", desc: "Remote AI automation and custom software services for US businesses — AI agents, workflow automation, dashboards, and integrations. Raanzlr is registered in Wyoming and delivers every engagement online.", highlights: ["Wyoming-registered company", "Calls in your US time zone", "Accounts in your company's name"] },
+    ar: { name: "الولايات المتحدة", region: "أمريكا الشمالية", sub: "عن بُعد، جميع الولايات", desc: "خدمات أتمتة الذكاء الاصطناعي والبرمجيات المخصصة عن بُعد لشركات الولايات المتحدة — وكلاء ذكاء اصطناعي وأتمتة عمليات ولوحات بيانات وتكاملات. رانزلر مسجّلة في وايومنغ وتنفّذ كل مشروع عبر الإنترنت.", highlights: ["شركة مسجّلة في وايومنغ", "مكالمات ضمن منطقتكم الزمنية", "الحسابات باسم شركتكم"] },
   },
   {
     flag: "🇨🇦",
