@@ -221,6 +221,15 @@ export function fromStaticPost(post: any): Post {
 }
 
 /** Rough reading-time estimate (~200 wpm) from the English body text. */
+/** "8 min" / "٨ دقائق". Arabic counts 3 to 10 with the plural and 11 up with the singular. */
+export function readTimeLabel(minutes: number, isAr: boolean, unitEn = "min"): string {
+  if (!isAr) return `${minutes} ${unitEn}`;
+  if (minutes === 1) return "دقيقة واحدة";
+  if (minutes === 2) return "دقيقتان";
+  const n = minutes.toLocaleString("ar-EG", { useGrouping: false });
+  return `${n} ${minutes <= 10 ? "دقائق" : "دقيقة"}`;
+}
+
 function estimateReadTime(sections: PostSection[]): number {
   const words = sections.reduce(
     (n, s) => n + (s?.body?.en ? s.body.en.trim().split(/\s+/).length : 0),

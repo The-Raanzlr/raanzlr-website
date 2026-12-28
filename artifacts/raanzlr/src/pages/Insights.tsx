@@ -20,7 +20,7 @@ import {
   archivePath,
 } from "../lib/insightsPaging";
 import { POSTS } from "../data/posts";
-import { Post, fromStaticPost, fetchPostCards, primedPosts } from "../lib/posts";
+import { Post, fromStaticPost, fetchPostCards, primedPosts, readTimeLabel } from "../lib/posts";
 import Turnstile from "../components/Turnstile";
 
 const SUPABASE_URL = "https://dnpaagicskxzukeczifj.supabase.co";
@@ -428,7 +428,7 @@ export default function Insights() {
                     <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground leading-snug">{isAr ? featured.title.ar : featured.title.en}</h2>
                     <p className="mt-4 text-foreground/60 leading-relaxed">{isAr ? featured.excerpt.ar : featured.excerpt.en}</p>
                     <div className="mt-6 flex items-center gap-4 text-xs text-foreground/40 font-mono-accent">
-                      {featured.readTime > 0 && <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> {featured.readTime} {isAr ? "دقائق" : "min read"}</span>}
+                      {featured.readTime > 0 && <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" /> {readTimeLabel(featured.readTime, isAr, "min read")}</span>}
                       <span>{fmt(featured.date)}</span>
                     </div>
                     <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 group-hover:text-cyan-200 transition-colors">
@@ -453,7 +453,7 @@ export default function Insights() {
                     <CoverImage url={post.image} alt={isAr ? post.title.ar : post.title.en} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="w-full h-full object-cover opacity-100 group-hover:scale-105 transition-all duration-500" />
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background hidden dark:block" />
                     <div className="absolute top-3 left-3 rtl:left-auto rtl:right-3">
-                      <span className="text-[10px] font-mono-accent uppercase tracking-[0.15em] px-2.5 py-1 rounded-full border border-cyan-400/35 text-cyan-300 bg-cyan-400/10">
+                      <span className="text-[10px] font-mono-accent uppercase tracking-[0.15em] px-2.5 py-1 rounded-full border border-cyan-400/35 text-cyan-300 bg-background/85">
                         {isAr ? post.tag.ar : post.tag.en}
                       </span>
                     </div>
@@ -462,7 +462,7 @@ export default function Insights() {
                     <h3 className="font-display text-lg font-bold text-foreground leading-snug flex-1">{isAr ? post.title.ar : post.title.en}</h3>
                     <p className="mt-3 text-sm text-foreground/55 leading-relaxed">{isAr ? post.excerpt.ar : post.excerpt.en}</p>
                     <div className="mt-5 flex items-center justify-between text-[10px] text-foreground/35 font-mono-accent">
-                      {post.readTime > 0 && <span className="flex items-center gap-1.5"><Clock className="h-3 w-3" /> {post.readTime} {isAr ? "دقائق" : "min"}</span>}
+                      {post.readTime > 0 && <span className="flex items-center gap-1.5"><Clock className="h-3 w-3" /> {readTimeLabel(post.readTime, isAr)}</span>}
                       <span>{fmt(post.date)}</span>
                     </div>
                     <div className="mt-4 flex items-center gap-1.5 text-xs text-cyan-400 group-hover:text-cyan-300 font-mono-accent transition-colors">

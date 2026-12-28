@@ -14,7 +14,7 @@ import { faqPageSchema } from "../lib/pageSchema";
 import { toIsoDateTime, toIsoDateModified } from "../lib/date";
 import { relatedPosts } from "../lib/insightsPaging";
 import { POSTS } from "../data/posts";
-import { Post, PostChartSpec, PostTable, LocalizedText, ADMIN_TOKEN_KEY, fromStaticPost, fetchPost, fetchPostAsAdmin, fetchPostCards, primedPosts } from "../lib/posts";
+import { Post, PostChartSpec, PostTable, LocalizedText, ADMIN_TOKEN_KEY, fromStaticPost, fetchPost, fetchPostAsAdmin, fetchPostCards, primedPosts, readTimeLabel } from "../lib/posts";
 import { ResponsiveContainer, BarChart, Bar, LineChart, Line, AreaChart, Area, PieChart, Pie, Cell, XAxis, YAxis, Tooltip, CartesianGrid, Legend } from "recharts";
 
 /** Same-site links (relative, or absolute on raanzlr.com) stay in the tab; everything else opens a new one. */
@@ -472,7 +472,7 @@ export default function InsightPost() {
             </span>
             <span className="flex items-center gap-1.5 text-xs text-foreground/40 font-mono-accent">
               <Clock className="h-3.5 w-3.5" />
-              {post.readTime} {isAr ? "دقائق قراءة" : "min read"}
+              {readTimeLabel(post.readTime, isAr, "min read")}
             </span>
             <span className="flex items-center gap-1.5 text-xs text-foreground/40 font-mono-accent">
               <CalendarDays className="h-3.5 w-3.5" />
@@ -705,7 +705,7 @@ export default function InsightPost() {
                         className="w-full h-full object-cover opacity-100 group-hover:scale-105 transition-all duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background hidden dark:block" />
-                      <span className="absolute top-3 left-3 rtl:left-auto rtl:right-3 text-[10px] font-mono-accent uppercase tracking-[0.15em] px-2.5 py-1 rounded-full border border-cyan-400/35 text-cyan-300 bg-cyan-400/10">
+                      <span className="absolute top-3 left-3 rtl:left-auto rtl:right-3 text-[10px] font-mono-accent uppercase tracking-[0.15em] px-2.5 py-1 rounded-full border border-cyan-400/35 text-cyan-300 bg-background/85">
                         {isAr ? p.tag.ar : p.tag.en}
                       </span>
                     </div>
@@ -717,8 +717,7 @@ export default function InsightPost() {
                         <span className="flex items-center gap-1">
                           {p.readTime > 0 && (
                             <>
-                              <Clock className="h-3 w-3" /> {p.readTime}{" "}
-                              {isAr ? "دقائق" : "min"}
+                              <Clock className="h-3 w-3" /> {readTimeLabel(p.readTime, isAr)}
                             </>
                           )}
                         </span>

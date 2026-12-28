@@ -216,8 +216,8 @@ export default function CaseStudyDetail() {
                         className="w-full h-full object-cover opacity-100 group-hover:scale-105 transition-all duration-700"
                       />
                       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background hidden dark:block" />
-                      <div className="absolute top-4 left-4 rtl:left-auto rtl:right-4 flex gap-2">
-                        <span className="text-[10px] font-mono-accent uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-cyan-400/40 text-cyan-300 bg-cyan-400/10">
+                      <div className="absolute inset-x-4 top-4 flex flex-wrap gap-2">
+                        <span className="text-[10px] font-mono-accent uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-cyan-400/40 text-cyan-300 bg-background/85">
                           {isAr ? c.tag.ar : c.tag.en}
                         </span>
                       </div>
