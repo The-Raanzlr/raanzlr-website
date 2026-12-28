@@ -34,7 +34,7 @@
 | Final SEO pass | branch `seo/finish-phase-2-4`, commit `cf7ee07` |
 | App | `artifacts/raanzlr` (package `@workspace/raanzlr`) |
 | Route source of truth | `src/routes.ts` (derived from the data files, so prerender and sitemap cannot drift) |
-| Content data | `src/data/{markets,industriesData,servicesRich,serviceFaqs,posts,cases}.ts`, `src/lib/translations.ts` |
+| Content data | `src/data/{markets,industriesData,servicesRich,serviceFaqs,serviceGuides,posts,cases}.ts`, `src/lib/translations.ts` |
 | Analytics | `src/lib/analytics.ts`, GA4 `G-16NWLEMG96` |
 | Posts | Supabase `posts` table, authored in `/admin`; `src/data/posts.ts` is only the fallback seed |
 | Brand identity file (Figma) | file key `YMca1THDbxkbnkYKcCo6X4`, "Raanzlr", 14 pages, V3 close-out |
@@ -114,6 +114,7 @@ Ordered the way Google's own guidance orders it: ordinary SEO first, GEO/AEO as 
 5. **WhatsApp buttons stay off** until `VITE_WHATSAPP_NUMBER` holds a real number. They live in `src/components/WhatsAppButton.tsx`: a floating button on phones (every page except contact), and a button in the contact page and on `/whatsapp-bot-saudi-arabia`.
 6. **Canada invoicing model is unconfirmed:** no invoicing detail in public copy. French Canada: bilingual builds and client-provided French only.
 7. **Brand:** Raanzlr stays off the AldalatiUX palette and type. The supplied logo raster is used unmodified; never redraw it.
+8. **Service guides:** AI video dubbing, web development and CRM integration take their whole page from `src/data/serviceGuides.ts` (title, description, body, questions), not from `servicesRich.ts` or `serviceFaqs.ts`. Their statements about YouTube, Odoo, Salesforce and other platforms were read on the linked official pages in December 2026: open the link before you edit one, then update `checkedOn`.
 
 ---
 
