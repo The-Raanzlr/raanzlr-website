@@ -6,13 +6,9 @@
  * terms often: when you edit one of these answers, open its link first and
  * update `checkedOn`.
  */
-export const WHATSAPP_BOT_PATH = "/whatsapp-bot-saudi-arabia";
+import type { PageLink } from "../components/TextLink";
 
-export interface PageLink {
-  label: string;
-  /** Locale-less path for our own pages, full URL for official sources. */
-  href: string;
-}
+export const WHATSAPP_BOT_PATH = "/whatsapp-bot-saudi-arabia";
 
 export interface WhatsappBotContent {
   seoTitle: string;

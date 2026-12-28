@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, CheckCircle2, ExternalLink, Mail } from "lucide-react";
+import { ArrowRight, CheckCircle2, Mail } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
 import { Link } from "../components/LocalizedLink";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
@@ -7,11 +7,14 @@ import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import MagneticButton from "../components/MagneticButton";
 import AnswerBlock from "../components/AnswerBlock";
+import CompareTable from "../components/CompareTable";
+import FaqList from "../components/FaqList";
+import TextLink from "../components/TextLink";
 import SEO from "../components/SEO";
 import { WhatsAppButton } from "../components/WhatsAppButton";
 import { marketServiceSchema } from "../lib/pageSchema";
 import { trackEmailClick } from "../lib/analytics";
-import { WHATSAPP_BOT, WHATSAPP_BOT_PATH, type PageLink } from "../data/whatsappBotSaudi";
+import { WHATSAPP_BOT, WHATSAPP_BOT_PATH } from "../data/whatsappBotSaudi";
 
 const EMAIL = "info@raanzlr.com";
 /** Opens the service form with this service already selected. */
@@ -19,28 +22,6 @@ const CONTACT_PATH = `/contact?service=${encodeURIComponent("AI Agents & Chatbot
 
 const h2Cls = "font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-chrome text-balance";
 const cardCls = "h-full rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-6";
-
-/** One of our own pages, or an official source that opens in a new tab. */
-function TextLink({ link }: { link: PageLink }) {
-  if (!/^https?:/.test(link.href)) {
-    return (
-      <Link to={link.href} className="text-cyan-300 hover:underline">
-        {link.label}
-      </Link>
-    );
-  }
-  // The icon is tied to the last word so it never wraps onto a line of its own.
-  const cut = link.label.lastIndexOf(" ") + 1;
-  return (
-    <a href={link.href} target="_blank" rel="noopener noreferrer" className="text-cyan-300 hover:underline">
-      {link.label.slice(0, cut)}
-      <span className="whitespace-nowrap">
-        {link.label.slice(cut)}
-        <ExternalLink className="ms-1 inline h-3 w-3 align-baseline opacity-60" aria-hidden />
-      </span>
-    </a>
-  );
-}
 
 export default function WhatsAppBotSaudi() {
   const { lang, isAr } = useLang();
@@ -182,55 +163,18 @@ export default function WhatsAppBotSaudi() {
         </div>
       </section>
 
-      {/* Ready-made platform or custom bot. Below `md` each row becomes a card;
-          the roles keep the table readable for screen readers either way. */}
+      {/* Ready-made platform or custom bot */}
       <section className="relative py-12 sm:py-16 bg-foreground/[0.01]">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           <Reveal>
             <h2 className={h2Cls}>{comparison.title}</h2>
             <p className="mt-4 max-w-3xl text-foreground/70 leading-relaxed">{comparison.intro}</p>
           </Reveal>
-          <Reveal>
-            <table role="table" className="mt-10 block w-full text-start leading-relaxed md:table md:table-fixed md:border-collapse">
-              <thead role="rowgroup" className="sr-only md:not-sr-only md:table-header-group">
-                <tr role="row" className="md:border-b md:border-foreground/15">
-                  <th role="columnheader" scope="col" className="w-1/5 px-4 py-4 text-start text-sm font-medium text-foreground/70">
-                    {comparison.aspect}
-                  </th>
-                  <th role="columnheader" scope="col" className="px-4 py-4 text-start font-display font-semibold text-foreground">
-                    {comparison.colA}
-                  </th>
-                  <th role="columnheader" scope="col" className="px-4 py-4 text-start font-display font-semibold text-cyan-300">
-                    {comparison.colB}
-                  </th>
-                </tr>
-              </thead>
-              <tbody role="rowgroup" className="block space-y-4 md:table-row-group">
-                {comparison.rows.map((row) => (
-                  <tr
-                    key={row.aspect}
-                    role="row"
-                    className="block rounded-2xl border border-foreground/10 bg-foreground/[0.02] p-5 md:table-row md:rounded-none md:border-0 md:border-b md:bg-transparent"
-                  >
-                    <th role="rowheader" scope="row" className="block text-start font-display font-semibold text-foreground md:table-cell md:px-4 md:py-5 md:align-top md:text-sm">
-                      {row.aspect}
-                    </th>
-                    <td role="cell" className="mt-4 block text-foreground/70 md:table-cell md:px-4 md:py-5 md:align-top">
-                      <span className="mb-0.5 block text-xs text-foreground/70 md:hidden" aria-hidden>
-                        {comparison.colA}
-                      </span>
-                      {row.a}
-                    </td>
-                    <td role="cell" className="mt-4 block text-foreground/80 md:table-cell md:px-4 md:py-5 md:align-top">
-                      <span className="mb-0.5 block text-xs text-cyan-300 md:hidden" aria-hidden>
-                        {comparison.colB}
-                      </span>
-                      {row.b}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <Reveal className="mt-10">
+            <CompareTable
+              columns={[comparison.aspect, comparison.colA, comparison.colB]}
+              rows={comparison.rows.map((row) => ({ name: row.aspect, a: row.a, b: row.b }))}
+            />
           </Reveal>
           <Reveal>
             <div className="mt-8 max-w-3xl">
@@ -264,33 +208,14 @@ export default function WhatsAppBotSaudi() {
         </div>
       </section>
 
-      {/* FAQ: answers stay open, nothing sits behind a click */}
+      {/* FAQ */}
       <section className="relative py-12 sm:py-16 bg-foreground/[0.01]">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           <Reveal>
             <h2 className={h2Cls}>{c.faq.title}</h2>
           </Reveal>
-          <div className="mt-8 divide-y divide-foreground/10 border-y border-foreground/10">
-            {c.faq.items.map((item) => (
-              <div key={item.q} className="grid gap-x-10 gap-y-3 py-7 md:grid-cols-12">
-                <h3 className="font-display text-lg font-semibold leading-snug text-foreground md:col-span-4">{item.q}</h3>
-                <div className="md:col-span-8">
-                  <p className="text-foreground/70 leading-relaxed">{item.a}</p>
-                  {item.links && (
-                    <p className="mt-3 text-sm text-foreground/70">{c.sourceLabel}</p>
-                  )}
-                  {item.links && (
-                    <ul className="mt-1 space-y-1 text-sm leading-relaxed">
-                      {item.links.map((link) => (
-                        <li key={link.href}>
-                          <TextLink link={link} />
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </div>
-            ))}
+          <div className="mt-8">
+            <FaqList items={c.faq.items} sourceLabel={c.sourceLabel} />
           </div>
           <p className="mt-5 text-sm text-foreground/70">{c.checkedOn}</p>
         </div>
