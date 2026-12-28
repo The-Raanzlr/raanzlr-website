@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { Mail, MapPin, Activity, ChevronDown } from "lucide-react";
 import { useLang } from "../contexts/LanguageContext";
+import { translations } from "../lib/translations";
 import HeroIn from "../components/HeroIn";
 import PulseDivider from "../components/PulseDivider";
 import { Reveal } from "../components/Reveal";
@@ -27,7 +28,16 @@ const fieldCls = "w-full rounded-xl border border-foreground/10 bg-foreground/[0
 const selectCls = "w-full rounded-xl border border-foreground/10 bg-card px-4 py-3 text-sm text-foreground focus:border-cyan-400/60 focus:ring-1 focus:ring-cyan-400/50 transition-colors focus:outline-none appearance-none cursor-pointer";
 const labelCls = "block text-xs font-mono-accent uppercase tracking-[0.18em] text-foreground/60 mb-2";
 
-const SERVICES_LIST = ["AI Agents & Chatbots", "Workflow Automation", "AI Video Dubbing & Localization", "Web Platforms & Apps", "Mobile App Development", "Custom AI Solutions", "API & Systems Integration", "UI/UX & Product Design", "Technical Audits & Consulting"];
+/** The English title is the stored value in both languages; the label follows the page. */
+const SERVICE_OPTIONS: { value: string; ar: string }[] = translations.en.services.items.map((service) => ({
+  value: service.title,
+  ar: translations.ar.services.items.find((item) => item.key === service.key)?.title ?? service.title,
+}));
+const DEFAULT_SERVICE = SERVICE_OPTIONS[0].value;
+
+/** Service pages link here with `?service=<title>`, in the language of the page. */
+const serviceFromParam = (title: string | null) =>
+  SERVICE_OPTIONS.find((option) => option.value === title || option.ar === title)?.value ?? DEFAULT_SERVICE;
 const COMPANY_SIZES = ["1-10", "11-50", "51-200", "201-500", "500+"];
 const BUDGETS = ["< $5k", "$5k–$15k", "$15k–$50k", "$50k–$150k", "$150k+"];
 
@@ -82,7 +92,7 @@ export default function Contact() {
   const [general, setGeneral] = useState({ name: "", email: "", phone_code: "+1", phone: "", subject: "", message: "", best_time: "" });
   const [generalLoading, setGeneralLoading] = useState(false);
 
-  const [svc, setSvc] = useState({ service: preselect || SERVICES_LIST[0], full_name: "", email: "", phone_code: "+1", phone: "", role: "", company_type: "", company_size: "", budget_range: "", best_time: "", challenge: "" });
+  const [svc, setSvc] = useState({ service: serviceFromParam(preselect), full_name: "", email: "", phone_code: "+1", phone: "", role: "", company_type: "", company_size: "", budget_range: "", best_time: "", challenge: "" });
   const [svcLoading, setSvcLoading] = useState(false);
 
   const [generalToken, setGeneralToken] = useState<string | null>(null);
@@ -157,7 +167,7 @@ export default function Contact() {
       // Service name only — it is a catalogue value, not user-entered data.
       trackServiceSubmit(svc.service, "contact_page", lang);
       toast.success(t.contact.success);
-      setSvc({ service: SERVICES_LIST[0], full_name: "", email: "", phone_code: "+1", phone: "", role: "", company_type: "", company_size: "", budget_range: "", best_time: "", challenge: "" });
+      setSvc({ service: DEFAULT_SERVICE, full_name: "", email: "", phone_code: "+1", phone: "", role: "", company_type: "", company_size: "", budget_range: "", best_time: "", challenge: "" });
       setSvcToken(null);
       setSvcCaptchaReset(n => n + 1);
     } catch (err) {
@@ -329,7 +339,7 @@ export default function Contact() {
               ) : (
                 <form onSubmit={submitService} className="space-y-5">
                   <SelectField label={t.contact.service.service} value={svc.service} onChange={v => setSvc(s => ({ ...s, service: v }))}>
-                    {SERVICES_LIST.map(s => <option key={s} value={s} className="bg-card text-foreground">{s}</option>)}
+                    {SERVICE_OPTIONS.map(o => <option key={o.value} value={o.value} className="bg-card text-foreground">{isAr ? o.ar : o.value}</option>)}
                   </SelectField>
                   <div className="grid sm:grid-cols-2 gap-5">
                     <div>
