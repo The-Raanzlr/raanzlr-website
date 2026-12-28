@@ -100,8 +100,8 @@ const SCENARIOS: Scenario[] = [
       { kind: "trace", label: "tool", value: "calendar.slots(range=7d)", ms: 76 },
       {
         kind: "agent",
-        en: "وعليكم السلام. أقدر أحجز لك جلسة تعريفية مدتها ٣٠ دقيقة. متاح الثلاثاء ٢:٠٠م أو الأربعاء ١١:٠٠ص بتوقيت الخليج — أيهما يناسبك؟",
-        ar: "وعليكم السلام. أقدر أحجز لك جلسة تعريفية مدتها ٣٠ دقيقة. متاح الثلاثاء ٢:٠٠م أو الأربعاء ١١:٠٠ص بتوقيت الخليج — أيهما يناسبك؟",
+        en: "وعليكم السلام. أقدر أحجز لك جلسة تعريفية مدتها ٣٠ دقيقة. متاح الثلاثاء ٢:٠٠م أو الأربعاء ١١:٠٠ص بتوقيت الخليج. أيهما يناسبك؟",
+        ar: "وعليكم السلام. أقدر أحجز لك جلسة تعريفية مدتها ٣٠ دقيقة. متاح الثلاثاء ٢:٠٠م أو الأربعاء ١١:٠٠ص بتوقيت الخليج. أيهما يناسبك؟",
       },
       { kind: "user", en: "الثلاثاء يناسبني", ar: "الثلاثاء يناسبني" },
       { kind: "trace", label: "tool", value: "calendar.book(slot=tue_1400)", ms: 143 },
@@ -183,7 +183,9 @@ export default function AgentConsole() {
   const locale: Locale = isAr ? "ar" : "en";
   const reduce = useReducedMotion();
 
-  const [active, setActive] = useState(0);
+  // An Arabic reader starts with the Arabic conversation, not the English one.
+  const first = isAr ? SCENARIOS.findIndex((s) => s.id === "booking") : 0;
+  const [active, setActive] = useState(first);
   // Starts at 1 so the prerendered HTML already carries the opening trace row —
   // a crawler with no JavaScript still sees what the console is.
   const [shown, setShown] = useState(1);
@@ -242,14 +244,14 @@ export default function AgentConsole() {
     if (!el || started) return;
     if (typeof IntersectionObserver === "undefined") {
       setStarted(true);
-      play(0);
+      play(first);
       return;
     }
     const io = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
           setStarted(true);
-          play(0);
+          play(first);
           io.disconnect();
         }
       },
@@ -257,7 +259,7 @@ export default function AgentConsole() {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [play, started]);
+  }, [play, started, first]);
 
   // Replay when the language flips, so the transcript matches the page.
   useEffect(() => {
@@ -484,8 +486,8 @@ export default function AgentConsole() {
       {/* the disclaimer is part of the component, not decoration — see the file header */}
       <div className="border-t border-foreground/10 bg-foreground/[0.03] px-4 py-2.5 text-[0.7rem] text-foreground/45">
         {isAr
-          ? "عرض مُعدّ مسبقاً لنمط تشغيل حقيقي — وليس نموذجاً مباشراً. الوكلاء في الإنتاج يعملون على أنظمتك أنت."
-          : "Scripted demo of a real deployment pattern — not a live model. Production agents run against your own systems."}
+          ? "هذه محادثة مكتوبة مسبقاً للعرض، ولا يرد فيها نموذج مباشر. الوكيل الفعلي يعمل على أنظمة منشأتك."
+          : "This is a scripted demo, not a live model. A real agent runs on your own systems."}
       </div>
     </div>
   );

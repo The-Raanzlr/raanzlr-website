@@ -97,7 +97,7 @@ export default function Home() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(300px,380px)] lg:items-end lg:gap-14">
             <div>
               <span className="font-mono-accent text-xs uppercase tracking-[0.2em] text-foreground/45">
-                {isAr ? "// عرض مباشر" : "// live demo"}
+                {isAr ? "// عرض توضيحي" : "// scripted demo"}
               </span>
               <div className="mt-3">
                 <HeroHeadline isAr={isAr} size="compact" />
@@ -128,8 +128,8 @@ export default function Home() {
 
           <p className="mt-10 max-w-2xl text-sm leading-relaxed text-foreground/55">
             {isAr
-              ? "بدل أن نصف ما يفعله وكلاؤنا، إليك واحداً وهو يعمل. اختر سيناريو وتابع المحادثة وسجل التنفيذ جنباً إلى جنب."
-              : "Instead of describing what our agents do, here is one working. Pick a scenario and watch the conversation and the execution trace side by side."}
+              ? "بدل أن نصف ما يفعله الوكيل، إليك مثالاً توضيحياً. اختر سيناريو وتابع المحادثة ومعها سجل التنفيذ."
+              : "Instead of describing what an agent does, here is a scripted example. Pick a scenario and watch the conversation and the execution trace side by side."}
           </p>
 
           <div className="mt-5">
