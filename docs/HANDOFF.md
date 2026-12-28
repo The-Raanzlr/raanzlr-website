@@ -140,6 +140,8 @@ Ordered the way Google's own guidance orders it: ordinary SEO first, GEO/AEO as 
 | 7 | External profiles | LinkedIn company, Crunchbase, GitHub org, Clutch, DesignRush, with details identical to the schema. Add each to `Organization.sameAs` once live |
 | 8 | WhatsApp | Set `VITE_WHATSAPP_NUMBER` in Vercel only if a real business number exists: digits only, country code first, no `+` or leading zeros. Redeploy after setting it, because the value is read at build time |
 | 9 | Company facts | Confirm phone, and whether "Riyadh - Istanbul" may be published |
+| 10 | IndexNow (Bing and others, not Google) | After each production deploy run `pnpm indexnow` from the repo root (`pnpm indexnow --dry-run` only lists the changed pages). It compares the live pages with `artifacts/raanzlr/scripts/indexnow-state.json` and updates that file: commit it with your next change. The key file is `artifacts/raanzlr/public/<key>.txt`; do not delete it |
+| 11 | GA4 page views | Data streams > Web > Enhanced measurement > Page views > advanced settings: turn off "Page changes based on browser history events". `App.tsx` already sends one `page_view` per route, so with that setting on every in-site navigation is counted twice (tested 28 Dec 2026) |
 
 **Measurement rule:** judge the work on Search Console impressions, clicks and index coverage, and on GA4 form and CTA events. A schema validator pass or a Lighthouse score is a correctness check, not a result. GSC "discovered" is not "indexed".
 
