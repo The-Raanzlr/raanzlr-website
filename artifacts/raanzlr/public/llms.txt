@@ -11,12 +11,12 @@ Languages: Arabic (including RTL interfaces), English, Turkish.
 - [AI Agents & Chatbots](https://raanzlr.com/en/services/ai-chatbots): Multilingual agents for WhatsApp, web and Instagram that answer questions, qualify leads, book appointments, and hand over to a person when they should.
 - [WhatsApp Bot for Businesses in Saudi Arabia](https://raanzlr.com/en/whatsapp-bot-saudi-arabia): What a custom WhatsApp bot does, when a ready-made platform is enough, how the cost is worked out, and what Meta's terms allow.
 - [Workflow Automation](https://raanzlr.com/en/services/workflow-automation): Business process automation built on n8n, Make and custom pipelines.
-- [Custom Software & Web Applications](https://raanzlr.com/en/services/web-development): Custom software, full-stack web platforms and SaaS applications.
+- [Custom Software & Web Applications](https://raanzlr.com/en/services/web-development): When a store platform or template is enough, how a custom build is done, and what changes its time and cost.
 - [Mobile Apps](https://raanzlr.com/en/services/mobile-apps): iOS and Android applications, including AI features.
 - [Custom AI](https://raanzlr.com/en/services/custom-ai): RAG systems, retrieval pipelines, and bespoke model work.
-- [CRM & API Integrations](https://raanzlr.com/en/services/crm-integration): Connecting CRM, helpdesk and business systems through their APIs.
+- [CRM & API Integrations](https://raanzlr.com/en/services/crm-integration): Connecting a CRM to a store and accounting system, and which Odoo, Salesforce, Zoho and HubSpot plans allow it.
 - [Dashboards & Data Systems](https://raanzlr.com/en/services/dashboards): Live operational dashboards and data pipelines built from your own systems.
-- [AI Video Dubbing](https://raanzlr.com/en/services/ai-video-dubbing): Multilingual video dubbing and localisation.
+- [AI Video Dubbing](https://raanzlr.com/en/services/ai-video-dubbing): When subtitles or YouTube automatic dubbing are enough, how reviewed AI dubbing is done, and Arabic dialect limits.
 - [UI/UX Design](https://raanzlr.com/en/services/ui-ux): Interface design with Arabic RTL expertise.
 - [Consulting](https://raanzlr.com/en/services/consulting): AI strategy and technical advisory.
 

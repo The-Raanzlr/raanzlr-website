@@ -115,27 +115,13 @@ const en = {
       {
         key: "ai-video-dubbing", tier: "high",
         title: "AI Video Dubbing & Localization",
-        desc: "Turn any video into another language with AI voiceovers, transcripts, and timing that stays true to your original.",
-        long: "We take your existing videos from YouTube, Instagram, Facebook, or direct uploads and dub them into new languages using AI. The original audio is transcribed, translated, and re-voiced with natural-sounding AI speech, then mixed back with your music and sound effects. You receive a ready-to-publish dubbed video plus separate audio and transcript files.",
-        helps: [
-          "Reach new markets without re-shooting campaigns or hiring voice actors",
-          "Keep your original music, sound design, and pacing while swapping the spoken language",
-          "Get clean transcripts and subtitles in multiple languages for SEO and accessibility",
-          "Localize shorts, tutorials, ads, and training videos faster than traditional studios",
-        ],
+        desc: "We replace the speech in your videos with a voice in another language, over your original music and sound effects.",
         image: "/services/ai-video-dubbing.webp",
       },
       {
         key: "web-development", tier: "high",
         title: "Custom Software & Web Applications",
-        desc: "Custom software, web applications, portals, and marketing sites built for speed, conversion, and maintenance.",
-        long: "We build accessible, SEO-ready web experiences with modern frameworks and clean architecture. Landing pages, multilingual corporate sites, customer portals, storefronts, multi-tenant SaaS products — all with strong RTL support.",
-        helps: [
-          "More visitors become qualified leads",
-          "Better performance, accessibility, crawlability",
-          "Modular architecture, easier to maintain",
-          "Multilingual and RTL-ready from day one",
-        ],
+        desc: "Websites and web systems built around how your business works, in Arabic and English, for when a template no longer fits.",
         image: "/services/web-development.webp",
       },
       {
@@ -167,14 +153,7 @@ const en = {
       {
         key: "crm-integration", tier: "standard",
         title: "CRM & API Integrations",
-        desc: "Connect CRMs, ERPs, databases, dashboards, and internal tools with clean APIs and observable data pipelines.",
-        long: "We build reliable bridges between HubSpot, Salesforce, Zoho, Odoo, custom databases, and legacy systems. Single source of truth, clear logs, automated retries, and documentation your team can use.",
-        helps: [
-          "One source of truth for all enterprise data",
-          "No more data silos or manual syncing",
-          "Resilient pipelines with full error tracking",
-          "Documentation that speeds up onboarding",
-        ],
+        desc: "We connect your CRM to your store and accounting system, so customer and order data moves without manual copying.",
         image: "/services/crm-integration.webp",
       },
       {
@@ -424,22 +403,13 @@ const ar: Translations = {
       {
         key: "ai-video-dubbing", tier: "high",
         title: "دبلجة الفيديو بالذكاء الاصطناعي",
-        desc: "حوّل محتواك إلى لغات متعددة بأصوات طبيعية، وترجمة دقيقة، ومزامنة تحافظ على جودة الفيديو وتجربة المشاهدة.",
-        long: "نأخذ فيديوهاتك من يوتيوب أو إنستغرام أو فيسبوك أو رفع مباشر، ونُدبلجها بالذكاء الاصطناعي. نستخرج الصوت الأصلي، نترجمه، ونعيد تصويته بأصوات طبيعية الإيقاع، ثم نمزجه مع موسيقاك ومؤثراتك. تحصل على فيديو جاهز للنشر، مع ملفات صوت ونصوص منفصلة لفريقك.",
-        helps: [
-          "الوصول لأسواق جديدة دون إعادة التصوير أو توظيف ممثلين للأصوات",
-          "الحفاظ على الموسيقى والتأثيرات الصوتية وإيقاع المحتوى مع تغيير اللغة المنطوقة",
-          "الحصول على نصوص وترجمات بلغات متعددة لتحسين SEO وإمكانية الوصول",
-          "أقلمة القصيرات والشروحات والإعلانات ومقاطع التدريب أسرع من الاستوديوهات التقليدية",
-        ],
+        desc: "نستبدل الكلام في فيديوهاتك بصوت بلغة أخرى، مع بقاء الموسيقى والمؤثرات الأصلية.",
         image: "/services/ai-video-dubbing.webp",
       },
       {
         key: "web-development", tier: "high",
         title: "تطوير البرمجيات المخصصة وتطبيقات الويب",
-        desc: "نبني مواقع احترافية، منصات SaaS، لوحات تحكم، وبوابات عملاء تجمع بين الأداء العالي، سهولة الاستخدام، وقابلية التوسع.",
-        long: "نبني تجارب ويب سريعة وسهلة الوصول وجاهزة لمحركات البحث، بأطر حديثة: صفحات هبوط، مواقع متعددة اللغات، بوابات عملاء، متاجر، ومنتجات سحابية، جميعها بدعم قوي للكتابة من اليمين.",
-        helps: ["تحويل عدد أكبر من الزوار إلى عملاء مؤهلين", "تحسين الأداء وقابلية الفهرسة", "بنية منظمة أسهل في الصيانة", "إطلاق صفحات متعددة اللغات بدعم عربي صحيح"],
+        desc: "مواقع وأنظمة ويب مبنية حول طريقة عمل منشأتك بالعربية والإنجليزية، حين لا يكفيك القالب الجاهز.",
         image: "/services/web-development.webp",
       },
       {
@@ -461,9 +431,7 @@ const ar: Translations = {
       {
         key: "crm-integration", tier: "standard",
         title: "تكامل أنظمة CRM والواجهات البرمجية",
-        desc: "نوحّد أنظمتك المختلفة من خلال تكاملات مستقرة وآمنة بين أدوات إدارة العملاء، أنظمة ERP، قواعد البيانات، والتطبيقات الداخلية.",
-        long: "نبني جسوراً موثوقة بين أنظمتك المختلفة وقواعد بياناتك المخصصة وأنظمتك القديمة: مصدر حقيقة واحد، سجلات واضحة، إعادة محاولة تلقائية، وتوثيق يستطيع فريقك استخدامه فعلاً.",
-        helps: ["إنشاء مصدر حقيقة واحد لجميع بيانات المؤسسة", "إزالة صوامع البيانات وعمليات المزامنة اليدوية", "الاعتماد على خطوط بيانات مرنة مع تتبع شامل للأخطاء", "تسريع تأهيل المطورين بتوثيق واضح"],
+        desc: "نربط نظام إدارة العملاء بمتجرك ونظام المحاسبة، فتنتقل بيانات العملاء والطلبات دون نسخ يدوي.",
         image: "/services/crm-integration.webp",
       },
       {

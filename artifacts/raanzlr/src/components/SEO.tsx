@@ -168,7 +168,7 @@ export default function SEO({
     if (segments.length >= 2) {
       items.push({
         position: 3,
-        name: resolvedTitle.replace(' — Raanzlr', '').replace(' — Market — Raanzlr', '').replace(' — سوق — Raanzlr', ''),
+        name: resolvedTitle.replace(' | Raanzlr', '').replace(' — Raanzlr', '').replace(' — Market — Raanzlr', '').replace(' — سوق — Raanzlr', ''),
       });
     }
 

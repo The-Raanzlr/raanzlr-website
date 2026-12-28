@@ -1,9 +1,8 @@
 /**
- * Per-service FAQs for the eight service pages that had none.
+ * Per-service FAQs for the service pages with the standard layout.
  *
- * Only `web-development` carried FAQ content (in src/lib/serviceDetails.ts),
- * so eight of nine services shipped no question-shaped content at all — the
- * format buyers search in and answer engines quote.
+ * AI video dubbing, web development and CRM integration keep their questions
+ * inside their guides, in serviceGuides.ts.
  *
  * SOURCING RULE: every figure here is one the site already publishes on
  * /en/faq — the pricing bands, the delivery windows, the 30–90 day warranty,
@@ -161,53 +160,6 @@ export const SERVICE_FAQS: Record<string, LocalizedFaqs> = {
     ],
   },
 
-  "crm-integration": {
-    en: [
-      {
-        q: "Which CRMs do you work with?",
-        a: "We integrate through published APIs, which covers the mainstream platforms — HubSpot, Salesforce, Zoho — as well as ERP systems and in-house databases. If a system exposes an API or a database we can reach, it can usually be connected. We confirm feasibility during the audit, before you commit.",
-      },
-      {
-        q: "Our CRM is heavily customised. Is that a problem?",
-        a: "It is normal, and it is why we audit first. Custom objects, unusual field mappings and legacy workflows all change the integration design. What we will not do is quote a fixed price before understanding what is actually in there.",
-      },
-      {
-        q: "Do we have to replace our existing systems?",
-        a: "No. The usual approach is a middleware layer that connects what you already run, so data moves correctly without a migration project. Replacement only comes up when the existing system genuinely cannot do what you need, and we would say so plainly.",
-      },
-      {
-        q: "How do you handle duplicate and conflicting records?",
-        a: "With explicit rules you approve: which system is authoritative for each field, how records are matched, and what happens on conflict. This is decided during design rather than left to whichever sync ran last, because that is where silent data corruption starts.",
-      },
-      {
-        q: "What happens if an integration breaks after handover?",
-        a: "Every project includes a warranty period, typically 30–90 days, covering defects in what we built. After that, optional support retainers cover monitoring and fixes. Integrations also break because a third party changes their API, which is why we build alerting rather than assume silence means success.",
-      },
-    ],
-    ar: [
-      {
-        q: "ما أنظمة إدارة العملاء التي تعملون عليها؟",
-        a: "نربط الأنظمة عبر واجهاتها البرمجية المنشورة، وهذا يغطي المنصات الشائعة مثل HubSpot وSalesforce وZoho، إضافة إلى أنظمة تخطيط الموارد وقواعد البيانات الداخلية. إذا كان النظام يوفّر واجهة برمجية أو قاعدة بيانات يمكن الوصول إليها، فغالباً يمكن ربطه. نؤكد الجدوى أثناء المراجعة وقبل أي التزام منكم.",
-      },
-      {
-        q: "نظامنا مخصص بدرجة كبيرة، هل هذا يمثل مشكلة؟",
-        a: "هذا أمر معتاد، ولهذا السبب نبدأ بالمراجعة. الكائنات المخصصة، وربط الحقول غير المألوف، وسير العمل القديم، كلها تغيّر تصميم التكامل. ما لن نفعله هو تقديم سعر ثابت قبل فهم ما هو موجود فعلاً.",
-      },
-      {
-        q: "هل يجب استبدال أنظمتنا الحالية؟",
-        a: "لا. الأسلوب المعتاد هو طبقة وسيطة تربط ما تشغّلونه اليوم، بحيث تنتقل البيانات بشكل صحيح دون مشروع ترحيل. لا يُطرح الاستبدال إلا إذا كان النظام الحالي عاجزاً فعلاً عمّا تحتاجونه، وعندها سنقولها بوضوح.",
-      },
-      {
-        q: "كيف تتعاملون مع السجلات المكررة والمتعارضة؟",
-        a: "بقواعد صريحة تعتمدونها: أي نظام هو المرجع لكل حقل، وكيف تُطابَق السجلات، وماذا يحدث عند التعارض. يُحسم ذلك في مرحلة التصميم لا أن يُترك لآخر عملية مزامنة، لأن هنا تبدأ أخطاء البيانات الصامتة.",
-      },
-      {
-        q: "ماذا لو تعطّل التكامل بعد التسليم؟",
-        a: "كل مشروع يشمل فترة ضمان تتراوح عادةً بين ٣٠ و٩٠ يوماً تغطي عيوب ما بنيناه. بعدها تغطي عقود الدعم الاختيارية المراقبة والإصلاح. كما تتعطل التكاملات أحياناً لأن طرفاً ثالثاً غيّر واجهته البرمجية، ولهذا نبني التنبيهات بدل افتراض أن الصمت يعني النجاح.",
-      },
-    ],
-  },
-
   "mobile-apps": {
     en: [
       {
@@ -298,53 +250,6 @@ export const SERVICE_FAQS: Record<string, LocalizedFaqs> = {
       {
         q: "كيف تقيسون نجاح التصميم؟",
         a: "بالاتفاق قبل بدء العمل على ما ينبغي أن يتغير: إتمام المهمة، أو نسبة التسرّب عند خطوة محددة، أو تذاكر الدعم على شاشة بعينها، ثم تجهيز القياس ليكون الرقم قابلاً للملاحظة بعد الإطلاق. جودة تصميم لا يمكن التحقق منها ليست سوى ذوق شخصي.",
-      },
-    ],
-  },
-
-  "ai-video-dubbing": {
-    en: [
-      {
-        q: "How is this different from subtitles?",
-        a: "Dubbing replaces the spoken audio in the target language, so the viewer watches rather than reads. That matters for social video, training material and anything watched on a phone. Subtitles remain the cheaper option and we will say when they are the better fit.",
-      },
-      {
-        q: "Does it keep the original speaker's voice?",
-        a: "Voice cloning can preserve speaker characteristics across languages, subject to the consent of the person being cloned. We ask for that consent explicitly before any voice work, and will not clone a voice without it.",
-      },
-      {
-        q: "Which languages and Arabic varieties are supported?",
-        a: "Modern Standard Arabic and major regional varieties, English, Turkish and other widely supported languages. Quality varies by language and by how clean the source audio is, so we run a short sample on your own footage before you commit to a volume.",
-      },
-      {
-        q: "How accurate is it for technical or branded terms?",
-        a: "Out of the box, imperfectly — product names, acronyms and industry terms are where automated dubbing usually slips. We take a glossary from you up front and review those terms specifically, because that is the difference between usable output and something that has to be redone.",
-      },
-      {
-        q: "What is the turnaround?",
-        a: "Substantially faster than studio dubbing, typically within a day for standard-length content once the glossary and voice settings are agreed. Bulk libraries are scheduled in batches. Review time on your side is usually the deciding factor.",
-      },
-    ],
-    ar: [
-      {
-        q: "بم يختلف هذا عن الترجمة النصية؟",
-        a: "الدبلجة تستبدل الصوت المنطوق باللغة الهدف، فيشاهد المتلقي بدل أن يقرأ. وهذا مهم لفيديوهات التواصل الاجتماعي والمواد التدريبية وكل ما يُشاهَد على الهاتف. تبقى الترجمة النصية الخيار الأقل تكلفة، وسنقول لكم متى تكون هي الأنسب.",
-      },
-      {
-        q: "هل تحافظ على صوت المتحدث الأصلي؟",
-        a: "يمكن لاستنساخ الصوت أن يحافظ على خصائص المتحدث عبر اللغات، شريطة موافقة الشخص المعني. نطلب هذه الموافقة صراحةً قبل أي عمل صوتي، ولا نستنسخ صوتاً بدونها.",
-      },
-      {
-        q: "ما اللغات واللهجات العربية المدعومة؟",
-        a: "العربية الفصحى وأبرز اللهجات الإقليمية، والإنجليزية، والتركية، ولغات أخرى واسعة الدعم. تتفاوت الجودة بحسب اللغة وبحسب نظافة الصوت المصدري، لذا ننفّذ عينة قصيرة على مادتكم قبل الالتزام بأي كمية.",
-      },
-      {
-        q: "ما مدى دقتها مع المصطلحات التقنية وأسماء العلامات؟",
-        a: "دون ضبط، غير دقيقة بما يكفي؛ فأسماء المنتجات والاختصارات والمصطلحات المتخصصة هي مواضع الخلل المعتادة في الدبلجة الآلية. نأخذ منكم مسرداً مسبقاً ونراجع هذه المصطلحات تحديداً، لأن هذا هو الفارق بين مخرجات صالحة للاستخدام وأخرى تحتاج إعادة.",
-      },
-      {
-        q: "كم تستغرق مدة التنفيذ؟",
-        a: "أسرع بكثير من الدبلجة الاستوديوية، وعادةً خلال يوم للمحتوى ذي الطول المعتاد بعد الاتفاق على المسرد وإعدادات الصوت. تُجدوَل المكتبات الكبيرة على دفعات. وغالباً يكون وقت المراجعة لديكم هو العامل الحاسم.",
       },
     ],
   },
